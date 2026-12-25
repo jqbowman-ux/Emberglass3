@@ -93,6 +93,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 #fray{pointer-events:auto;display:flex;align-items:center;gap:8px;margin:7px 0 2px;padding:6px 11px 6px 9px;border-radius:9px;background:rgba(46,24,18,.86);border:1px solid rgba(255,170,120,.4);color:#ffe3cd;font-size:13px;text-align:left;max-width:250px;line-height:1.3;text-shadow:none}#fray[hidden]{display:none}#fray i{flex:none;width:9px;height:9px;border-radius:50%;background:#f0b26a}#fray.hot i{background:#ff6a42;animation:fr 1s infinite}@keyframes fr{50%{box-shadow:0 0 0 6px rgba(255,106,66,.25)}}@media(prefers-reduced-motion:reduce){#fray.hot i{animation:none}}#fray small{color:#e2b99c}
 .now button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 10px;margin:4px 0;border:1px solid var(--line);border-radius:10px;line-height:1.35}.now .fi{flex:none;width:11px;height:11px;border-radius:50%;background:#f0b26a}.now .battle,.now .war{background:#ff6a42}.now .coven,.now .shade{background:#a678ff}.now .gloam{background:#7d86c9}.cov .chips{margin:7px 0 0}.lk{color:var(--ember);padding:0;text-decoration:underline;text-underline-offset:2px;font:inherit}
 @media(max-width:760px){#fray{max-width:200px;font-size:12.5px}}
+@media(min-width:761px) and (max-width:930px){#corner{display:grid;grid-template-columns:1fr 1fr;bottom:92px}body.drawer #corner{grid-template-columns:1fr}}@media(min-width:761px) and (max-width:930px) and (max-height:799px){body.drawer #corner{display:none}}@media(max-height:470px) and (min-width:761px) and (max-width:930px){#corner{bottom:10px}#corner .ic{width:37px;height:35px}}@media(min-width:931px) and (max-width:1060px){#corner .ic{width:33px}#tools button{width:54px}}
+body.cine .hud{visibility:hidden!important;pointer-events:none!important}body.cine,body.cine canvas{cursor:none!important}#cinebox{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}#cinebox[hidden]{display:none}#cinebox>i{position:absolute;left:0;right:0;height:max(7vh,34px);background:#070b0c;animation:cb .9s ease-out both}#cinebox>i:first-child{top:0;--y:-100%}#cinebox>i:nth-child(2){bottom:0;--y:100%}@keyframes cb{from{transform:translateY(var(--y))}}#cinefade{position:absolute;inset:0;background:#070b0c;opacity:0;transition:opacity .5s}#cinefade.on{opacity:1}#cinecap{position:absolute;left:50%;bottom:calc(max(7vh,34px) + 20px);transform:translateX(-50%);width:min(720px,calc(100vw - 40px));text-align:center;opacity:0;transition:opacity 1s;text-shadow:0 1px 3px #000,0 0 16px rgba(0,0,0,.8);color:#fff6df}#cinecap.on{opacity:1}#cinecap b{display:block;font:600 14px var(--sans);letter-spacing:.02em}#cinecap i{display:block;font:italic 19px/1.35 var(--serif);margin-top:3px}#cinehint{position:absolute;left:0;right:0;top:calc(max(7vh,34px) + 16px);text-align:center;font-size:13.5px;color:#fff6df;text-shadow:0 1px 4px #000;opacity:0;transition:opacity 1s}#cinehint.on{opacity:.9}@media(prefers-reduced-motion:reduce){#cinebox>i{animation:none}}
+.bond{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13.5px}.bond>span:nth-child(2){flex:1}.bond b{font-weight:600}.bond button{display:flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--line);border-radius:20px;min-height:36px}.bond button:hover:not(:disabled){border-color:var(--ember)}.bond button.want{border-color:#f3b8c4;color:#ffd9e0}.bond button:disabled{opacity:.55}.pips{display:inline-flex;gap:4px;flex:none!important}.pips i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,130,var(--k)) 40%,rgba(255,180,90,calc(var(--k)*.75)));box-shadow:inset 0 0 0 1px rgba(255,206,130,.45),0 0 calc(var(--k)*7px) rgba(255,190,100,.6)}
 </style>
 </head>
 <body>
@@ -104,13 +107,14 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 <div id="wrath" class="pane hud" hidden></div>
 <nav id="rail" class="pane hud"></nav>
 <section id="drawer" class="pane hud" hidden><header><h2 id="title"></h2><button id="close" class="ic" aria-label="Close panel"></button></header><div id="body"></div></section>
-<div id="corner" class="pane hud"><button id="music" class="ic" aria-label="Toggle music"></button><button id="mute" class="ic" aria-label="Toggle sound"></button><button id="full" class="ic" title="Fullscreen" aria-label="Fullscreen"></button></div>
+<div id="corner" class="pane hud"><button id="cine" class="ic" title="Watch it like a film (K)" aria-label="Watch it like a film"></button><button id="music" class="ic" aria-label="Toggle music"></button><button id="mute" class="ic" aria-label="Toggle sound"></button><button id="full" class="ic" title="Fullscreen" aria-label="Fullscreen"></button></div>
 <div id="pill" class="pane hud" hidden><span id="pilltx"></span><button id="pilldone">Done</button></div>
 <div id="carry" class="pane hud" hidden></div>
 <div id="intro" class="pane hud" hidden><p id="introtx"></p><div><span id="dots"></span><button id="skip" class="dim">Skip</button></div></div>
 <div id="tipc" class="pane hud" hidden></div>
 <div id="heaven" hidden role="dialog" aria-label="Paradise"><canvas id="hvc"></canvas><div id="hvtop"><h1>Paradise</h1><span id="hvn"></span></div><button id="hvx" class="pane"></button><div id="hvcard" class="pane"></div></div>
 <div id="away" hidden><section class="pane" role="dialog" aria-modal="true" aria-labelledby="awayh"><div id="awayin"></div></section></div>
+<div id="cinebox" hidden><i></i><i></i><div id="cinefade"></div><div id="cinecap"></div><div id="cinehint">Touch anywhere to come back</div></div>
 <div id="toast" class="pane" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -331,7 +335,7 @@ function Sim(seed) {
   this.rng = new RNG(this.seed ^ 0xA5F1C3);
   this.time = DAY * 0.1; this.tick = 0; this.nextId = 1;
   this.creatures = []; this.plants = []; this.structs = []; this.ruins = []; this.arena = null; this.games = null; this.gamesT = 0; this.gamesN = 0; this.hall = []; this.noGames = 0; this.dreadT = 0; this.gloams = []; this.dip = {}; this.ops = []; this.kinds = []; this.ww = WW; this.wh = WH; this.tread = new Uint16Array(WW * WH); this.beings = []; this.truths = []; this.bodies = [];
-  this.clans = []; this.rites = []; this.ledger = {}; this.chron = []; this.firsts = {}; this.pend = []; this.lives = []; this.lifeN = 0; this.left = 0; this.belief = newBelief(); this.shadow = newShadow(); this.eggs = {}; this.towns = [];
+  this.clans = []; this.rites = []; this.ledger = {}; this.chron = []; this.firsts = {}; this.pend = []; this.lives = []; this.lifeN = 0; this.left = 0; this.still = 0; this.belief = newBelief(); this.shadow = newShadow(); this.eggs = {}; this.towns = [];
   this.hist = { step: DAY / 2, next: 0, t: [], pop: [], food: [], bold: [], soc: [], cur: [], agg: [], dev: [], size: [], hue: [], know: [], aware: [], clans: [] };
   this.weather = { kind: 'clear', inten: 0, target: 0, next: DAY * 0.6, wind: 0.3 };
   this.snow = 0; this.flood = 0; this.floodT = 0; this.coldSnap = 0; this.blightT = 0;
@@ -349,7 +353,7 @@ function Sim(seed) {
   this._light = this.light(); this._temp = this.temp(); this._season = this.seasonIdx(); this.anyDead = false; this.fires = 0;
 }
 
-const SAVE_KEYS = ['seed', 'time', 'tick', 'nextId', 'creatures', 'plants', 'structs', 'ruins', 'arena', 'games', 'gamesT', 'gamesN', 'hall', 'noGames', 'dreadT', 'ww', 'wh', 'land', 'dip', 'ops', 'kinds', 'gloams', 'beings', 'truths', 'bodies', 'clans', 'rites', 'ledger', 'chron', 'firsts', 'hist', 'weather', 'snow', 'flood', 'floodT', 'coldSnap', 'blightT', 'observer', 'mood', 'lexDom', 'skillCount', 'famine', 'stats', 'genePool', 'lexLogT', 'seaLevel', 'deepDelta', 'rockLevel', 'forestM', 'scrubM', 'altar', 'muta', 'rid', 'belief', 'shadow', 'eggs', 'rn', 'towns', 'lives', 'lifeN', 'left'];
+const SAVE_KEYS = ['seed', 'time', 'tick', 'nextId', 'creatures', 'plants', 'structs', 'ruins', 'arena', 'games', 'gamesT', 'gamesN', 'hall', 'noGames', 'dreadT', 'still', 'ww', 'wh', 'land', 'dip', 'ops', 'kinds', 'gloams', 'beings', 'truths', 'bodies', 'clans', 'rites', 'ledger', 'chron', 'firsts', 'hist', 'weather', 'snow', 'flood', 'floodT', 'coldSnap', 'blightT', 'observer', 'mood', 'lexDom', 'skillCount', 'famine', 'stats', 'genePool', 'lexLogT', 'seaLevel', 'deepDelta', 'rockLevel', 'forestM', 'scrubM', 'altar', 'muta', 'rid', 'belief', 'shadow', 'eggs', 'rn', 'towns', 'lives', 'lifeN', 'left'];
 
 /* ---------- clock helpers ---------- */
 Sim.prototype.seasonIdx = function () { return Math.floor(this.time / SEASON) % 4; };
@@ -4212,6 +4216,64 @@ Sim.prototype.restSpirit = function (id) { const b = this.graveOf(id); if (b && 
 Sim.prototype.openGrave = function (x, y, r) { let b = null, bd = r * r; for (const q of this.bodies) if (q.st === 1 && !q.k && !q.dug && !q.kid) { const d = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y); if (d < bd) { bd = d; b = q; } } return b; };
 
 /* =====================================================================
+   Section 5r: who knows you. Most of them never think of the Watcher as
+   anyone in particular. The few you feed, sit with, speak to and comfort
+   come to know you, slowly, one day at a time. And when one of them is
+   grieving, someone who loves them may simply go and hold them.
+   ===================================================================== */
+const BOND = [0, 0.12, 0.35, 0.6, 0.85], BOND_DAY = 0.17;
+const bondLv = v => { let i = 0; while (i < 4 && v >= BOND[i + 1]) i++; return i; };
+/* attention only counts so much in one day, so it takes days of it, like it would with anyone */
+Sim.prototype.bondUp = function (c, n, top) {
+  const v = c.bd || 0; if (n < 0) { c.bd = Math.max(0, v + n); return; } if (top && v >= top) return; const day = Math.floor(this.time / DAY); if (c.bq !== day) { c.bq = day; c.bg = 0; }
+  const a = Math.min(n * (1 - v * 0.45), BOND_DAY - (c.bg || 0)); if (a <= 0) return; c.bg = (c.bg || 0) + a; c.bd = Math.min(1, v + a); if (bondLv(c.bd) > bondLv(v)) this.pushFx({ type: 'known', id: c.id, k: 'bond', n: bondLv(c.bd) });
+};
+Sim.prototype.knownBy = function (c) { return c.pin || (c.bd || 0) >= BOND[2]; };
+/* stay with one of them until it passes. Returns what came of it */
+Sim.prototype.comfort = function (id) {
+  const c = this.alive(id), now = this.time; if (!c || c.held) return ''; if (now - (c.cmT === undefined ? -1e9 : c.cmT) < DAY * 0.2) return 'enough'; c.cmT = now; this.observer.lastAct = now; const wary = Math.max(c.att.fear, c.att.res) > 0.45 && Math.max(c.att.fear, c.att.res) > c.att.awe;
+  this.evidence(c, 3); if (!c.know.watcher) this.discover(c, 'watcher', ''); c.att.fear = clamp01(c.att.fear - 0.09); c.att.res = clamp01(c.att.res - 0.07); this.bondUp(c, wary ? 0.04 : 0.1); this.pushFx({ type: 'comfort', x: c.x, y: c.y, id: c.id });
+  if (wary) { c.fear = Math.max(c.fear, 0.25); return 'wary'; } const low = c.grief > 0.25 || c.fear > 0.3 || c.lonely > 0.6; c.fear *= 0.25; c.grief *= 0.6; c.lonely *= 0.5; c.joy = Math.min(1, c.joy + 0.22); c.att.awe = clamp01(c.att.awe + 0.04); c.att.won = clamp01(c.att.won + 0.03);
+  if (low) this.remember(c, 'comforted', c.x, c.y, 0, 0.8, 1.2); return low ? 'low' : 'glad';
+};
+Object.assign(MEM_HALF, { comforted: 40, heldby: 30 }); Object.assign(MEM_KEEP, { comforted: 2.2, heldby: 1.5 }); Object.assign(TALE, { comforted: 7, heldby: 5 }); Object.assign(TALE_MAX, { comforted: 2, heldby: 2 });
+
+/* ---------- holding someone ---------- */
+const BUSY = { sleep: 1, hold: 1, fight: 1, mob: 1, flee: 1, held: 1, petition: 1, games: 1, march: 1, bury: 1, hex: 1, court: 1, hide: 1, channel: 1 };
+Sim.prototype.considerHold = function (c, cand) {
+  if (c.mis || c.grief > 0.8 || this.time - (c.hugT || -1e9) < DAY * 0.3) return; let b = null, bu = 0.3; const now = this.time;
+  this.forNear(c.x, c.y, 170, o => { if (o === c || o.grief < 0.38 || BUSY[o.a] || o.mis || now - (o.hugT || -1e9) < DAY * 0.4) return; const r = c.rel[o.id], w = (r ? r[0] : 0) + (c.mate === o.id ? 0.4 : 0) + (this.isKin(c, o) ? 0.3 : 0); if (w < 0.28) return; const u = 0.12 + o.grief * (0.3 + 0.6 * c.g[G.NUR]) * Math.min(1, 0.45 + w); if (u > bu) { bu = u; b = o; } });
+  if (b) cand(bu, 'hold', b.x, b.y, b.id, b.name + ' should not be alone right now.');
+};
+Sim.prototype.actHold = function (c) {
+  const o = this.alive(c.tid), now = this.time; if (!o || o.held) { this.done(c); return; }
+  if (c.ph === 2) { c.at -= TICK; if (c.at <= 0 || o.a !== 'hold' || o.tid !== c.id) { this.done(c); c.next = now + 0.6; } return; }
+  if (c.ph === 0) {
+    if (BUSY[o.a]) { this.done(c); return; } const s = c.x <= o.x ? -1 : 1;
+    if (Math.hypot(o.x - c.x, o.y - c.y) < 15) { c.ph = 1; c.at = 6; c.lock = now + 6.2; c.face = -s; c.why = 'I have you.'; o.a = 'hold'; o.ph = 2; o.tid = c.id; o.at = 6.2; o.lock = now + 6.2; o.face = s; o.load = 0; o.why = c.name + ' is here.'; c.hugT = o.hugT = now; const x = clamp(o.x + s * 8.5, 12, WPX - 12); if (this.walkable(x, o.y + 0.6)) { c.x = x; c.y = o.y + 0.6; } this.pushFx({ type: 'hold', x: (c.x + o.x) / 2, y: o.y, id: c.id }); }
+    else { this.moveToward(c, o.x, o.y, 1.05); c.at += TICK; if (c.at > 11 || c.stuck > 30) { c.hugT = now - DAY * 0.2; this.done(c); } } return;
+  }
+  c.at -= TICK; if (c.at > 0) { if (o.a !== 'hold' || o.tid !== c.id) this.done(c); return; }
+  o.grief *= 0.62; o.lonely *= 0.4; o.fear *= 0.5; c.lonely *= 0.6; c.grief *= 0.85; this.relate(o, c.id, 0.16, 0.12); this.relate(c, o.id, 0.09, 0.1); this.remember(o, 'heldby', o.x, o.y, c.id, 0.7, 0.8); this.done(c);
+};
+
+/* ---------- everything the Watcher does already, and what it means to the one it is done to ---------- */
+{ const a0 = Sim.prototype.act, w0 = Sim.prototype.considerWork, v0 = Sim.prototype.witness, s0 = Sim.prototype.spoke, n0 = Sim.prototype.answer, d0 = Sim.prototype.setDown, r0 = Sim.prototype.remember, c0 = Sim.prototype.careOf, k0 = Sim.prototype.considerWatcher, die0 = Sim.prototype.die, u0 = Sim.prototype.blessOne;
+  Sim.prototype.act = function (c) { if (c.a === 'hold') { this.actHold(c); return; } return a0.call(this, c); };
+  Sim.prototype.considerWork = function (c, cand) { this.considerHold(c, cand); return w0.apply(this, arguments); };
+  Sim.prototype.witness = function (c, kind, x, y, str) { const r = v0.call(this, c, kind, x, y, str); if (c.know.watcher) { if (kind === 'gift') { if (c.a === 'eat') this.bondUp(c, 0.05); else this.bondUp(c, 0.02, 0.3); } else if (kind === 'gaze') this.bondUp(c, 0.02 * str); else if (kind === 'wrath') this.bondUp(c, -0.1 * str); } return r; };
+  Sim.prototype.spoke = function (id) { s0.apply(this, arguments); const c = this.alive(id); if (c) this.bondUp(c, 0.06); };
+  Sim.prototype.blessOne = function (c, k) { const r = u0.apply(this, arguments); if (r && c && c.know && c.know.watcher) this.bondUp(c, 0.07); return r; };
+  Sim.prototype.answer = function (pid, how) { const p = this.altar && this.altar.q.find(q => q.id === pid), c = p && this.alive(p.by), r = n0.apply(this, arguments); if (r && c) this.bondUp(c, how === 'refuse' || how === 'no' ? -0.05 : 0.14); return r; };
+  Sim.prototype.remember = function (c, k) { const m = r0.apply(this, arguments); if ((k === 'birth' || k === 'learned' || k === 'found' || k === 'mate' || k === 'heir' || k === 'battle' || k === 'games') && m && this.knownBy(c)) this.pushFx({ type: 'known', id: c.id, k, m }); if (k === 'learned' && m) { const o = this.alive(m.w); if (o && this.knownBy(o) && !this.knownBy(c)) this.pushFx({ type: 'known', id: o.id, k: 'taught', m, to: c.id }); } return m; };
+  Sim.prototype.careOf = function (c) { return c0.call(this, c) + (c.bd || 0) * 5; };
+  /* someone who knows you comes to you, and does not need to be brave or curious to do it */
+  Sim.prototype.considerWatcher = function (c, cand, home, foodP, O) { const bd = c.bd || 0; if (O.present && bd >= BOND[2] && c.att.res < 0.5) { const d = Math.hypot(O.x - c.x, O.y - c.y); if (d < 420) { const k = (c.id * 2.399) % TAU, x = clamp(O.x + Math.cos(k) * 30, 12, WPX - 12), y = clamp(O.y + Math.sin(k) * 22, 12, WPY - 12); if (this.walkable(x, y)) cand((0.3 + bd * 0.5) * (d < 200 ? 1 : 0.6), 'gaze', x, y, 0, bd >= BOND[3] ? 'It is you. I know it is you.' : 'I know that light.'); } } return k0.apply(this, arguments); };
+  Sim.prototype.die = function (c) { const n = this.lives.length ? this.lives[this.lives.length - 1] : null, was = this.lifeN; die0.apply(this, arguments); if (this.lifeN > was && c.bd) { const r = this.lives.find(q => q.id === c.id); if (r && r !== n) r.bd = Math.round(c.bd * 100) / 100; } };
+  Sim.prototype.setDown = function (c, x) { const h = c.held; d0.apply(this, arguments); if (h && x !== undefined && c.know.watcher) this.bondUp(c, c.g[G.BOLD] > 0.45 ? 0.03 : -0.02); };
+}
+
+/* =====================================================================
    Section 6: art — ground painter, flora, structures, glyphs, the Ombri
    Nothing in this section or below may touch sim.rng: drawing must never
    change history. Visual randomness comes from position hashes.
@@ -4556,6 +4618,7 @@ function poseOf(c, t, moving, now) {
     case 'hide': P.sq = 0.78; P.eye = 'wide'; P.ear = 1; P.arm = P.arm2 = 1.9; break;
     case 'tend': P.arm = P.arm2 = 1 + Math.sin(t * 5) * 0.3; P.tilt = 0.12; break;
     case 'bury': if (c.ph === 1) { P.arm = P.arm2 = 1.45; P.eye = 'half'; P.tilt = 0.08; } else if (c.ph === 2) { const k = Math.sin(t * 6 + ph); P.arm = 1.1 + k * 0.7; P.arm2 = 0.9 + k * 0.6; P.tilt = 0.18 + k * 0.08; P.eye = 'half'; } break;
+    case 'hold': if (c.ph) { P.eye = 'shut'; P.arm = 1.55 + Math.sin(t * 1.3 + ph) * 0.05; P.arm2 = 1.35; P.tilt = 0.17 + Math.sin(t * 1.1) * 0.025; P.ear = 0.7; P.lx = 0.03; } break;
     case 'mourn': P.eye = 'shut'; P.ear = 1; P.tilt = 0.14; P.sq = 0.94; P.arm = P.arm2 = 0.7; break;
     case 'rite': {
       const r = typeof S !== 'undefined' && S ? S.rites[c.tid - 1] : null, f = r ? r.form : 'sway'; P.eye = 'shut';
@@ -5040,14 +5103,16 @@ function resize() {
 }
 const toWorldX = sx => (sx - W / 2) / Cam.z + Cam.x, toWorldY = sy => (sy - H / 2) / Cam.z + Cam.y;
 const toScrX = wx => (wx - Cam.x) * Cam.z + W / 2, toScrY = wy => (wy - Cam.y) * Cam.z + H / 2;
-function flyTo(x, y, z) { Cam.tx = x; Cam.ty = y; if (z) Cam.tz = clamp(z, minZoom(), 5.5); }
+/* an open panel covers part of the glass, so what you came to see is put in the middle of the part that is left */
+function panelShift() { if (typeof UI === 'undefined' || !UI.open || Cinema.on) return [0, 0]; return W > 760 ? [Math.min(245, W * 0.25), 0] : [0, H * 0.27]; }
+function flyTo(x, y, z) { if (z) Cam.tz = clamp(z, minZoom(), 5.5); const p = Cam.tz > minZoom() * 1.08 ? panelShift() : [0, 0]; Cam.tx = x + p[0] / Cam.tz; Cam.ty = y + p[1] / Cam.tz; }
 function zoomAt(sx, sy, f) {
   const wx = (sx - W / 2) / Cam.tz + Cam.tx, wy = (sy - H / 2) / Cam.tz + Cam.ty;
   Cam.tz = clamp(Cam.tz * f, minZoom(), 5.5);
   if (!App.follow) { Cam.tx = wx - (sx - W / 2) / Cam.tz; Cam.ty = wy - (sy - H / 2) / Cam.tz; }
 }
 function stepCam(dt) {
-  if (App.follow && App.sel) { const c = S.cById.get(App.sel); if (c) { const v = c[V]; Cam.tx = v ? v.x : c.x; Cam.ty = (v ? v.y : c.y) - 8; } else App.follow = false; }
+  if (App.follow && App.sel) { const c = S.cById.get(App.sel); if (c) { const v = c[V]; const p = panelShift(); Cam.tx = (v ? v.x : c.x) + p[0] / Cam.tz; Cam.ty = (v ? v.y : c.y) - 8 + p[1] / Cam.tz; } else App.follow = false; }
   const mx = Math.max(0, WPX / 2 - W / 2 / Cam.tz + 90), my = Math.max(0, WPY / 2 - H / 2 / Cam.tz + 90);
   Cam.tx = clamp(Cam.tx, WPX / 2 - mx, WPX / 2 + mx); Cam.ty = clamp(Cam.ty, WPY / 2 - my, WPY / 2 + my);
   const k = 1 - Math.exp(-dt * 9), z0 = Cam.z; Cam.z += (Cam.tz - Cam.z) * k;
@@ -5124,6 +5189,9 @@ function handleFx(e, vis) {
     case 'wail': for (let i = 0; i < (e.big ? 3 : 2); i++) part({ x: e.x, y: e.y - 22, k: 'ring', c: e.big ? '#ff9a5c' : '#a4efe6', s: 10 + i * 12, l: 1.2 + i * 0.3 }); Snd.wail(e.x, e.y, e.big); break;
     case 'cheer': Snd.cheer(e.x, e.y, e.big); if (e.big) for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, r = 40 + Math.random() * 70; part({ x: e.x + Math.cos(a) * r, y: e.y + Math.sin(a) * r * 0.7 - 20, vx: (Math.random() - 0.5) * 30, vy: -26 - Math.random() * 26, g: 46, c: ['#ffd76a', '#ff9db5', '#9fe3ff', '#b9f0a8', '#fff'][i % 5], s: 1.8, l: 2.2 }); } break;
     case 'crown': part({ x: e.x, y: e.y, k: 'pillar', c: '#ffe08a', l: App.calm ? 1.4 : 3 }); for (let i = 0; i < 40; i++) part({ x: e.x + (Math.random() - 0.5) * 70, y: e.y - Math.random() * 110, vy: 14 + Math.random() * 16, c: '#ffe39a', s: 2.6, l: 2.6, k: 'glow' }); Snd.angel(); break;
+    case 'comfort': part({ x: e.x, y: e.y + 2, k: 'ring', c: '#ffe0a8', s: 9, l: 1.3 }); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; part({ x: e.x + Math.cos(a) * 21, y: e.y - 2 + Math.sin(a) * 8, vx: -Math.cos(a) * 4, vy: -8 - Math.random() * 6, c: '#ffd48a', s: 1.5, l: 2 + Math.random(), k: 'glow' }); } Snd.blip(523, 0.5, 'sine', 0.16); setTimeout(() => Snd.blip(659, 0.7, 'sine', 0.13), 160); break;
+    case 'hold': for (let i = 0; i < 5; i++) part({ x: e.x + (i - 2) * 8 + (Math.random() - 0.5) * 4, y: e.y - 3 - Math.random() * 5, vy: -9 - Math.random() * 6, c: '#ffcf9a', s: 1.2, l: 2.6, k: 'glow' }); heart(e.x, e.y - 6, '#ffb3c1'); break;
+    case 'known': Known.hear(e); return;
     case 'gloamdie': burst(e.x, e.y, 30, ['#3c2f55', '#6b5794', '#181225'], 70, { l: 1.4 }); break;
   }
 }
@@ -5179,6 +5247,8 @@ function drawScene(t, dt) {
     g.stroke(); for (let i = 0; i < fl.length; i += 2) blob(g, fl[i], fl[i + 1], 1.3, 1.3, (fl[i] | 0) % 2 ? '#f3e3f0' : '#f6cf74'); g.globalAlpha = 1;
   }
 
+  Air.flowers(g, t, z, vis);
+
   /* gather everything that stands up */
   list.length = 0;
   for (const q of S.land.sites) if (vis(q.x, q.y, 70)) list.push({ y: q.k === 'springs' ? q.y - 26 : q.y, o: q, k: 8 });
@@ -5205,7 +5275,7 @@ function drawScene(t, dt) {
   for (const gl of S.gloams) { const v = gl[V] || (gl[V] = { x: gl.x, y: gl.y }); if (al >= 0) { v.x = lerp(gl.px, gl.x, al); v.y = lerp(gl.py, gl.y, al); } else { v.x += (gl.x - v.x) * lerpK; v.y += (gl.y - v.y) * lerpK; } if (vis(v.x, v.y, 40)) list.push({ y: v.y, o: gl, k: 6 }); }
   list.sort((a, b) => a.y - b.y);
   /* canopies thin out over anyone standing behind them */
-  if (z > 0.9) for (const q of list) if (q.k === 5) { const x = q.o[V].x, y = q.o[V].y, sel = q.o.id === App.sel; for (let dy = 0; dy <= 48; dy += 48) for (let dx = -20; dx <= 20; dx += 40) { const cell = Ground.dgrid[S.cellOf(x + dx, y + dy)]; for (const d of cell) if (d.y > y && d.y - y < 50 * d.s && Math.abs(d.x - x) < 21 * d.s) d.hid = sel ? 2 : Math.max(1, d.hid); } }
+  if (z > 0.9) for (const q of list) if (q.k === 5) { const x = q.o[V].x, y = q.o[V].y, sel = q.o.id === App.sel || Cinema.star(q.o.id); for (let dy = 0; dy <= 48; dy += 48) for (let dx = -20; dx <= 20; dx += 40) { const cell = Ground.dgrid[S.cellOf(x + dx, y + dy)]; for (const d of cell) if (d.y > y && d.y - y < 50 * d.s && Math.abs(d.x - x) < 21 * d.s) d.hid = sel ? 2 : Math.max(1, d.hid); } }
   for (const q of list) if (q.k === 7) { const o = q.o, x = o[V].x, y = o[V].y, w = 32 * o.size; for (let dy = 0; dy <= 64; dy += 32) for (let dx = -64; dx <= 64; dx += 64) for (const d of Ground.dgrid[S.cellOf(clamp(x + dx, 0, WPX - 1), clamp(y + dy, 0, WPY - 1))]) if (d.y > y && d.y - y < 50 * d.s && Math.abs(d.x - x) < w + 14 * d.s) d.hid = 2; }
 
   /* shadows: one path, stretched away from a low sun */
@@ -5216,6 +5286,7 @@ function drawScene(t, dt) {
 
   /* still water gives things back upside down */
   if (z > 0.8 && S.snow < 0.5) { for (const q of list) { const o = q.o; if (q.k > 2 || q.k === 9) continue; const x = o.x, y = o.y; if (S.tileAt(x, y + 13) > T_SHALLOW) continue; g.save(); g.translate(x + Math.sin(t * 1.8 + y) * 0.7, y + 2); g.scale(1, -0.62); g.globalAlpha = 0.2; if (q.k === 1) { if (o.k !== 'fire') { const c_ = S.clans[o.clan], sp = structSprite(o, c_ ? c_.hue : 30, 0, o.clan % 4); g.drawImage(sp.cv, -24, -54, 48, 60); } } else if (o.k === 'tree') { const sp = treeSprite(o.sp, o.cv, yb, 0); g.drawImage(sp.cv, -20 * o.s, -50 * o.s, 40 * o.s, 52 * o.s); } g.restore(); } g.globalAlpha = 1; }
+  Air.contact(g, now, z);
   const O = S.observer, lights = Coven.light(t, []), wind = S.weather.wind * (0.4 + S.weather.inten);
   for (const q of list) {
     const o = q.o;
@@ -5253,6 +5324,7 @@ function drawScene(t, dt) {
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(LCV, 0, 0, W, H);
   g.globalCompositeOperation = 'lighter'; base();
   if (Sky.night > 0.1) for (const l of lights) if (l[2] < 90 && l[5]) { g.globalAlpha = Math.min(0.42, l[4] * Sky.night * 0.5); const r = l[2] * 0.42; g.drawImage(disc(l[3]), l[0] - r, l[1] - r, r * 2, r * 2); }
+  Air.light(g, t, z, vis, vx0, vy0, vx1, vy1);
   /* fireflies on warm nights */
   if (Sky.night > 0.35 && S.seasonIdx() < 3 && S.snow < 0.1 && z > 0.5) { const d = disc('#e6f28a'); for (let i = 0; i < 90; i++) { const x = (h01(i, 11) * WPX + Math.sin(t * 0.3 + i) * 40), y = (h01(i, 12) * WPY + Math.cos(t * 0.37 + i * 2) * 26); if (!vis(x, y, 0) || S.tileAt(x, y) < T_MEADOW) continue; g.globalAlpha = Math.max(0, Math.sin(t * 1.7 + i * 1.9)) * Sky.night; g.drawImage(d, x - 5, y - 5, 10, 10); } }
   g.globalAlpha = 1; drawParticles(g, dt, z, true); g.globalCompositeOperation = 'source-over';
@@ -5647,6 +5719,44 @@ const Graves = {
 };
 
 /* =====================================================================
+   Section 7g: the air and the ground between things. Wildflowers that come
+   and go with the seasons, light coming down between trees, dust turning
+   gold in it, and the small dark place under everything that touches the
+   ground. Drawing only: nothing in here is known to the world itself.
+   ===================================================================== */
+const Air = {
+  src: null, rid: '', beds: [], rays: [],
+  /* where flowers grow and where light falls: worked out from the land whenever its scenery is */
+  build() {
+    if (this.src === Ground.decor) return; this.src = Ground.decor; const T = S.type, B = this.beds = [], R = this.rays = []; let last = null;
+    for (let ty = 2; ty < WH - 2; ty += 2) for (let tx = 2; tx < WW - 2; tx += 2) { if (T[ty * WW + tx] !== T_MEADOW) continue; const m = h01((tx / 9) | 0, ((ty / 7) | 0) + 401), r = h01(tx + 211, ty + 87); if (r > 0.045 + m * m * 0.3) continue; const x = tx * TILE + h01(tx, ty + 61) * 26, y = ty * TILE + h01(tx + 61, ty) * 22; if (S.sgrid[S.cellOf(x, y)].some(s => Math.abs(s.x - x) < 26 && Math.abs(s.y - y) < 22)) continue; B.push(x, y, (m * 97 | 0) % 5, (r * 7919) % 1); }
+    for (const d of Ground.decor) if (d.k === 'tree' && T[((d.y / TILE) | 0) * WW + ((d.x / TILE) | 0)] === T_FOREST && h01(d.x | 0, (d.y | 0) + 9) < 0.13 && (!last || Math.hypot(d.x - last.x, d.y - last.y) > 50)) { R.push(last = { x: d.x + 12, y: d.y + 10, w: 13 + h01(d.y | 0, 3) * 16, h: 74 + h01(d.x | 0, 5) * 50, p: h01(d.x | 0, d.y | 0) * 9 }); }
+  },
+  HUE: [['#f7f1e6', '#ffd86b'], ['#e79ad0', '#fff0c0'], ['#8fa8f5', '#ffe9a8'], ['#ffb347', '#8a4a20'], ['#e8675f', '#3c2430']],
+  bed(k, seed) {
+    return sprite('bed' + k + '_' + seed, 44, 30, g => { const C = this.HUE[k]; g.lineCap = 'round'; for (let i = 0; i < 11; i++) { const a = h01(i + seed * 31, k + 5) * TAU, q = Math.sqrt(h01(i + 3, seed * 17 + k)), x = 22 + Math.cos(a) * q * 17, y = 21 + Math.sin(a) * q * 6.5, h = 4 + h01(i, seed + 40) * 4; g.strokeStyle = i % 3 ? '#4f7d45' : '#6b9450'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 0.8, y - h * 0.5, x, y - h); g.stroke(); if (i % 4 === 3) continue; const s = 1.15 + h01(i, seed) * 0.6; for (let p = 0; p < 5; p++) { const b = p / 5 * TAU + i; blob(g, x + Math.cos(b) * s, y - h + Math.sin(b) * s * 0.8, s * 0.72, s * 0.62, C[0]); } blob(g, x, y - h, s * 0.5, s * 0.45, C[1]); } });
+  },
+  flowers(g, t, z, vis) {
+    this.build(); if (z < 0.85) return; const f = S.yearFrac() * 4, a = clamp01(Math.min((f + 0.15) * 3, (2.5 - f) * 2)) * (1 - clamp01(S.snow * 2)) * clamp01((z - 0.85) * 4); if (a < 0.02) return; const B = this.beds; g.globalAlpha = a;
+    for (let i = 0; i < B.length; i += 4) { const x = B[i], y = B[i + 1]; if (!vis(x, y, 20) || Graves.on(x, y) || (S.arena && S.inArena(x, y, 26))) continue; const sp = this.bed(B[i + 2], (B[i + 3] * 4) | 0), w = Math.sin(t * 1.2 + x * 0.04) * 0.035 + S.weather.wind * 0.03; g.save(); g.translate(x, y); g.transform(1, 0, -w, 1, 0, 0); g.drawImage(sp.cv, -20, -19, 40, 27); g.restore(); } g.globalAlpha = 1;
+  },
+  /* the dark line where a thing meets the ground */
+  contact(g, now, z) {
+    if (z < 1) return; g.fillStyle = 'rgba(10,18,22,' + (0.2 * clamp01((z - 1) * 3)).toFixed(3) + ')'; g.beginPath();
+    for (const q of list) { const o = q.o; let x = o.x, y = o.y, r = 0; if (o.held) continue; if (q.k === 5) { x = o[V].x; y = o[V].y; r = bodySize(o, now) * 0.46; } else if (q.k === 2) { if (o.k === 'tree') r = 5.5 * o.s; else if (o.k === 'rock') r = 9 * o.s; } else if (q.k === 1 && o.prog >= 0.5) r = o.k === 'hut' ? 17 : o.k === 'totem' ? 6 : 0; else if (q.k === 3) r = o.k === 'berry' ? 6 : 0; if (r) { g.moveTo(x + r, y + 0.6); g.ellipse(x, y + 0.6, r, r * 0.3, 0, 0, TAU); } } g.fill();
+  },
+  /* added over the scene, so this only ever brightens it */
+  light(g, t, z, vis, vx0, vy0, vx1, vy1) {
+    const W_ = S.weather, clear = 1 - clamp01((W_.kind === 'clear' || W_.kind === 'heat' ? 0 : 1) * W_.inten * 1.6), day = clamp01(1 - Sky.night * 3.2) * clear; if (day < 0.05 || App.speed >= 30) return;
+    const u = ((S.time % DAY) / DAY) / S.dayLen(), low = clamp01(Math.abs(u - 0.5) * 2.4 - 0.1), side = u < 0.5 ? 1 : -1;
+    if (z > 0.95) { const sp = sprite('ray', 40, 100, c => { const q = c.createLinearGradient(0, 0, 0, 100); q.addColorStop(0, 'rgba(255,232,170,0)'); q.addColorStop(0.3, 'rgba(255,230,165,.55)'); q.addColorStop(0.8, 'rgba(255,224,150,.36)'); q.addColorStop(1, 'rgba(255,220,140,0)'); c.fillStyle = q; c.fillRect(0, 0, 40, 100); c.globalCompositeOperation = 'destination-in'; const e = c.createLinearGradient(0, 0, 40, 0); e.addColorStop(0, 'rgba(0,0,0,0)'); e.addColorStop(0.5, '#000'); e.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = e; c.fillRect(0, 0, 40, 100); });
+      const k = clamp01((z - 0.95) * 3) * day * (0.12 + low * 0.3); let n = 0; for (const r of this.rays) { if (!vis(r.x, r.y, 60) || ++n > 16) continue; g.save(); g.globalAlpha = k * (App.calm ? 0.8 : 0.72 + 0.28 * Math.sin(t * 0.35 + r.p)); g.translate(r.x, r.y); g.transform(1, 0, side * (0.22 + low * 0.4), 1, 0, 0); g.drawImage(sp.cv, -r.w / 2, -r.h, r.w, r.h + 6); g.restore(); } }
+    if (z > 1.15 && !App.calm) { const d = disc('#ffe2a0'), cell = 230, k = clamp01((z - 1.15) * 3) * day * (0.4 + low * 0.5); for (let cy = Math.floor(vy0 / cell); cy <= vy1 / cell; cy++) for (let cx = Math.floor(vx0 / cell); cx <= vx1 / cell; cx++) for (let i = 0; i < 7; i++) { const p = h01(cx * 13 + i, cy * 7 + 301) * TAU, x = (cx + h01(cx + i * 5, cy + 311)) * cell + Math.sin(t * 0.21 + p) * 26, y = (cy + h01(cx + 17, cy * 3 + i + 321)) * cell + Math.cos(t * 0.17 + p * 2) * 18 - ((t * 3 + p * 40) % 30), a = Math.sin(t * 0.6 + p * 3) * 0.5 + 0.5; if (a < 0.1) continue; g.globalAlpha = a * k; const s = 1.5 + h01(i, cx + cy) * 1.7; g.drawImage(d, x - s, y - s, s * 2, s * 2); } }
+    g.globalAlpha = 1;
+  }
+};
+
+/* =====================================================================
    Section 8: procedural audio. Nothing is sampled. Voices come from genes, and
    birdsong from the seed of the world.
    ===================================================================== */
@@ -5827,7 +5937,7 @@ function memText(c, m) {
     case 'food': return m.w ? who + ' told me where to find ' + plantName(m.n) + '.' : 'I found ' + plantName(m.n) + ' there.';
     case 'danger': return m.w ? who + ' warned me about that place.' : 'I was hurt or hunted there.';
     case 'death': return who + ' ' + (CAUSE_TEXT[m.n] || 'died') + '.'; case 'gift': return 'Food fell from the sky.'; case 'wrath': return 'The sky struck at us.';
-    case 'fight': return m.v < -0.4 ? who + ' beat me in a fight.' : 'I fought ' + who + ' and won.'; case 'kind': return who + ' tended me when I was hurt.'; case 'mate': return who + ' and I chose each other.';
+    case 'fight': return m.v < -0.4 ? who + ' beat me in a fight.' : 'I fought ' + who + ' and won.'; case 'kind': return who + ' tended me when I was hurt.'; case 'comforted': return 'I was low, and the Watcher stayed with me until it passed.'; case 'heldby': return who + ' held me, and did not say anything.'; case 'mate': return who + ' and I chose each other.';
     case 'birth': return who + ' was born.'; case 'found': return 'I worked out ' + (SKILLS[m.n] ? SKILLS[m.n].name : 'something new') + ' by myself.'; case 'rite': return 'We kept ' + cap(m.n || 'the rite') + ' together.'; case 'famine': return m.w ? who + (m.n === 'warned' ? ' told us to store food.' : ' foresaw a famine and warned me.') : 'The famine. We starved.';
     case 'spoke': return 'The Watcher spoke to me: ' + m.n; case 'unanswered': return 'I begged the Watcher, and nothing came.'; case 'made': return 'I made a ' + m.n + '.'; case 'built': return 'I finished the ' + (STRUCT[m.n] ? STRUCT[m.n].label : 'work') + '.'; case 'learned': return (m.b || who) + ' taught me ' + (SKILLS[m.n] ? SKILLS[m.n].name : 'something') + '.';
   }
@@ -5838,7 +5948,7 @@ function kinLabel(c, id) {
   if (L && ((c.mo && L.mo === c.mo) || (c.fa && L.fa === c.fa))) return 'sibling'; const r = c.rel[id]; if (!r) return ''; return r[0] < -0.3 ? 'rival' : r[0] > 0.35 ? 'friend' : 'acquaintance';
 }
 function stageOf(c) { const a = S.time - c.born; return a < CHILD ? 'child' : a > c.life * 0.78 ? 'elder' : 'adult'; }
-const ACT_LABEL = { idle: 'Rest here', explore: 'Explore', forage: 'Search for food', eat: 'Eat', flee: 'Flee', hide: 'Hide', sleep: 'Sleep', chat: 'Seek company', seek: 'Go to my people', follow: 'Stay close', play: 'Play', court: 'Court', haul: 'Carry food', build: 'Build', craft: 'Make something', found: 'Start building', sow: 'Sow', rite: 'Join the rite', mourn: 'Mourn', gaze: 'Look at you', plead: 'Beg you', defy: 'Defy you', deface: 'Deface the totem', fight: 'Fight', tend: 'Tend the hurt', mob: 'Fight it together', channel: 'Use their gift', revere: 'Approach the being', march: 'March', petition: 'Go to the altar', hex: 'Work in the dark', held: 'Hang in the air', migrate: 'Migrate' };
+const ACT_LABEL = { idle: 'Rest here', explore: 'Explore', forage: 'Search for food', eat: 'Eat', flee: 'Flee', hide: 'Hide', sleep: 'Sleep', chat: 'Seek company', seek: 'Go to my people', follow: 'Stay close', play: 'Play', court: 'Court', haul: 'Carry food', build: 'Build', craft: 'Make something', found: 'Start building', sow: 'Sow', rite: 'Join the rite', mourn: 'Mourn', gaze: 'Look at you', plead: 'Beg you', defy: 'Defy you', deface: 'Deface the totem', fight: 'Fight', hold: 'Hold them', tend: 'Tend the hurt', mob: 'Fight it together', channel: 'Use their gift', revere: 'Approach the being', march: 'March', petition: 'Go to the altar', hex: 'Work in the dark', held: 'Hang in the air', migrate: 'Migrate' };
 
 const UI = {
   tab: 'who', open: false, filt: 'all', newsQ: [], newsT: 0, last: 0, html: {}, chart: null, table: false,
@@ -5968,7 +6078,7 @@ const UI = {
   /* ---------- settings ---------- */
   r_set(first) {
     if (!first) { this.put('s_mus', !Music.on || !Snd.on ? 'Written on the spot, a new piece each time.' : Music.now ? 'Now playing: “' + Music.now + '”. <button class="lk" data-act="skipmus">Play something else</button>' : 'A pause between pieces. The next one is on its way.'); this.put('s_info', 'Seed ' + S.seed + ' · ' + Math.round(App.fps) + ' fps · ' + S.creatures.length + ' minds' + (App.saved ? ' · saved ' + (Date.now() - App.saved < 60000 ? 'just now' : Math.round((Date.now() - App.saved) / 60000) + ' min ago') : '')); this.put('s_names', (() => { const n = S.lookAlikes(false); return n ? n + ' of the ' + S.creatures.length + ' here have a name very close to someone else’s. Pinned ones keep theirs.' : 'No two Ombri here have names that are easy to mix up.'; })()); this.put('aimind', AI.on() && AI.cfg.minds !== false ? (AI.err ? 'The last attempt failed: ' + esc(AI.err) + '. Trying again more slowly.' : 'About ' + Math.round(3600 / (AI.cfg.every || 60)) + ' thoughts an hour while the world runs. Pausing stops them.') : ''); return; } const a = AI.cfg;
-    $('body').innerHTML = '<h3>World</h3><p class="dim" id="s_info"></p><div class="btns"><button data-act="toRealms">Make or visit another realm</button></div><h3>Save</h3><div class="btns"><button data-act="save">Save</button><button data-act="load">Load last save</button><button data-act="export">Export file</button><button data-act="import">Import file</button></div><p class="dim">The world also saves itself every two minutes and when you leave. Export the ones you love: clearing your browser data erases them.</p><h3>Names</h3><p class="dim" id="s_names"></p><div class="btns"><button data-act="names">Rename the look-alikes</button></div><h3>Sound and motion</h3><label class="line">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="' + Snd.vol + '"></label><label class="line"><span>Background music</span><input type="checkbox" id="mus" ' + (Music.on ? 'checked' : '') + '></label><label class="line">Music volume <input type="range" id="mvol" min="0" max="1" step="0.05" value="' + Music.vol + '"></label><p class="dim" id="s_mus"></p><label class="line"><span>Calm mode: no flashes or shaking</span><input type="checkbox" id="calm" ' + (App.calm ? 'checked' : '') + '></label><label class="line"><span>Slow to 1× when someone reaches the altar</span><input type="checkbox" id="slow" ' + (App.slow !== false ? 'checked' : '') + '></label><label class="line"><span>Mark battles and raids on the world</span><input type="checkbox" id="fights" ' + (App.fights !== false ? 'checked' : '') + '></label><label class="line"><span>Tell me when a battle starts</span><input type="checkbox" id="alarm" ' + (App.alarm !== false ? 'checked' : '') + '></label><h3>How this world works</h3><label class="line"><span>Life goes on while I am away</span><input type="checkbox" id="live" ' + (App.live !== false ? 'checked' : '') + '></label><label class="line"><span>Miracles cost belief in this world</span><input type="checkbox" id="paid" ' + (S.belief.free ? '' : 'checked') + '></label><label class="line"><span>Dark magic can take hold in this world</span><input type="checkbox" id="dark" ' + (S.shadow.off ? '' : 'checked') + '></label><p class="dim">A night away is about ten days to them, and never more than a year. To make them wait for you, pause before you leave.</p><h3>A voice for them (optional)</h3><p class="dim">Connect a language model and you can hold a conversation with one creature. It is told only what that creature really knows, feels and remembers. Off by default; nothing else needs it.</p><label class="line"><span>Use a language model</span><input type="checkbox" id="aion" ' + (a.on ? 'checked' : '') + '></label><div class="chips"><button data-ai="ollama">Ollama, on this computer</button><button data-ai="claude">Claude</button></div><label class="fld">Endpoint<input id="aiurl" value="' + esc(a.url) + '" spellcheck="false"></label><label class="fld">Model<input id="aimodel" value="' + esc(a.model) + '" list="models" placeholder="llama3.2" spellcheck="false"><datalist id="models"></datalist></label><label class="fld">Key, if it needs one<input id="aikey" type="password" value="' + esc(a.key) + '" autocomplete="off"></label><label class="line"><span>Let leaders, holy ones and beings think for themselves</span><input type="checkbox" id="aiminds" ' + (a.minds === false ? '' : 'checked') + '></label><label class="line"><span>One of them thinks every</span><select id="aievery">' + [[30, '30 seconds'], [60, 'minute'], [120, '2 minutes'], [300, '5 minutes']].map(q => '<option value="' + q[0] + '"' + ((a.every || 60) === q[0] ? ' selected' : '') + '>' + q[1] + '</option>').join('') + '</select></label><p class="dim" id="aimind"></p><div class="btns"><button data-act="aitest">Test connection</button></div><p class="dim" id="aistat" role="status">Settings, including the key, stay in this browser. For Ollama, start it with OLLAMA_ORIGINS=* so a local file may reach it.</p><h3>Keys</h3><div class="keys"><span>Space</span>pause<span>1–5</span>speed<span>Drag, WASD</span>pan<span>Wheel, + −</span>zoom<span>Home</span>see everything<span>F</span>follow<span>Q E C B G X</span>tools<span>N</span>next one worth seeing<span>/</span>find by name<span>O P</span>altar, realms<span>R T</span>raise, lower<span>H</span>hide the interface<span>M</span>mute<span>Esc</span>cancel</div><div class="btns"><button data-act="intro">Replay the introduction</button></div>'; this.html = {}; this.render(false);
+    $('body').innerHTML = '<h3>World</h3><p class="dim" id="s_info"></p><div class="btns"><button data-act="toRealms">Make or visit another realm</button></div><h3>Save</h3><div class="btns"><button data-act="save">Save</button><button data-act="load">Load last save</button><button data-act="export">Export file</button><button data-act="import">Import file</button></div><p class="dim">The world also saves itself every two minutes and when you leave. Export the ones you love: clearing your browser data erases them.</p><h3>Names</h3><p class="dim" id="s_names"></p><div class="btns"><button data-act="names">Rename the look-alikes</button></div><h3>Sound and motion</h3><label class="line">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="' + Snd.vol + '"></label><label class="line"><span>Background music</span><input type="checkbox" id="mus" ' + (Music.on ? 'checked' : '') + '></label><label class="line">Music volume <input type="range" id="mvol" min="0" max="1" step="0.05" value="' + Music.vol + '"></label><p class="dim" id="s_mus"></p><label class="line"><span>Calm mode: no flashes or shaking</span><input type="checkbox" id="calm" ' + (App.calm ? 'checked' : '') + '></label><label class="line"><span>Slow to 1× when someone reaches the altar</span><input type="checkbox" id="slow" ' + (App.slow !== false ? 'checked' : '') + '></label><label class="line"><span>Mark battles and raids on the world</span><input type="checkbox" id="fights" ' + (App.fights !== false ? 'checked' : '') + '></label><label class="line"><span>Tell me when a battle starts</span><input type="checkbox" id="alarm" ' + (App.alarm !== false ? 'checked' : '') + '></label><h3>How this world works</h3><label class="line"><span>Life goes on while I am away</span><input type="checkbox" id="live" ' + (App.live !== false ? 'checked' : '') + '></label><label class="line"><span>Miracles cost belief in this world</span><input type="checkbox" id="paid" ' + (S.belief.free ? '' : 'checked') + '></label><label class="line"><span>Dark magic can take hold in this world</span><input type="checkbox" id="dark" ' + (S.shadow.off ? '' : 'checked') + '></label><p class="dim">A night away is about ten days to them, and never more than a year. To make them wait for you, pause before you leave.</p><h3>A voice for them (optional)</h3><p class="dim">Connect a language model and you can hold a conversation with one creature. It is told only what that creature really knows, feels and remembers. Off by default; nothing else needs it.</p><label class="line"><span>Use a language model</span><input type="checkbox" id="aion" ' + (a.on ? 'checked' : '') + '></label><div class="chips"><button data-ai="ollama">Ollama, on this computer</button><button data-ai="claude">Claude</button></div><label class="fld">Endpoint<input id="aiurl" value="' + esc(a.url) + '" spellcheck="false"></label><label class="fld">Model<input id="aimodel" value="' + esc(a.model) + '" list="models" placeholder="llama3.2" spellcheck="false"><datalist id="models"></datalist></label><label class="fld">Key, if it needs one<input id="aikey" type="password" value="' + esc(a.key) + '" autocomplete="off"></label><label class="line"><span>Let leaders, holy ones and beings think for themselves</span><input type="checkbox" id="aiminds" ' + (a.minds === false ? '' : 'checked') + '></label><label class="line"><span>One of them thinks every</span><select id="aievery">' + [[30, '30 seconds'], [60, 'minute'], [120, '2 minutes'], [300, '5 minutes']].map(q => '<option value="' + q[0] + '"' + ((a.every || 60) === q[0] ? ' selected' : '') + '>' + q[1] + '</option>').join('') + '</select></label><p class="dim" id="aimind"></p><div class="btns"><button data-act="aitest">Test connection</button></div><p class="dim" id="aistat" role="status">Settings, including the key, stay in this browser. For Ollama, start it with OLLAMA_ORIGINS=* so a local file may reach it.</p><h3>Keys</h3><div class="keys"><span>Space</span>pause<span>1–5</span>speed<span>Drag, WASD</span>pan<span>Wheel, + −</span>zoom<span>Home</span>see everything<span>F</span>follow<span>Q E C B G X</span>tools<span>J</span>next one worth seeing<span>N</span>music<span>K</span>watch it like a film<span>/</span>find by name<span>O P</span>altar, realms<span>R T</span>raise, lower<span>H</span>hide the interface<span>M</span>mute<span>Esc</span>cancel</div><div class="btns"><button data-act="intro">Replay the introduction</button></div>'; this.html = {}; this.render(false);
   },
   change(e) { const id = e.target.id; if (id === 'mus' && e.target.checked !== Music.on) toggleMusic(); if (id === 'calm') { App.calm = e.target.checked; savePrefs(); } if (id === 'fights') { App.fights = e.target.checked; savePrefs(); } if (id === 'alarm') { App.alarm = e.target.checked; savePrefs(); } if (id === 'slow') { App.slow = e.target.checked; savePrefs(); } if (id === 'live') { App.live = e.target.checked; savePrefs(); } if (id === 'dark') { S.shadow.off = e.target.checked ? 0 : 1; } if (id === 'paid') { S.belief.free = e.target.checked ? 0 : 1; this.html = {}; this.last = 0; } if (/^ai/.test(id)) { AI.cfg.on = $('aion').checked; AI.cfg.url = $('aiurl').value.trim().replace(/\/+$/, ''); AI.cfg.model = $('aimodel').value.trim(); AI.cfg.key = $('aikey').value; AI.cfg.minds = $('aiminds').checked; AI.cfg.every = +$('aievery').value; AI.wait = 0; savePrefs(); } },
   click(e) {
@@ -6106,8 +6216,8 @@ function toggleMusic() { if (!Snd.on) { Snd.on = true; Music.on = false; } Snd.s
 document.addEventListener('visibilitychange', () => { if (Snd.ac) { if (document.hidden) Snd.ac.suspend(); else Snd.ac.resume(); } });
 function toggleMute() { Snd.on = !Snd.on; Snd.start(); Snd.apply(); savePrefs(); UI.sync(); }
 function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => UI.toast('This browser refused fullscreen. F11 works too.')); }
-function setTool(t) { if (App.tool === 'carry' && t !== 'carry') Hand.putBack(); App.tool = t; $('wrath').hidden = true; UI.sync(); }
-function select(id, go) { App.sel = id; const c = S.cById.get(id); if (c) S.gaze(id); if (go && c) { App.follow = true; Cam.tz = Math.max(Cam.tz, 2.2); } else if (go) App.follow = false; UI.show('who'); }
+function setTool(t) { Mouse.wait = null; if (App.tool === 'carry' && t !== 'carry') Hand.putBack(); App.tool = t; $('wrath').hidden = true; UI.sync(); }
+function select(id, go) { App.sel = id; const c = S.cById.get(id); if (c) S.gaze(id); if (go && c) { App.follow = true; Cam.tz = Math.max(Cam.tz, 2.2); } else if (go) App.follow = false; UI.show('who'); if (c && !App.follow && UI.open) { const sx = toScrX(c.x), sy = toScrY(c.y); if (W > 760 ? sx > W - 520 : sy > H * 0.38) flyTo(c.x, c.y, Math.max(Cam.tz, 1.3)); } }
 /* without a language model the player can still speak, one real word at a time */
 function speakWord(con) {
   const c = S.cById.get(App.sel); if (!c) return; const dom = c.lex[con] || (S.lexDom[con] && S.lexDom[con].w); if (!dom) { AI.log(c.id, 'note', 'They have no word for ' + con + ' yet, so they hear only a hum.'); S.spoke(c.id, 'a sound with no meaning', 'wonder'); return; }
@@ -6131,18 +6241,20 @@ const Tab = {
   claim() { this.lost = false; try { localStorage.setItem(this.K, this.id); } catch (e) { /* storage is closed: nothing to guard */ } },
   check() { if (this.lost) return false; let o = null; try { o = localStorage.getItem(this.K); } catch (e) { return true; } if (!o || o === this.id) return true; this.lost = true; App.paused = true; UI.sync(); UI.toast('Emberglass is open in a newer window, so this one has stopped. Reload to carry on here.'); return false; }
 };
-function savePrefs() { try { localStorage.setItem(PREF, JSON.stringify({ ai: AI.cfg, on: Snd.on, vol: Snd.vol, mus: Music.on, mvol: Music.vol, calm: App.calm, slow: App.slow, live: App.live, folk: App.folk, fights: App.fights, alarm: App.alarm, bel: App.bel, shut: UI.shut, seen: Intro.seen })); } catch (e) { /* private mode: preferences last for this visit only */ } }
-function loadPrefs() { try { const p = JSON.parse(localStorage.getItem(PREF) || 'null'); if (p) { Object.assign(AI.cfg, p.ai || {}); Snd.on = p.on !== false; if (typeof p.vol === 'number') Snd.vol = p.vol; Music.on = p.mus !== false; if (typeof p.mvol === 'number') Music.vol = p.mvol; App.calm = !!p.calm; App.slow = p.slow !== false; App.live = p.live !== false; App.folk = !!p.folk; App.fights = p.fights !== false; App.alarm = p.alarm !== false; App.bel = !!p.bel; UI.shut = p.shut || {}; Intro.seen = !!p.seen; } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) App.calm = true; } catch (e) { /* unreadable preferences fall back to defaults */ } }
+function savePrefs() { try { localStorage.setItem(PREF, JSON.stringify({ ai: AI.cfg, on: Snd.on, vol: Snd.vol, mus: Music.on, mvol: Music.vol, calm: App.calm, slow: App.slow, live: App.live, folk: App.folk, fights: App.fights, alarm: App.alarm, notes: App.notes, bel: App.bel, shut: UI.shut, seen: Intro.seen })); } catch (e) { /* private mode: preferences last for this visit only */ } }
+function loadPrefs() { try { const p = JSON.parse(localStorage.getItem(PREF) || 'null'); if (p) { Object.assign(AI.cfg, p.ai || {}); Snd.on = p.on !== false; if (typeof p.vol === 'number') Snd.vol = p.vol; Music.on = p.mus !== false; if (typeof p.mvol === 'number') Music.vol = p.mvol; App.calm = !!p.calm; App.slow = p.slow !== false; App.live = p.live !== false; App.folk = !!p.folk; App.fights = p.fights !== false; App.alarm = p.alarm !== false; App.notes = p.notes !== false; App.bel = !!p.bel; UI.shut = p.shut || {}; Intro.seen = !!p.seen; } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) App.calm = true; } catch (e) { /* unreadable preferences fall back to defaults */ } }
+/* whether time was stopped belongs to the world, and comes back with it */
+function keepPause() { S.still = (Cinema.on ? Cinema.was.paused : App.paused) ? 1 : 0; }
 function saveLocal(loud) {
-  if (!S || Realms.moving || !Tab.check()) return; S.left = App.paused && !Away.on && !Away.open ? 0 : Date.now(); const s = JSON.stringify(S.serialize()); let ok = true; try { localStorage.setItem(KEY, s); } catch (e) { ok = false; try { localStorage.removeItem(KEY); } catch (e2) { /* storage is closed to this page */ } }
+  if (!S || Realms.moving || !Tab.check()) return; keepPause(); S.left = S.still && !Away.on && !Away.open ? 0 : Date.now(); const s = JSON.stringify(S.serialize()); let ok = true; try { localStorage.setItem(KEY, s); } catch (e) { ok = false; try { localStorage.removeItem(KEY); } catch (e2) { /* storage is closed to this page */ } }
   tight = !ok; lastSave = performance.now(); App.saved = Date.now(); if (App.leaving && ok) return; Realms.put(S.rid, s).then(kept => { if (loud) UI.toast(ok || kept ? 'Saved ' + S.land.name + '.' : 'This browser would not store the save. Use Export file instead.'); }); Realms.note();
 }
 function loadLocal(loud) { let raw = null; try { raw = localStorage.getItem(KEY); if (raw) { adopt(Sim.load(JSON.parse(raw))); if (loud) UI.toast('World restored.'); return true; } if (loud) UI.toast('There is no save in this browser yet.'); } catch (e) { if (S) setWorld(S.ww, S.wh); if (loud) UI.toast('That save could not be read.'); } return false; }
 function exportWorld() { const b = new Blob([JSON.stringify(Object.assign(S.serialize(), Heaven.R.length ? { heaven: Heaven.pack() } : {}))], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'emberglass-' + S.seed + '-year' + (Math.floor(S.time / YEAR) + 1) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); UI.toast('World exported.'); }
-function importWorld(f) { const r = new FileReader(); r.onload = async () => { if (Realms.full()) { UI.toast('You have ' + Realms.MAX + ' realms. Let one go first, then import.'); return; } let o = null; try { o = JSON.parse(r.result); if (!o || !Array.isArray(o.creatures)) throw new Error('shape'); if (Array.isArray(o.heaven) && !Heaven.R.length) { Heaven.fill(o.heaven); Heaven.save(); Heaven.badge(); } delete o.heaven; } catch (e) { UI.toast('That file is not an Emberglass world.'); return; } const back = [S.ww, S.wh]; await Realms.stash(); try { const s = Sim.load(o); s.rid = Realms.newId(); adopt(s); saveLocal(false); UI.toast('Imported as a new realm. The one you were in is safe.'); } catch (e) { setWorld(back[0], back[1]); UI.toast('That file is not an Emberglass world.'); } }; r.readAsText(f); }
+function importWorld(f) { const r = new FileReader(); r.onload = async () => { if (Realms.full()) { UI.toast('You have ' + Realms.MAX + ' realms. Let one go first, then import.'); return; } let o = null; try { o = JSON.parse(r.result); if (!o || !Array.isArray(o.creatures)) throw new Error('shape'); if (Array.isArray(o.heaven) && !Heaven.R.length) { Heaven.fill(o.heaven); Heaven.save(); Heaven.badge(); } delete o.heaven; } catch (e) { UI.toast('That file is not an Emberglass world.'); return; } const back = [S.ww, S.wh]; if (!await Realms.stash()) { UI.toast('This browser has no room for another realm. Let one go first, then import.'); return; } try { const s = Sim.load(o); s.rid = Realms.newId(); adopt(s); saveLocal(false); UI.toast('Imported as a new realm. The one you were in is safe.'); } catch (e) { setWorld(back[0], back[1]); UI.toast('That file is not an Emberglass world.'); } }; r.readAsText(f); }
 function adopt(sim) {
   if (!sim.rid) sim.rid = Realms.newId(); Hand.ids = []; UI.draft = null; UI.pk = null;
-  S = sim; setPalette(S.land); speech.clear(); AI.mind = {}; AI.turns = {}; App.sel = 0; App.being = 0; App.follow = false; App.acc = 0; App.alpha = 1; parts.length = 0; bubbles.clear(); live.clear(); cracks.length = 0; Atlas.reset(); Ground.reset(); AI.logs = {}; AI.voice = null; UI.newsQ.length = 0; UI.chart = null;
+  S = sim; setPalette(S.land); speech.clear(); AI.mind = {}; AI.turns = {}; App.sel = 0; App.being = 0; App.follow = false; App.acc = 0; App.alpha = 1; Cinema.stop(true); App.paused = !!S.still; parts.length = 0; bubbles.clear(); live.clear(); cracks.length = 0; Atlas.reset(); Ground.reset(); AI.logs = {}; AI.voice = null; UI.newsQ.length = 0; UI.chart = null;
   const b = S.creatures.length ? S.clans.filter(c => !c.dead && c.n > 0).sort((p, q) => q.n - p.n)[0] : null, p = b || S.start || { x: WPX / 2, y: WPY / 2 }; Cam.z = minZoom(); Cam.x = WPX / 2; Cam.y = WPY / 2; flyTo(p.x, p.y, Math.max(2.1, W / 900)); Sky.c = ambient(S); if (UI.open) UI.show(UI.tab);
 }
 
@@ -6155,19 +6267,23 @@ const Intro = {
 
 /* ---------- input ---------- */
 const keys = {}, ptrs = new Map(); let pinch = 0;
+/* a finger is not a mouse. A power goes off when the finger lifts, or after it has stayed down a moment for the ones that
+   are painted, so two fingers coming down to pinch never spend a meteor */
+const PAINT = t => t === 'raise' || t === 'lower' || !!LAND[t], slop = e => e.pointerType === 'mouse' ? 5 : 11;
+function touchTick(now) { const w = Mouse.wait; if (!w || now - w.t < 150) return; if (PAINT(App.tool)) { Mouse.wait = null; useTool(0.016, true); } else if (App.tool === 'carry') { Mouse.wait = null; useTool(0.016, true); } }
 function bindInput() {
   const mv = e => { Mouse.sx = e.clientX; Mouse.sy = e.clientY; Mouse.wx = toWorldX(e.clientX); Mouse.wy = toWorldY(e.clientY); Mouse.lastMove = performance.now(); Mouse.inside = true; };
-  CV.addEventListener('pointerdown', e => { Snd.start(); CV.setPointerCapture(e.pointerId); mv(e); ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const p = [...ptrs.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); Mouse.act = false; return; } Mouse.down = true; Mouse.moved = 0; Mouse.pan = App.tool === 'observe' || e.button !== 0 || (App.tool === 'carry' && !Hand.ids.length && !pickAt(e.clientX, e.clientY)); Mouse.act = !Mouse.pan; $('wrath').hidden = true; if (Mouse.act) useTool(0.016, true); if (Mouse.pan) CV.style.cursor = 'grabbing'; UI.sync(); });
-  CV.addEventListener('pointermove', e => { const q = ptrs.get(e.pointerId); mv(e); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY; if (ptrs.size === 2) { const p = [...ptrs.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (pinch > 0 && d > 0) zoomAt((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, d / pinch); pinch = d; Mouse.moved = 99; return; } Mouse.moved += Math.abs(dx) + Math.abs(dy); if (Mouse.pan && Mouse.moved > 5) { App.follow = false; Cam.tx -= dx / Cam.z; Cam.ty -= dy / Cam.z; Cam.x -= dx / Cam.z; Cam.y -= dy / Cam.z; } });
-  const up = e => { ptrs.delete(e.pointerId); if (App.tool === 'carry' && Mouse.act && Hand.fresh && Mouse.moved > 24) Hand.release(e.clientX, e.clientY); Hand.fresh = false; if (Mouse.down && Mouse.pan && Mouse.moved <= 5 && e.type === 'pointerup' && e.button === 0) { const w_ = Fights.press(e.clientX, e.clientY), b = w_ ? null : pickBeing(e.clientX, e.clientY), c = b || w_ ? null : pickAt(e.clientX, e.clientY); if (w_) { /* went to see */ } else if (b) selectBeing(b.id); else if (c) select(c.id); else if (Graves.press(e)) { /* someone is buried here */ } else if (Folk.press(e.clientX, e.clientY)) { /* opened a clan by its name */ } else if (e.pointerType !== 'mouse' && Ruins.at(Mouse.wx, Mouse.wy) && !S.nearestStruct(Mouse.wx, Mouse.wy + 10, 22, () => true)) { const q = S.ruinWords(Ruins.at(Mouse.wx, Mouse.wy)); UI.toast(q[0] + '. ' + q[1] + '.'); } else if (App.sel) { App.sel = 0; App.follow = false; if (UI.open && UI.tab === 'who') UI.hide(); } } Mouse.down = Mouse.act = false; if (e.pointerType === 'touch') Mouse.inside = false; UI.sync(); };
+  CV.addEventListener('pointerdown', e => { Snd.start(); CV.setPointerCapture(e.pointerId); mv(e); ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const p = [...ptrs.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); Mouse.act = false; Mouse.wait = null; return; } if (ptrs.size > 2) return; Mouse.down = true; Mouse.moved = 0; Mouse.wait = null; Mouse.pan = App.tool === 'observe' || e.button !== 0 || (App.tool === 'carry' && !Hand.ids.length && !pickAt(e.clientX, e.clientY)); Mouse.act = !Mouse.pan; $('wrath').hidden = true; if (Mouse.act) { if (e.pointerType === 'mouse') useTool(0.016, true); else Mouse.wait = { t: performance.now(), x: e.clientX, y: e.clientY }; } if (Mouse.pan) CV.style.cursor = 'grabbing'; UI.sync(); });
+  CV.addEventListener('pointermove', e => { const q = ptrs.get(e.pointerId); mv(e); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY; if (ptrs.size === 2) { const p = [...ptrs.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (pinch > 0 && d > 0) zoomAt((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, d / pinch); pinch = d; Mouse.moved = 99; return; } Mouse.moved += Math.abs(dx) + Math.abs(dy); if (Mouse.wait && Math.hypot(e.clientX - Mouse.wait.x, e.clientY - Mouse.wait.y) > 13) { const c_ = App.tool === 'carry'; if (c_ || PAINT(App.tool)) { if (c_) { const w = Mouse.wait, sx = Mouse.sx, sy = Mouse.sy; Mouse.sx = w.x; Mouse.sy = w.y; Mouse.wait = null; useTool(0.016, true); Mouse.sx = sx; Mouse.sy = sy; } } else { Mouse.wait = null; Mouse.act = false; Mouse.pan = true; } } if (Mouse.pan && Mouse.moved > slop(e)) { App.follow = false; Cam.tx -= dx / Cam.z; Cam.ty -= dy / Cam.z; Cam.x -= dx / Cam.z; Cam.y -= dy / Cam.z; } });
+  const up = e => { const two = ptrs.size > 1; ptrs.delete(e.pointerId); const w9 = Mouse.wait; Mouse.wait = null; if (w9 && Mouse.act && Mouse.down && !two && e.type === 'pointerup') useTool(0.016, true); if (App.tool === 'carry' && Mouse.act && Hand.fresh && Mouse.moved > 24) Hand.release(e.clientX, e.clientY); Hand.fresh = false; if (Mouse.down && Mouse.pan && !two && Mouse.moved <= slop(e) && e.type === 'pointerup' && e.button === 0) { const w_ = Fights.press(e.clientX, e.clientY), b = w_ ? null : pickBeing(e.clientX, e.clientY), c = b || w_ ? null : pickAt(e.clientX, e.clientY); if (w_) { /* went to see */ } else if (b) selectBeing(b.id); else if (c) select(c.id); else if (Graves.press(e)) { /* someone is buried here */ } else if (Folk.press(e.clientX, e.clientY)) { /* opened a clan by its name */ } else if (e.pointerType !== 'mouse' && Ruins.at(Mouse.wx, Mouse.wy) && !S.nearestStruct(Mouse.wx, Mouse.wy + 10, 22, () => true)) { const q = S.ruinWords(Ruins.at(Mouse.wx, Mouse.wy)); UI.toast(q[0] + '. ' + q[1] + '.'); } else if (App.sel) { App.sel = 0; App.follow = false; if (UI.open && UI.tab === 'who') UI.hide(); } } Mouse.down = Mouse.act = false; if (e.pointerType === 'touch') Mouse.inside = false; UI.sync(); };
   CV.addEventListener('pointerup', up); CV.addEventListener('pointercancel', up); CV.addEventListener('pointerleave', () => { if (!Mouse.down) Mouse.inside = false; }); CV.addEventListener('contextmenu', e => e.preventDefault()); CV.addEventListener('dblclick', e => { const c = pickAt(e.clientX, e.clientY); if (c) select(c.id, true); });
   CV.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY * (e.deltaMode ? 24 : 1), -240, 240) * 0.0016)); }, { passive: false });
   window.addEventListener('keydown', e => {
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (Heaven.on) { if (k === 'escape') Heaven.close(); return; } if (Away.on || Away.open) { if (k === 'escape') Away.close(); return; } keys[k] = true; if (e.repeat) return; if (e.target.tagName === 'BUTTON' && (k === ' ' || k === 'enter')) return; Snd.start(); const sp = [1, 3, 10, 30, 100][+k - 1];
-    if (k === ' ') { e.preventDefault(); togglePause(); } else if (sp) setSpeed(sp); else if (k === 'f' && App.sel) { App.follow = !App.follow; } else if (k === 'h') { App.uiHidden = !App.uiHidden; UI.sync(); } else if (k === 'm') toggleMute(); else if (k === 'n') toggleMusic(); else if (k === 'v') { App.folk = !App.folk; savePrefs(); UI.last = 0; } else if (k === 'q') setTool('observe'); else if (k === 'e') setTool('food'); else if (k === 'r') setTool('raise'); else if (k === 't') setTool('lower'); else if (k === 'x') UI.menu('wrath'); else if (k === 'b') UI.menu('blessing'); else if (k === 'g') UI.menu('land'); else if (k === 'c') setTool(App.tool === 'carry' ? 'observe' : 'carry'); else if (k === 'o') UI.show('altar', true); else if (k === 'p') UI.show('realms', true); else if (k === 'u') Heaven.show(); else if (k === 'n') UI.nextNotable(); else if (k === '/') { e.preventDefault(); UI.find(); } else if (k === 'home') { App.follow = false; flyTo(WPX / 2, WPY / 2, minZoom()); }
+    if (k === ' ') { e.preventDefault(); togglePause(); } else if (sp) setSpeed(sp); else if (k === 'f' && App.sel) { App.follow = !App.follow; } else if (k === 'h') { App.uiHidden = !App.uiHidden; UI.sync(); } else if (k === 'm') toggleMute(); else if (k === 'n') toggleMusic(); else if (k === 'v') { App.folk = !App.folk; savePrefs(); UI.last = 0; } else if (k === 'q') setTool('observe'); else if (k === 'e') setTool('food'); else if (k === 'r') setTool('raise'); else if (k === 't') setTool('lower'); else if (k === 'x') UI.menu('wrath'); else if (k === 'b') UI.menu('blessing'); else if (k === 'g') UI.menu('land'); else if (k === 'c') setTool(App.tool === 'carry' ? 'observe' : 'carry'); else if (k === 'o') UI.show('altar', true); else if (k === 'p') UI.show('realms', true); else if (k === 'u') Heaven.show(); else if (k === 'j') UI.nextNotable(); else if (k === 'k') Cinema.start(); else if (k === '/') { e.preventDefault(); UI.find(); } else if (k === 'home') { App.follow = false; flyTo(WPX / 2, WPY / 2, minZoom()); }
     else if (k === 'escape') { if (Intro.i >= 0) Intro.end(); else if (!$('wrath').hidden || App.tool !== 'observe') setTool('observe'); else if (App.uiHidden) { App.uiHidden = false; UI.sync(); } else UI.hide(); }
   });
-  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; }); window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; }); window.addEventListener('resize', resize); window.addEventListener('pagehide', () => { App.leaving = true; saveLocal(false); if (Realms.db) { try { Realms.db.close(); } catch (e) { /* already closed */ } Realms.db = null; } }); window.addEventListener('pageshow', e => { App.leaving = false; if (e.persisted && !Realms.db) Realms.open(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) saveLocal(false); });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; }); window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; Mouse.wait = null; Mouse.down = Mouse.act = false; ptrs.clear(); pinch = 0; }); window.addEventListener('resize', resize); window.addEventListener('pagehide', () => { App.leaving = true; saveLocal(false); if (Realms.db) { try { Realms.db.close(); } catch (e) { /* already closed */ } Realms.db = null; } }); window.addEventListener('pageshow', e => { App.leaving = false; if (e.persisted && !Realms.db) Realms.open(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) saveLocal(false); });
   $('file').onchange = e => { if (e.target.files[0]) importWorld(e.target.files[0]); e.target.value = ''; }; $('intro').onclick = () => Intro.next(); $('skip').onclick = e => { e.stopPropagation(); Intro.end(); };
 }
 
@@ -6176,18 +6292,18 @@ let lastT = 0, slow = 0, effT = 0, effN = 0;
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000)); lastT = now; App.fps += (1 / dt - App.fps) * 0.05;
   const pan = 620 * dt / Cam.z, kx = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0), ky = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0); if (kx || ky) { App.follow = false; Cam.tx += kx * pan; Cam.ty += ky * pan; } if (keys['+'] || keys['=']) zoomAt(W / 2, H / 2, 1 + dt * 1.6); if (keys['-']) zoomAt(W / 2, H / 2, 1 - dt * 1.6);
-  stepCam(dt);
+  if (Cinema.on) Cinema.step(dt); else stepCam(dt);
   const wall = Date.now(), gap = wall - (App.wall || wall); App.wall = wall; if (gap > 600000 && !App.paused && !Away.on && !Away.open && !Realms.moving) Away.begin(gap / 3600000);
   if (Heaven.on) { Heaven.frame(now / 1000, dt); return; } if (Away.on) Away.step();
   /* where is the watcher looking? A cursor left idle for a while counts as absence */
   const pwx = Mouse.wx, pwy = Mouse.wy; Mouse.wx = toWorldX(Mouse.sx); Mouse.wy = toWorldY(Mouse.sy); Mouse.speed = Math.hypot(Mouse.wx - pwx, Mouse.wy - pwy) / dt;
-  const pres = Mouse.inside && now - Mouse.lastMove < 25000 && Mouse.wx > 0 && Mouse.wy > 0 && Mouse.wx < WPX && Mouse.wy < WPY; if (!Away.on) S.observer.away = App.speed >= 30 && !App.paused; S.setCursor(pres ? Mouse.wx : S.observer.x, pres ? Mouse.wy : S.observer.y, pres, Mouse.speed, dt); if (Mouse.act && Mouse.down && !Away.on && !Away.open) useTool(dt, false);
+  const pres = Mouse.inside && !Cinema.on && now - Mouse.lastMove < 25000 && Mouse.wx > 0 && Mouse.wy > 0 && Mouse.wx < WPX && Mouse.wy < WPY; if (!Away.on) S.observer.away = App.speed >= 30 && !App.paused; S.setCursor(pres ? Mouse.wx : S.observer.x, pres ? Mouse.wy : S.observer.y, pres, Mouse.speed, dt); touchTick(now); if (Mouse.act && Mouse.down && !Mouse.wait && !Away.on && !Away.open) useTool(dt, false);
   if (App.paused && S.typesDirty) S.computeTypes();
   if (!App.paused && !Away.on) {
     App.acc += dt * App.speed; const cap_ = Math.max(2, App.speed * 0.12); if (App.acc > cap_) App.acc = cap_; const t0 = performance.now(), lim = App.speed >= 30 ? 11 : 9; let n = 0;
     while (App.acc >= TICK) { S.step(); App.acc -= TICK; n++; if ((n & 3) === 0 && performance.now() - t0 > lim) { App.acc = Math.min(App.acc, TICK * 2); break; } } App.alpha = clamp01(App.acc / TICK); effN += n * TICK; effT += dt; if (effT > 1) { App.eff = effN / effT; effN = effT = 0; }
   }
-  const F = S.fx, lim = App.speed > 10 ? 36 : 200; for (let i = 0, k = 0; i < F.length; i++) { const e = F[i]; if (e.type === 'news') handleFx(e, true); else if (k < lim) { const sx = toScrX(e.x), sy = toScrY(e.y), vis = sx > -80 && sy > -80 && sx < W + 80 && sy < H + 80; if (vis || e.type === 'bolt' || e.type === 'meteor' || e.type === 'plea') { handleFx(e, vis); k++; } } } F.length = 0;
+  const F = S.fx, lim = App.speed > 10 ? 36 : 200; for (let i = 0, k = 0; i < F.length; i++) { const e = F[i]; if (e.type === 'news') handleFx(e, true); else if (k < lim) { const sx = toScrX(e.x), sy = toScrY(e.y), vis = sx > -80 && sy > -80 && sx < W + 80 && sy < H + 80; if (vis || e.type === 'bolt' || e.type === 'meteor' || e.type === 'plea' || e.type === 'known') { handleFx(e, vis); k++; } } } F.length = 0;
   const t = now / 1000; stepSky(dt); drawScene(t, dt); Snd.tick(dt); UI.tick(t, dt); Intro.tick(dt); AI.tick(); AI.mindTick(); if (!Away.on && now - lastSave > (tight ? 30000 : 120000)) { lastSave = now; saveLocal(false); }
   /* if the machine struggles, trade resolution for smoothness */
   if (dt > 0.026 && !Away.on) slow += dt; else slow = Math.max(0, slow - dt * 0.7); if (slow > 4 && App.quality > 0.55) { App.quality = Math.max(0.55, App.quality - 0.15); slow = 0; resize(); }
@@ -6275,20 +6391,22 @@ const Realms = {
   scout(want, size) { for (let i = 0; i < 4000; i++) { const s = (Math.random() * 4294967295) >>> 0, L = makeLand(s); if ((!want || want(L)) && !this.list.some(r => r.name === L.name)) return this.add(s, size, L); } return null; },
   add(seed, size, L) { L = L || makeLand(seed); const z = SIZES[size || 'cozy'], keep = S && S.land; let words = ''; words = Sim.prototype.landWords.call({ land: L }); const r = { id: this.newId(), name: L.name, seed, w: z[0], h: z[1], pop: 0, yr: 0, words, born: 0, mail: 0, hue: ((L.hue + 130) % 360 + 360) % 360, t: Date.now() }; if (keep) S.land = keep; this.list.push(r); this.keep(); return r; },
   seedFew() { if (this.list.length > 1) return; let done = false; try { done = !!localStorage.getItem('emberglass.few'); localStorage.setItem('emberglass.few', '1'); } catch (e) { /* offered again next time */ } if (done) return; for (const k of ['cold', 'isles', 'warm', 'rainy']) this.scout(LANDS[k][1], 'cozy'); },
-  async stash() { if (!S) return; const s = JSON.stringify(S.serialize()); await this.put(S.rid, s); this.note(); },
+  async stash() { if (!S) return false; keepPause(); const s = JSON.stringify(S.serialize()), ok = await this.put(S.rid, s); if (!ok && !this.db) this.mem.set(S.rid, s); this.note(); return ok || !this.db; },
+  /* put travellers in another realm's box. If the browser will not keep it, the box goes back to how it was and nobody has moved */
+  async post(id, pk) { const k = 'mail:' + id, box = (await this.get(k)) || [], held = this.mem.has(k), n = box.concat([JSON.parse(JSON.stringify(pk))]); if (await this.put(k, n) || !this.db) return true; if (held) this.mem.set(k, box); else this.mem.delete(k); return false; },
   /* leave this world exactly as it is, and look into another */
   async go(id, who) {
-    const r = this.of(id); if (!r || this.moving || (S && id === S.rid)) return false; UI.toast('Turning to ' + r.name + '…'); Hand.putBack(); await this.stash(); this.moving = true; const back = [S.ww, S.wh]; let ok = false;
+    const r = this.of(id); if (!r || this.moving || (S && id === S.rid)) return false; UI.toast('Turning to ' + r.name + '…'); Hand.putBack(); this.moving = true; if (!await this.stash()) { this.moving = false; UI.toast('This browser has no room left to keep ' + S.land.name + ', so you are still here. Let a realm go, or export this one.'); return false; } const back = [S.ww, S.wh]; let ok = false;
     try { let sim; if (r.born) { const raw = await this.get(id); if (!raw) throw new Error('missing'); sim = Sim.load(JSON.parse(raw)); } else { setWorld(r.w, r.h); sim = new Sim(r.seed); } sim.rid = id; adopt(sim); ok = true; } catch (e) { setWorld(back[0], back[1]); }
     const lived = ok && r.born && Away.since();
     this.moving = false; setTool('observe'); if (!ok) { UI.toast(r.name + ' could not be opened in this browser.'); return false; }
     const fresh = !r.born, mail = await this.get('mail:' + id), came = []; if (Array.isArray(mail)) { for (const pk of mail) for (const c of S.arrive(pk)) came.push(c); await this.del('mail:' + id); } if (!lived) saveLocal(false); else Away.begin(lived);
     if (came.length) { select((came.find(c => who && c.name === who) || came[0]).id, true); App.follow = false; flyTo(came[0].x, came[0].y, 2.6); } else if (UI.open) UI.show(UI.tab);
-    UI.toast(came.length ? came.length + (came.length === 1 ? ' traveller has' : ' travellers have') + ' arrived in ' + r.name + '.' : 'This is ' + r.name + (fresh ? '. No one has looked in here before.' : '.')); return true;
+    UI.toast(came.length ? came.length + (came.length === 1 ? ' traveller has' : ' travellers have') + ' arrived in ' + r.name + '.' : 'This is ' + r.name + (fresh ? '. No one has looked in here before.' : S.still ? '. Time is stopped here, the way you left it.' : '.')); return true;
   },
   async send(ids, id) {
     const r = this.of(id); if (!r || !ids.length || this.moving || id === S.rid) return false; const who = ids.map(i => S.nameOf(i)), pk = S.depart(ids, { id: S.rid, name: (this.of(S.rid) || {}).name || S.land.name || 'the first glass' }, r.name); if (!pk) return false; pk.home = id;
-    if (ids.indexOf(App.sel) >= 0) { App.sel = 0; App.follow = false; } const box = (await this.get('mail:' + id)) || []; box.push(JSON.parse(JSON.stringify(pk))); await this.put('mail:' + id, box); r.mail = (r.mail || 0) + pk.list.length; this.keep(); saveLocal(false); r.mail = r.mail || pk.list.length; UI.last = 0; UI.html = {}; if (UI.open) UI.show(UI.tab === 'gene' ? 'who' : UI.tab);
+    if (ids.indexOf(App.sel) >= 0) { App.sel = 0; App.follow = false; } if (!await this.post(id, pk)) { pk.home = S.rid; S.arrive(pk); UI.last = 0; UI.html = {}; UI.toast('This browser has no room to keep them in ' + r.name + ', so ' + (who.length === 1 ? who[0] + ' has' : 'they have') + ' come straight back.'); return false; } r.mail = (r.mail || 0) + pk.list.length; this.keep(); saveLocal(false); r.mail = r.mail || pk.list.length; UI.last = 0; UI.html = {}; if (UI.open) UI.show(UI.tab === 'gene' ? 'who' : UI.tab);
     UI.toast((who.length === 1 ? who[0] : who.length + ' travellers') + ' will wake in ' + r.name + '.', 'Go with them', () => this.go(id, who[0])); Snd.angel(); return true;
   },
   async forget(id) { if (id === S.rid) return; this.list = this.list.filter(r => r.id !== id); this.keep(); await this.del(id); await this.del('mail:' + id); }
@@ -6466,7 +6584,7 @@ const Life = {
       case 'games': { const q = n.split('|'), o = ordinal(+q[1]); return q[0] === 'won' ? 'Won the ' + o + ' Games.' : q[0] === 'lost' ? 'Fought in the ' + o + ' Games, and lost to ' + w + '.' : 'Watched the ' + o + ' Games.'; } case 'heir': return 'Took up ' + n.split('|')[0] + ', which was ' + n.split('|')[1] + '’s.'; case 'dread': return 'Was there when ' + n.split('|')[0] + ' fell.';
       case 'coven': return 'Joined a coven, the ' + n + '.'; case 'gathering': return 'Met with the ' + n.split('|')[0] + ' in the dark.'; case 'leftfor': { const q = n.split('|'); return 'Left the ' + q[0] + ' in the night, for the ' + q[1] + '.'; } case 'hexed': { const q = n.split('|'); return 'Said yes to the dark, ' + (MOTIVES[q[0]] ? MOTIVES[q[0]].say(q[1]) : 'for reasons of ' + (me === 'them' ? 'their' : me === 'him' ? 'his' : 'her') + ' own') + '.'; } case 'resisted': return 'Was offered dark magic, and went home instead.'; case 'tempted': return 'You offered ' + me + ' dark magic. You were refused.'; case 'cursed': return 'Fell under a curse.'; case 'drained': return 'Lost days in the night to someone who drank them.'; case 'castout': return 'Was turned out by the ' + n + '.'; case 'blamed': return 'Was blamed by the ' + n + ' for dark magic. It was not true.'; case 'purged': return n === 'sky' ? 'You burned the dark out of ' + me + '.' : 'Put the dark down, and did not go back to it.';
       case 'anointed': return 'You made ' + me + ' holy: ' + (GIFTS[n] ? GIFTS[n][0].toLowerCase() : 'a gift') + '.'; case 'forsaken': return 'You took the gift back.'; case 'granted': return 'Woke knowing ' + (SKILLS[n] ? SKILLS[n].name : 'something new') + ', because of you.'; case 'truth': return 'You told ' + me + ': “' + n + '”';
-      case 'found': return n === 'watcher' ? 'Realised that you were there.' : 'Worked out ' + (SKILLS[n] ? SKILLS[n].name : 'something new') + ' alone.'; case 'battle': return 'Stood in the field against the ' + n + '.'; case 'fight': return 'Fought ' + w + ' and ' + n + '.'; case 'kind': return w ? 'Was hurt, and ' + w + ' came to help.' : ''; case 'famine': return n === 'vision' ? '' : 'Lived through a famine.';
+      case 'found': return n === 'watcher' ? 'Realised that you were there.' : 'Worked out ' + (SKILLS[n] ? SKILLS[n].name : 'something new') + ' alone.'; case 'battle': return 'Stood in the field against the ' + n + '.'; case 'fight': return 'Fought ' + w + ' and ' + n + '.'; case 'comforted': return 'Was low, and you stayed.'; case 'heldby': return w ? 'Was grieving, and ' + w + ' came and held ' + me + '.' : ''; case 'kind': return w ? 'Was hurt, and ' + w + ' came to help.' : ''; case 'famine': return n === 'vision' ? '' : 'Lived through a famine.';
       case 'being': return 'Saw ' + n + ', and it was real.'; case 'touched': return n + ' took the pain away.'; case 'spared': return n + ' could have ended it here, and did not.'; case 'answered': return 'Stood at your altar. You answered' + (n ? ': “' + n + '”' : '.'); case 'refused': return 'Stood at your altar. You said no.'; case 'unanswered': return 'Begged you for help. Nothing came.';
       case 'lifted': return 'You picked ' + me + ' up, and put ' + me + ' down again.'; case 'carried': return 'Was carried here from ' + n + '.'; case 'reshaped': return 'You changed ' + me + ' from the inside.'; case 'taken': return 'You took ' + w + ' away.'; case 'spoke': return 'You spoke, and ' + (me === 'them' ? 'they' : me === 'him' ? 'he' : 'she') + ' heard.';
       case 'gift': return 'Ate something that fell from the sky.'; case 'wrath': return 'Saw the sky strike.'; case 'built': return 'Finished a ' + (STRUCT[n] ? STRUCT[n].label : 'building') + '.'; case 'made': return 'Made a ' + n + '.';
@@ -6579,7 +6697,7 @@ const Folk = {
   },
   /* names on the glass can be pressed */
   press(x, y) { if (this.on()) { const h = this.hot.find(q => x >= q[0] && x <= q[0] + q[2] && y >= q[1] && y <= q[1] + q[3]); if (h) { this.go(h[4]); return true; } return false; } if (Cam.z < 1.05 && !App.uiHidden) for (const cl of this.list()) if (cl.n >= 3 && Math.abs(toScrX(cl.x) - x) < 60 && Math.abs(toScrY(cl.y) - 38 - y) < 15) { this.go(cl.id); return true; } return false; },
-  go(id) { const cl = S.clans[id]; if (!cl || cl.dead) return; const M_ = this.mid(cl); App.follow = false; this.ping = { id, t: performance.now() }; UI.folkId = id; const z = clamp(Math.min(W, H) / (cl.R * 2.6), 0.75, 1.7); flyTo(M_.x, M_.y, z); if (UI.open && W > 760) Cam.tx += 230 / z; if (!UI.open || UI.tab !== 'folk') UI.show('folk'); UI.last = 0; },
+  go(id) { const cl = S.clans[id]; if (!cl || cl.dead) return; const M_ = this.mid(cl); App.follow = false; this.ping = { id, t: performance.now() }; UI.folkId = id; const z = clamp(Math.min(W, H) / (cl.R * 2.6), 0.75, 1.7); flyTo(M_.x, M_.y, z); if (!UI.open || UI.tab !== 'folk') UI.show('folk'); UI.last = 0; },
   /* what sets a people apart from the one it came from */
   differ(k) { const K = S.kinds[k.from]; if (!K || !K.cen || !k.cen) return []; const D = [[G.SIZE, 'larger', 'smaller'], [G.EARS, 'longer-eared', 'shorter-eared'], [G.EYE, 'wider-eyed', 'narrower-eyed'], [G.LIT, 'paler', 'darker'], [G.BOLD, 'bolder', 'shyer'], [G.AGG, 'fiercer', 'gentler'], [G.SOC, 'more sociable', 'more solitary'], [G.LONG, 'longer-lived', 'shorter-lived']]; return D.map(q => [Math.abs(k.cen[q[0]] - K.cen[q[0]]), k.cen[q[0]] > K.cen[q[0]] ? q[1] : q[2]]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(q => q[1]); },
   markSvg(k) { const cv = mkCanvas(44, 44), g = cv.getContext('2d'); g.translate(22, 22); g.scale(100, 100); g.translate(-0.16, 0.455 * 0.68); g.strokeStyle = '#ffe3ae'; g.lineWidth = 0.05; g.lineCap = g.lineJoin = 'round'; kindMark(g, k, 0.455); return cv.toDataURL(); },
@@ -6685,7 +6803,7 @@ const Heaven = {
     if (!Tab.check()) return; const here = !to || to === S.rid, nm = this.nameOf(r);
     if (r.b) { const b = S.returnBeing(r.b); if (!b) { UI.toast(S.land.name + ' already holds ' + BEING_MAX + ' beings.'); return; } this.gone(r); this.close(); App.follow = false; flyTo(b.x, b.y, 2); return; }
     if (here) { r.pk.home = S.rid; const out = S.arrive(r.pk); if (!out.length) return; this.gone(r); saveLocal(false); this.close(); select(out[0].id, true); UI.toast(nm + ' is home.'); return; }
-    const w = Realms.of(to); if (!w) return; const pk = Object.assign({}, r.pk, { home: to }); (async () => { const box = (await Realms.get('mail:' + to)) || []; box.push(JSON.parse(JSON.stringify(pk))); await Realms.put('mail:' + to, box); w.mail = (w.mail || 0) + 1; Realms.keep(); this.gone(r); UI.toast(nm + ' will wake in ' + w.name + '.', 'Go with them', () => { this.close(); Realms.go(to, nm); }); })();
+    const w = Realms.of(to); if (!w) return; const pk = Object.assign({}, r.pk, { home: to }); (async () => { if (r.going) return; r.going = 1; const ok = await Realms.post(to, pk); r.going = 0; if (!ok) { UI.toast('This browser has no room to keep ' + nm + ' in ' + w.name + ', so ' + nm + ' is staying here.'); return; } w.mail = (w.mail || 0) + 1; Realms.keep(); this.gone(r); UI.toast(nm + ' will wake in ' + w.name + '.', 'Go with them', () => { this.close(); Realms.go(to, nm); }); })();
   },
   gone(r) { this.R = this.R.filter(q => q !== r); this.sel = null; this.save(); this.card(); this.badge(); },
   show() { if (this.on || Away.on || Away.open) return; if (Hand.ids.length) Hand.putBack(); if (App.tool !== 'observe') setTool('observe'); this.on = true; this.sel = null; this.px = 0; const e = $('heaven'); e.hidden = false; document.body.classList.add('inhv'); this.size(); this.card(); this.badge(); Snd.angel(); $('toast').classList.remove('on', 'act'); $('hvx').focus({ preventScroll: true }); },
@@ -6834,7 +6952,7 @@ const Fights = {
   /* who is still standing */
   score(g, f, x, y) { const a = f.A ? f.A.n : 0, b = f.B ? f.B.n : 0, na = S.clans[f.a].name, nb = S.clans[f.b].name, w = 78, u = a + b ? a / (a + b) : 0.5; g.font = '600 12px system-ui,"Segoe UI",sans-serif'; const wa = g.measureText(na).width, wb = g.measureText(nb).width; g.fillStyle = 'rgba(12,20,22,.86)'; g.beginPath(); g.roundRect(x - w / 2 - wa - 17, y - 9, w + wa + wb + 34, 20, 7); g.fill(); g.fillStyle = 'hsl(' + this.hue(f.a) + ',66%,52%)'; g.fillRect(x - w / 2, y - 5, w * u, 12); g.fillStyle = 'hsl(' + this.hue(f.b) + ',66%,52%)'; g.fillRect(x - w / 2 + w * u, y - 5, w * (1 - u), 12); g.fillStyle = '#fff'; g.fillRect(x - w / 2 + w * u - 1, y - 6, 2, 14); g.textAlign = 'right'; g.fillStyle = 'hsl(' + this.hue(f.a) + ',70%,82%)'; g.fillText(na, x - w / 2 - 8, y + 1.5); g.textAlign = 'left'; g.fillStyle = 'hsl(' + this.hue(f.b) + ',70%,82%)'; g.fillText(nb, x + w / 2 + 8, y + 1.5); g.font = '700 10.5px system-ui,"Segoe UI",sans-serif'; g.fillStyle = '#0d1516'; if (a) { g.textAlign = 'left'; g.fillText(a, x - w / 2 + 4, y + 1.5); } if (b) { g.textAlign = 'right'; g.fillText(b, x + w / 2 - 4, y + 1.5); } },
   press(x, y) { for (let i = this.hot.length - 1; i >= 0; i--) { const h = this.hot[i]; if (x >= h[0] && x <= h[0] + h[2] && y >= h[1] && y <= h[1] + h[3]) { this.go(h[4]); return true; } } return false; },
-  go(f) { App.follow = false; const z = Math.max(Cam.tz, 1.7); flyTo(f.x, f.y, z); if (UI.open && W > 760) Cam.tx += 230 / z; },
+  go(f) { App.follow = false; const z = Math.max(Cam.tz, 1.7); flyTo(f.x, f.y, z); },
   /* the corner of the glass, and a word when a battle begins */
   tick(t) {
     if (t < this.at) return; this.at = t + 0.25; const L = this.scan(), big = L.filter(f => f.k === 'battle' || f.k === 'march' || f.k === 'raid' || f.k === 'games' || f.k === 'dread'), e = $('fray'), f = big[0]; if (this.rid !== S.rid) { this.rid = S.rid; this.seen = new Set(L.map(q => q.id + q.k)); } e.hidden = !f || App.fights === false; if (f) UI.put('fray', '<i></i><span>' + esc(this.text(f)) + (big.length > 1 ? '<small> and ' + (big.length - 1) + ' more</small>' : '') + '</span>');
@@ -6941,6 +7059,140 @@ const Coven = {
 }
 
 /* =====================================================================
+   Section 11h: the ones you know. How close each of them is to you, a way
+   to sit with them, a place where all of them are listed, living or not,
+   and a quiet word when something happens in one of their lives.
+   ===================================================================== */
+const BOND_NAME = ['A stranger to you', 'Has noticed you', 'Knows you', 'Trusts you', 'Would know you anywhere'];
+const BOND_SAID = ['', ' has started to notice you.', ' knows you now.', ' trusts you.', ' would know you anywhere.'];
+const bondPips = v => '<span class="pips" role="img" aria-label="' + BOND_NAME[bondLv(v)] + '">' + [1, 2, 3, 4].map(i => { const k = clamp01((v - BOND[i - 1]) / (BOND[i] - BOND[i - 1])); return '<i style="--k:' + k.toFixed(2) + '"></i>'; }).join('') + '</span>';
+const Known = {
+  q: [], last: -1e9, rid: '',
+  /* what happened, in one line. The name of what was learned is written into the memory a moment after it forms, so this is read late */
+  words(e) {
+    const c = S.cById.get(e.id); if (!c) return ''; const m = e.m || {}, n = m.n === undefined ? '' : String(m.n), w = m.w ? S.nameOf(m.w) : '', sk = SKILLS[n] ? SKILLS[n].name : '';
+    switch (e.k) { case 'bond': return e.n >= 2 ? c.name + BOND_SAID[e.n] : ''; case 'birth': return c.name + ' had a child: ' + w + '.'; case 'learned': return sk ? c.name + ' learned ' + sk + (w ? ' from ' + w : '') + '.' : ''; case 'taught': return sk && e.to ? c.name + ' taught ' + S.nameOf(e.to) + ' ' + sk + '.' : ''; case 'found': return n === 'watcher' ? c.name + ' has realised that you are there.' : sk ? c.name + ' worked out ' + sk + ' alone.' : ''; case 'mate': return w ? c.name + ' and ' + w + ' chose each other.' : ''; case 'heir': return c.name + ' has taken up ' + n.split('|')[0] + '.'; case 'battle': return c.name + ' is in the field against the ' + n + '.'; case 'games': { const g = n.split('|'); return g[0] === 'won' ? c.name + ' won the ' + ordinal(+g[1]) + ' Games!' : g[0] === 'lost' ? c.name + ' is out of the Games.' : ''; } } return '';
+  },
+  W_: { bond: 5, birth: 6, games: 7, battle: 6, mate: 5, heir: 4, found: 4, taught: 2, learned: 2 },
+  hear(e) { if (App.notes === false || Away.on || App.speed > 10) return; if (this.q.some(p => p.e.id === e.id && p.e.k === e.k)) return; this.q.push({ e, t: performance.now() }); if (this.q.length > 6) this.q.sort((a, b) => this.W_[b.e.k] - this.W_[a.e.k]).pop(); },
+  /* one at a time, and never over something that is waiting for an answer */
+  tick(t) {
+    if (this.rid !== S.rid) { this.rid = S.rid; this.q.length = 0; } if (!this.q.length) return; const now = performance.now(); this.q = this.q.filter(p => now - p.t < 40000); if (Cinema.on || Heaven.on || Away.open || Intro.i >= 0 || t - this.last < 18 || $('toast').classList.contains('on')) return;
+    const p = this.q.sort((a, b) => this.W_[b.e.k] - this.W_[a.e.k] || a.t - b.t).shift(), s = p && this.words(p.e); if (!s) return; this.last = t; UI.toast(s, 'Go to ' + (S.cById.get(p.e.id).sex ? 'him' : 'her'), () => select(p.e.id, true)); if (p.e.k === 'bond' || p.e.k === 'birth') Snd.blip(784, 0.5, 'sine', 0.14);
+  },
+  line(c) {
+    const v = c.bd || 0, i = bondLv(v), wait = c.cmT !== undefined && S.time - c.cmT < DAY * 0.2, low = c.grief > 0.25 || c.fear > 0.3 || c.lonely > 0.6;
+    return '<div class="bond">' + bondPips(v) + '<span><b>' + BOND_NAME[i] + '</b></span><button data-act="comfort"' + (wait ? ' disabled' : low ? ' class="want"' : '') + '>' + svg('heart', 15) + (wait ? 'Comforted' : 'Comfort') + '</button></div>';
+  },
+  /* the journal: everyone who knows you, and everyone who did */
+  journal() {
+    const L = S.creatures.filter(c => S.knownBy(c)).sort((a, b) => (b.bd || 0) - (a.bd || 0) || a.id - b.id), D = S.lives.filter(r => (r.bd || 0) >= BOND[2]).sort((a, b) => b.d - a.d);
+    return '<h3>The ones who know you</h3>' + (L.length ? L.slice(0, 12).map(c => '<button class="row clan" data-go="' + c.id + '"><i style="background:hsl(' + (S.clans[c.clan] ? S.clans[c.clan].hue : 0) + ',50%,58%)"></i><span><b>' + (c.pin ? '★ ' : '') + esc(c.name) + '</b><small>' + BOND_NAME[bondLv(c.bd || 0)] + ', ' + moodOf(c) + '</small></span>' + bondPips(c.bd || 0) + '</button>').join('') : '<p class="dim">No one yet. Feed someone from your own hand, talk to them, sit with them when they are low. It takes days, as it would with anyone.</p>')
+      + (D.length ? '<p class="sub">And the ones who did</p>' + D.slice(0, 10).map(r => '<button class="row clan" data-life="' + r.id + '"><i style="background:hsl(' + r.hue + ',30%,46%)"></i><span><b>' + esc(r.n) + '</b><small>' + ['', '', 'Knew you', 'Trusted you', 'Would have known you anywhere'][bondLv(r.bd)] + '. ' + cap(CAUSE_TEXT[r.c] || 'died') + ', ' + esc(S.dateStr(r.d).replace(/ \d+$/, '')) + '</small></span>' + bondPips(r.bd) + '</button>').join('') : '');
+  }
+};
+{ const w0 = UI.r_who, h0 = UI.handClick, t0 = UI.tick, i0 = UI.r_set, ch0 = UI.change, p0 = Life.prose;
+  ICON.heart = '<path d="M12 20C5 15.200 3 11.600 3 8.600 3 6 5 4.200 7.300 4.200c2 0 3.700 1.200 4.700 3 1-1.800 2.700-3 4.700-3C19 4.200 21 6 21 8.600c0 3-2 6.600-9 11.400z"/>';
+  UI.r_who = function (first) {
+    w0.call(this, first); const c = S.cById.get(App.sel);
+    if (c) { if (!$('w_bond')) { const e = document.querySelector('#body .card'); if (e) e.insertAdjacentHTML('afterend', '<div id="w_bond"></div>'); this.html.w_bond = ''; } this.put('w_bond', Known.line(c)); return; }
+    if (App.sel) return; if (!$('w_jour')) { const l = $('w_list'); if (l) l.previousElementSibling.insertAdjacentHTML('beforebegin', '<div id="w_jour"></div>'); this.html.w_jour = ''; } this.put('w_jour', Known.journal());
+  };
+  UI.handClick = function (D, b) {
+    if (D.act !== 'comfort') return h0.call(this, D, b); const c = S.cById.get(App.sel); if (!c) return true; const r = S.comfort(c.id), him = c.sex ? 'him' : 'her', He = c.sex ? 'He' : 'She';
+    this.toast(r === 'enough' ? c.name + ' has had enough for now. Come back later.' : r === 'wary' ? c.name + ' flinched. ' + He + ' does not trust you yet, but ' + He.toLowerCase() + ' did not run.' : r === 'low' ? 'You stayed with ' + him + ' until it passed.' : r === 'glad' ? c.name + ' leaned into the light.' : 'Set ' + him + ' down first.'); this.last = 0; this.render(false); return true;
+  };
+  UI.tick = function (t, dt) { t0.call(this, t, dt); Known.tick(t); };
+  UI.r_set = function (first) { i0.call(this, first); const a = $('alarm'); if (a && !$('notes')) a.closest('label').insertAdjacentHTML('afterend', '<label class="line"><span>Tell me about the ones who know me</span><input type="checkbox" id="notes" ' + (App.notes !== false ? 'checked' : '') + '></label>'); };
+  UI.change = function (e) { if (e.target.id === 'notes') { App.notes = e.target.checked; savePrefs(); return; } return ch0.call(this, e); };
+  Life.prose = function (r) { const P = p0.call(this, r), k = bondLv(r.bd || 0), He = r.s ? 'He' : 'She'; if (k > 1 && r.know) P[P.length - 1] += ' ' + He + [0, 0, ' knew you.', ' trusted you.', ' would have known you anywhere.'][k]; return P; };
+}
+
+/* =====================================================================
+   Section 11i: cinema. Everything on the glass goes away, and something
+   patient chooses what to look at: a quarrel, a grave being dug, two of
+   them holding each other, or only the light on the water. It goes where
+   the story is. Any touch brings everything back as it was.
+   ===================================================================== */
+const Cinema = {
+  on: false, was: null, sub: null, t: 0, T: 0, seen: new Map(), n: 0, cutting: 0, vx: 0, lock: null, cap: '',
+  /* how much each thing they might be doing is worth watching */
+  ACT: { petition: 10, hold: 11, tend: 7, bury: 9, mourn: 6, court: 7, play: 6, chat: 3, rite: 5.5, build: 4, craft: 4, found: 5, gaze: 5, plead: 7, defy: 7, fight: 9, mob: 10, hex: 7, channel: 8, flee: 5, sow: 3, deface: 6, follow: 1.5, eat: 1, idle: 0.5, sleep: -3, hide: 1 },
+  SAY: { hold: 'holding', court: 'courting', chat: 'talking with', tend: 'tending', play: 'playing with' },
+  start() {
+    if (this.on || !S || Away.on || Away.open || Heaven.on || Intro.i >= 0) return; if (Hand.ids.length) Hand.putBack(); setTool('observe'); this.was = { speed: App.speed, paused: App.paused, sel: App.sel, follow: App.follow, x: Cam.tx, y: Cam.ty, z: Cam.tz, open: UI.open, tab: UI.tab, hid: App.uiHidden };
+    if (UI.open) UI.hide(); App.sel = 0; App.follow = false; App.speed = 1; App.paused = false; App.acc = 0; this.on = true; App.uiHidden = true; Mouse.inside = false; Mouse.down = Mouse.act = false; Mouse.wait = null; for (const k in keys) keys[k] = false; this.sub = null; this.seen.clear(); this.n = 0; this.cutting = 0; Fights.scan();
+    document.body.classList.add('cine'); $('cinebox').hidden = false; $('toast').classList.remove('on', 'act'); $('cinehint').classList.add('on'); clearTimeout(this.ht); this.ht = setTimeout(() => $('cinehint').classList.remove('on'), 4200); UI.sync();
+    try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if (this.on) this.lock = l; else l.release(); }).catch(() => { /* the screen may sleep */ }); } catch (e) { /* no such thing here */ }
+  },
+  /* bare: the world itself is being changed, so there is nothing to go back to */
+  stop(bare) {
+    if (!this.on) return; this.on = false; const w = this.was; document.body.classList.remove('cine'); $('cinebox').hidden = true; $('cinecap').classList.remove('on'); $('cinefade').classList.remove('on'); if (this.lock) { this.lock.release().catch(() => { /* already let go */ }); this.lock = null; }
+    App.speed = w.speed; App.uiHidden = w.hid; if (bare) { UI.sync(); return; } App.paused = w.paused; App.acc = 0; Cam.tx = w.x; Cam.ty = w.y; Cam.tz = w.z; if (w.sel && S.cById.get(w.sel)) { App.sel = w.sel; App.follow = w.follow; } if (w.open) UI.show(w.tab); UI.sync();
+  },
+  /* whoever is on screen just now, so the trees can lean out of the way */
+  star(id) { const s = this.on && this.sub; return !!s && (s.who === id || s.two === id); },
+  live(id) { const c = S.cById.get(id); return c && !c.dead && !c.held && c[V] ? c : null; },
+  mid(L) { let x = 0, y = 0; for (const c of L) { x += c[V].x; y += c[V].y; } x /= L.length; y /= L.length; let r = 0; for (const c of L) r = Math.max(r, Math.hypot(c[V].x - x, (c[V].y - y) * 1.3)); return { x, y, r }; },
+  partner(c) { const o = (c.a === 'chat' || c.a === 'court' || c.a === 'play' || c.a === 'tend' || c.a === 'hold' || c.a === 'fight') && c.tid ? this.live(c.tid) : null; return o && Math.hypot(o.x - c.x, o.y - c.y) < 70 ? o : null; },
+  /* everything there is to look at, and how good it would be */
+  list() {
+    const L = [], now = S.time, cx = Cam.x, cy = Cam.y, push = (k, s, at, o) => { const seen = this.seen.get(k), p = at(); if (!p) return; const d = Math.hypot(p.x - cx, p.y - cy); if (seen !== undefined) s -= 11 * Math.max(0, 1 - (performance.now() - seen) / 100000); L.push(Object.assign({ k, s: s - Math.min(2.4, d / 1100) + Math.random() * 2, at }, o)); };
+    for (const f of Fights.L) {
+      if (f.k === 'games') continue; const s = { battle: 30, dread: 19, raid: 13, march: 9, shade: 11, gloam: 11, scuffle: 9, coven: 10 }[f.k] || 5, id = f.id;
+      push(id, s, () => { const q = Fights.L.find(p => p.id === id); if (!q) return null; if (q.k === 'dread') { const g = S.gloams.find(o => 'd' + o.id === id); return g && g[V] ? { x: g[V].x, y: g[V].y - 14, r: 150 } : null; } if (q.k === 'march' || q.k === 'raid') { const b = q.A || q.B; return b ? { x: b.x, y: b.y, r: 130 } : { x: q.x, y: q.y, r: 150 }; }
+        const P = S.creatures.filter(c => c[V] && (c.a === 'fight' || c.a === 'mob' || c.a === 'flee' || c.mis) && Math.hypot(c.x - q.x, c.y - q.y) < 260); if (P.length > 1) { const m = this.mid(P); return { x: m.x, y: m.y, r: clamp(m.r * 0.8 + 50, 110, 250) }; } return { x: q.x, y: q.y, r: 150 }; }, { T: f.k === 'battle' ? 24 : 15, cap: () => { const q = Fights.L.find(p => p.id === id); return q ? [Fights.text(q), ''] : null; }, big: s >= 19 });
+    }
+    if (S.games && S.arena) push('games', S.games.ph === 0 ? 12 : 27, () => { if (!S.games || !S.arena) return null; const P = S.creatures.filter(c => c.gm && c.gm.k === 'f' && c.gm.go && c[V]); if (S.games.ph === 2 && P.length > 1 && P.length < 9) { const m = this.mid(P); return { x: m.x, y: m.y, r: clamp(m.r + 60, 95, 200) }; } const w = S.creatures.find(c => c.gm && c.gm.won && c[V]); return w ? { x: w[V].x, y: w[V].y, r: 100 } : { x: S.arena.x, y: S.arena.y, r: 190 }; }, { T: 22, cap: () => [Arena.line(), ''], big: true });
+    for (const c of S.creatures) {
+      if (c.held || c.dead || !c[V] || c.mis) continue; let s = this.ACT[c.a] === undefined ? 2 : this.ACT[c.a]; if (s < 0) continue; if (c.a === 'follow' && !(now - c.born < DAY * 0.5)) s = 1; const o = this.partner(c), young = now - c.born; if ((c.a === 'chat' || c.a === 'court' || c.a === 'play') && !o) s *= 0.6; if (o && c.a !== 'hold' && c.id > o.id && o.tid === c.id) continue; if (c.a === 'hold' && c.ph === 2) continue;
+      if (young < DAY * 0.12) s += 9; else if (young < CHILD) s += 1.2; if (c.pin) s += 5; s += (c.bd || 0) * 5 + (o ? (o.bd || 0) * 3 + 1.3 : 0) + (c.holy ? 1.5 : 0) + (S.leads(c) ? 1.2 : 0) + (c.rk ? 1 : 0) + (c.grief > 0.5 ? 1 : 0); if (s < 3.5) continue; const id = c.id, oid = o ? o.id : 0;
+      push('c' + id, s, () => { const a = this.live(id), b = oid && this.live(oid); if (!a) return null; if (b && Math.hypot(a.x - b.x, a.y - b.y) < 90) { const m = this.mid([a, b]); return { x: m.x, y: m.y - 9, r: 62 + m.r }; } return { x: a[V].x, y: a[V].y - 9, r: 74 }; }, { T: 11, who: id, two: oid, cap: () => { const a = this.live(id); if (!a) return null; const b = this.partner(a); const nw = S.time - a.born < DAY * 0.3; return [a.name + (b ? ' and ' + b.name : '') + ' of the ' + S.clanName(a.clan), nw ? 'Born today.' : a.why || '']; } });
+    }
+    for (const b of S.beings) if (b[V]) push('b' + b.id, 7 + (b.maj || 0) * 3, () => { const q = S.beings.find(z => z.id === b.id); return q && q[V] ? { x: q[V].x, y: q[V].y - 26 * q.size, r: 120 * Math.max(0.8, q.size) } : null; }, { T: 12, cap: () => [b.name, ''] });
+    for (const v of S.bodies) if (v.st === 1 && S.time - v.bt < DAY * 0.4) push('g' + v.id, 6, () => { const q = S.graveOf(v.id); return q ? { x: q.x, y: q.y, r: 90 } : null; }, { T: 9, cap: () => [v.n + ' of the ' + v.cn, v.ep || ''] });
+    /* now and then, only the place itself */
+    const wide = this.n % 4 === 3 ? 13 : 1.5; for (const cl of S.clans) if (!cl.dead && cl.n > 3) push('w' + cl.id, wide, () => cl.dead ? null : { x: cl.x, y: cl.y, r: 300 }, { T: 14, wide: 1, cap: () => ['The home of the ' + cl.name, ''] }); S.land.sites.forEach((q, i) => push('s' + i, wide - 1.5, () => ({ x: q.x, y: q.y - 20, r: 200 }), { T: 11, wide: 1, cap: () => q.n || q.name ? [q.n || q.name, ''] : null }));
+    if (!L.length) push('all', 1, () => ({ x: WPX / 2, y: WPY / 2, r: 420 }), { T: 14, wide: 1, cap: () => [S.land.name, ''] }); return L.sort((a, b) => b.s - a.s);
+  },
+  pick() { const L = this.list(), c = L.find(q => !this.sub || q.k !== this.sub.k) || L[0]; return c; },
+  zoomOf(p) { const lo = p.r > 260 ? Math.max(minZoom(), 0.55) : W < 600 ? 1.35 : 1.1; return clamp(Math.min(W * 0.62, H * 0.5) / p.r, lo, p.r > 180 ? 2 : 4.6); },
+  /* go there. Near enough, the camera walks; otherwise it closes its eyes for a moment */
+  to(s) {
+    this.seen.set(s.k, performance.now()); if (this.seen.size > 80) this.seen.delete(this.seen.keys().next().value); this.n++; this.next = s; const p = s.at(); if (!p) { this.next = null; return; } const far = Math.hypot(p.x - Cam.x, p.y - Cam.y) * Cam.z > Math.max(W, H) * 0.9; $('cinecap').classList.remove('on');
+    if (far || !this.sub) { this.cutting = 0.55; $('cinefade').classList.add('on'); } else this.arrive(false);
+  },
+  arrive(cut) {
+    const s = this.sub = this.next; this.next = null; this.t = 0; this.T = s.T * (App.calm ? 1.6 : 1) * (0.88 + Math.random() * 0.24); this.dir = Math.random() < 0.5 ? 1 : -1; this.told = 1.1; this.off = 7.5; this.cap = ''; const p = s.at(); if (!p) { this.sub = null; return; }
+    if (cut) { const z = this.zoomOf(p); Cam.x = p.x - this.dir * 16 / z; Cam.y = p.y; Cam.z = z * 0.93; this.fx = p.x; this.fy = p.y; $('cinefade').classList.remove('on'); } else { this.fx = this.fx === undefined ? Cam.x : this.fx; this.fy = this.fy === undefined ? Cam.y : this.fy; }
+  },
+  step(dt) {
+    if (this.cutting > 0) { this.cutting -= dt; if (this.cutting <= 0 && this.next) this.arrive(true); this.hold(); return; } const s = this.sub, p = s && s.at(); this.t += dt; if (!s || !p) { const n = this.pick(); if (n) this.to(n); this.hold(); return; }
+    /* something bigger may have started while we were looking at this */
+    if (!(this.chk > performance.now())) { this.chk = performance.now() + 1500; if (this.t > 5 && !s.big) { const b = this.list()[0]; if (b.big && b.k !== s.k && !this.seen.has(b.k)) { this.to(b); return; } } }
+    if (this.t > this.T) { const n = this.pick(); if (n && n.k !== s.k) { this.to(n); return; } this.t = 0; }
+    const near = clamp01(this.t / 4), e = 1 - Math.exp(-dt * (1.4 + 2.8 * near)), fe = 1 - Math.exp(-dt * (2.6 + 3.4 * near)), u = clamp01(this.t / this.T), z = this.zoomOf(p) * (App.calm ? 1 : 0.93 + 0.15 * u); this.fx += (p.x - this.fx) * fe; this.fy += (p.y - this.fy) * fe; const pan = App.calm ? 0 : this.dir * (s.wide ? 90 : 26) * (u - 0.5);
+    Cam.x += (this.fx + pan / z - Cam.x) * e; Cam.y += (this.fy - Cam.y) * e; Cam.z += (z - Cam.z) * (1 - Math.exp(-dt * 1.1)); this.hold();
+    /* who this is, and what they are thinking. If they change their mind, so does the line */
+    if (this.t > this.told) { this.told = this.t + 0.8; const c = s.cap && s.cap(), h = c && c[0] ? '<b>' + esc(c[0]) + '</b>' + (c[1] ? '<i>' + esc(c[1]) + '</i>' : '') : ''; if (h && h !== this.cap) { this.cap = h; this.off = this.t + 6; $('cinecap').innerHTML = h; $('cinecap').classList.add('on'); } } if (this.t > this.off) $('cinecap').classList.remove('on');
+  },
+  /* never past the edge of the glass, and never a jump for the ordinary camera when it takes over */
+  hold() { const mx = Math.max(0, WPX / 2 - W / 2 / Cam.z + 20), my = Math.max(0, WPY / 2 - H / 2 / Cam.z + 20); Cam.x = clamp(Cam.x, WPX / 2 - mx, WPX / 2 + mx); Cam.y = clamp(Cam.y, WPY / 2 - my, WPY / 2 + my); Cam.tx = Cam.x; Cam.ty = Cam.y; Cam.tz = Cam.z; }
+};
+{ const i0 = UI.init, s0 = UI.sync, t0 = UI.toast, a0 = Away.begin;
+  ICON.film = '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M10 9.300v5.400l4.600-2.700z"/>';
+  UI.init = function () {
+    i0.call(this); $('cine').innerHTML = svg('film'); $('cine').onclick = e => { e.currentTarget.blur(); Cinema.start(); };
+    /* while it plays, nothing reaches the world: the first touch or key only wakes the glass */
+    const eat = e => { if (!Cinema.on) return; e.stopImmediatePropagation(); if (e.type === 'wheel' || e.type === 'contextmenu') e.preventDefault(); if (e.type === 'pointerdown') { Snd.start(); Cinema.gone = performance.now(); Cinema.stop(); } }; for (const k of ['pointerdown', 'pointermove', 'wheel', 'contextmenu', 'dblclick']) window.addEventListener(k, eat, { capture: true, passive: false });
+    window.addEventListener('click', e => { if (performance.now() - (Cinema.gone || -1e9) < 500) { e.stopImmediatePropagation(); e.preventDefault(); Cinema.gone = 0; } }, true);
+    window.addEventListener('keydown', e => { if (!Cinema.on || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'm' || k === 'n' || /^f\d/.test(k)) return; e.stopImmediatePropagation(); if (k === 'escape' || k === 'k' || k === ' ' || k === 'enter') { e.preventDefault(); if (!e.repeat) Cinema.stop(); } }, true);
+  };
+  UI.toast = function () { if (Cinema.on) return; return t0.apply(this, arguments); };
+  Away.begin = function () { Cinema.stop(); return a0.apply(this, arguments); };
+}
+
+/* =====================================================================
    Section 12: waking up
    ===================================================================== */
 async function boot() {
@@ -6953,7 +7205,7 @@ async function boot() {
     try { const q = localStorage.getItem(KEY); if (q) L.push(() => q); } catch (e) { /* closed */ } for (const r of had) L.push(() => Realms.get(r.id));
     for (const f of L) { if (ok) break; const back = [WW, WH]; try { const raw = await f(), o = raw && JSON.parse(raw); if (!o || o.seed !== n) continue; adopt(Sim.load(o)); ok = true; } catch (e) { ok = false; setWorld(back[0], back[1]); } } if (!ok) { const z = SIZES.wide; setWorld(z[0], z[1]); adopt(new Sim(n)); ok = true; } } else ok = loadLocal(false);
   if (!m && !ok) { let at = ''; try { at = localStorage.getItem('emberglass.at') || ''; } catch (e) { /* begin anew */ } const raw = at && await Realms.get(at); if (raw) try { adopt(Sim.load(JSON.parse(raw))); ok = true; } catch (e) { ok = false; } }
-  const lived = ok && S.left ? Away.since() : 0; if (!m && ok && !lived) UI.toast('Welcome back.'); if (!ok) reseed('', 'wide');
+  const lived = ok && S.left ? Away.since() : 0; if (ok && S.still) UI.toast('Welcome back. Time is still stopped, the way you left it.', 'Let it run', () => { if (App.paused) togglePause(); }); else if (!m && ok && !lived) UI.toast('Welcome back.'); if (!ok) reseed('', 'wide');
   Tab.claim(); window.addEventListener('storage', e => { if (e.key === Tab.K) Tab.check(); }); Realms.note(); Realms.seedFew(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { /* the browser decides */ });
   lastT = lastSave = performance.now(); if (!Intro.seen) Intro.start(); else if (lived) Away.begin(lived); else Power.hello(); UI.sync(); requestAnimationFrame(frame);
 }
