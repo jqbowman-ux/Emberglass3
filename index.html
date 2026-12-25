@@ -79,7 +79,7 @@ body.drawer #ticker{left:calc((100vw - 290px)/2);max-width:min(560px,calc(100vw 
 #bel{display:flex;align-items:center;gap:8px}#bel i{display:block;width:74px;height:5px;border-radius:3px;background:rgba(10,22,24,.62);box-shadow:0 0 0 1px rgba(255,236,200,.22);overflow:hidden}#bel u{display:block;height:100%;background:var(--ember);transition:width .4s}#bel.low b{color:#f6a08c}#bel.spent u{background:#fff3dc}#bel.lit{border-radius:8px}
 .cost{font:600 11.5px var(--sans);font-style:normal;color:var(--ember);margin-left:6px;font-variant-numeric:tabular-nums}.cost.no{color:#f08a74}#wrath button{display:flex;align-items:baseline}#wrath b{flex:none}#wrath .cost{margin-left:auto;padding-left:10px;flex:none}.chips .on .cost{color:inherit}.go .cost{color:#5a3d12}
 #away{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 45%,rgba(9,18,20,.28),rgba(9,18,20,.8))}#away section{width:min(540px,100%);max-height:100%;overflow-y:auto;padding:26px 30px 22px;background:rgba(16,28,28,.96)}#away h2{font:italic 400 30px/1.15 var(--serif);margin:0 0 4px;color:#fff3dc}#away .when{color:var(--dim);margin:0 0 16px}#away ul{list-style:none;margin:0;padding:0}#away li button,#away li>div{display:flex;gap:12px;width:calc(100% + 20px);margin:0 -10px;padding:8px 10px;border-radius:9px;font:16.5px/1.42 var(--serif)}#away li button:hover{background:rgba(200,225,220,.08)}#away li i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}#away blockquote{margin:16px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:19px}#away blockquote small{display:block;font:13px var(--sans);margin-top:4px}#away .go{margin-top:20px}#away .run{height:5px;border-radius:3px;background:rgba(200,225,220,.14);overflow:hidden;margin:18px 0 16px}#away .run u{display:block;height:100%;background:var(--ember);width:0}#away .mini{display:block;margin-left:auto}
-#lcv{width:100%;height:236px;display:block;border-radius:12px;background:#0b1517}.lifeh{font:italic 400 30px/1.1 var(--serif);margin:14px 0 2px;color:#fff3dc}.lifet{font:17px/1.55 var(--serif);margin:11px 0;user-select:text;-webkit-user-select:text}.tl{display:grid;grid-template-columns:104px 1fr;gap:3px 14px;margin:0;font:15px/1.42 var(--serif)}.tl dt{font:12.5px/1.75 var(--sans);color:var(--dim);text-align:right}.tl dd{margin:0 0 5px}
+#lcv,#gcv{width:100%;height:236px;display:block;border-radius:12px;background:#0b1517}.lifeh{font:italic 400 30px/1.1 var(--serif);margin:14px 0 2px;color:#fff3dc}.lifet{font:17px/1.55 var(--serif);margin:11px 0;user-select:text;-webkit-user-select:text}.tl{display:grid;grid-template-columns:104px 1fr;gap:3px 14px;margin:0;font:15px/1.42 var(--serif)}.tl dt{font:12.5px/1.75 var(--sans);color:var(--dim);text-align:right}.tl dd{margin:0 0 5px}
 @media(max-width:480px){#wrath{margin-bottom:16px}}
 .fr{display:flex;align-items:center;gap:6px;border-radius:11px}.fr.on{background:rgba(200,225,220,.09)}.fr .row{flex:1;min-width:0}.fr canvas{width:52px;height:52px;border-radius:50%;background:rgba(10,22,24,.7);flex:none}.fr .mini{flex:none}.fk{display:flex;gap:10px;align-items:center;margin-bottom:4px}.fk img{width:30px;height:30px;border-radius:8px;background:rgba(255,200,120,.12);flex:none}.fk p{margin:0}#k_name{display:flex;gap:8px;flex-wrap:wrap}@media(max-height:600px) and (min-height:471px){#rail button{height:43px}}
 #wrath{z-index:3}#toast{z-index:5}@media(min-width:761px){body.drawer #toast{left:calc((100vw - 490px)/2);max-width:calc(100vw - 510px)}}
@@ -739,7 +739,7 @@ Sim.prototype.landDay = function () {
    Section 3: creatures — genome expression, memory, bonds, needs, mind
    ===================================================================== */
 const CHILD = DAY * 5;
-const MEM_HALF = { food: 5, danger: 10, death: 30, gift: 24, wrath: 28, fight: 14, kind: 14, mate: 30, birth: 30, found: 40, rite: 8, famine: 36, spoke: 40, blessed: 30, granted: 50, truth: 40, anointed: 80, forsaken: 60, being: 26, touched: 40, robbed: 20, land: 26, said: 30, heard: 14, battle: 45, spared: 60, unanswered: 20, built: 20, made: 24, told: 6, learned: 30, altar: 200, refused: 40, answered: 60, lifted: 40, carried: 200, reshaped: 90, taken: 50, ruin: 14, games: 60, heir: 80, dread: 60 };
+const MEM_HALF = { food: 5, danger: 10, death: 30, gift: 24, wrath: 28, fight: 14, kind: 14, mate: 30, birth: 30, found: 40, rite: 8, famine: 36, spoke: 40, blessed: 30, granted: 50, truth: 40, anointed: 80, forsaken: 60, being: 26, touched: 40, robbed: 20, land: 26, said: 30, heard: 14, battle: 45, spared: 60, unanswered: 20, built: 20, made: 24, told: 6, learned: 30, altar: 200, refused: 40, answered: 60, lifted: 40, carried: 200, reshaped: 90, taken: 50, ruin: 14, games: 60, heir: 80, dread: 60, buried: 40, risen: 200 };
 const MEM_KEEP = { death: 1.6, found: 1.5, gift: 1.4, wrath: 1.5, spoke: 2, anointed: 3, forsaken: 2, truth: 1.6, granted: 2, spared: 2, touched: 1.5, altar: 3, answered: 2, carried: 3, reshaped: 2, taken: 1.6, refused: 1.4, famine: 1.4, mate: 1.3, birth: 1.3 };
 
 Sim.prototype.makeCreature = function (g, x, y, mother, father, age) {
@@ -1162,7 +1162,7 @@ Sim.prototype.decide = function (c) {
     if (c.grief > 0.25) {
       let dm = null;
       for (let i = c.mem.length - 1; i >= 0; i--) if (c.mem[i].k === 'death') { dm = c.mem[i]; break; }
-      if (dm) cand(c.grief * (0.65 + 0.3 * g[G.NUR]), 'mourn', dm.x, dm.y, dm.w, 'I go to where ' + this.nameOf(dm.w) + ' died.');
+      const gv = dm && this.graveOf(dm.w); if (dm) cand(c.grief * (0.65 + 0.3 * g[G.NUR]), 'mourn', gv ? gv.x + (gv.st === 1 ? 9 : 0) : dm.x, gv ? gv.y + 6 : dm.y, dm.w, gv && gv.st === 1 ? 'I go to sit with ' + gv.n + '.' : 'I go to where ' + this.nameOf(dm.w) + ' died.');
     }
     /* -- work: storing, building, sowing -- */
     if (h < 0.62 && c.fatigue < 0.78 && !gloam) this.considerWork(c, cand, home, foodP, clanCache, warm, night, raining, temp, seas, elder);
@@ -1283,7 +1283,7 @@ Sim.prototype.considerWork = function (c, cand, home, foodP, clanCache, warm, ni
   /* burying the dead */
   if (K.cairn && c.grief > 0.15) {
     for (let i = 0; i < this.bodies.length; i++) {
-      const b = this.bodies[i]; if (b.buried) continue;
+      const b = this.bodies[i]; if (b.st !== 1 || b.m || this.time - b.bt > DAY * 6) continue;
       if (Math.abs(b.x - c.x) + Math.abs(b.y - c.y) < 260 && (c.rel[b.id] || b.clan === c.clan)) { cand(0.5 + c.grief * 0.5, 'found', b.x, b.y, 0, 'I will lay stones over ' + b.n + '.', b.id, 'cairn'); break; }
     }
   }
@@ -1494,7 +1494,7 @@ Sim.prototype.act = function (c) {
       else {
         c.at -= TICK;
         if (c.at <= 0) {
-          c.grief *= 0.55;
+          c.grief *= 0.55; { const b = this.graveOf(c.tid); if (b && b.st === 1) { b.fl = this.time; b.dug = 0; } }
           if (!c.know.cairn && rng.chance(0.12 * (0.5 + c.g[G.LEARN]))) this.discover(c, 'cairn', 'by piling stones where ' + this.nameOf(c.tid) + ' fell, so the place would not be forgotten');
           this.done(c);
         }
@@ -1685,11 +1685,11 @@ Sim.prototype.actFound = function (c) {
   }
   if (kind === 'cairn') {
     let b = null; for (let i = 0; i < this.bodies.length; i++) if (this.bodies[i].id === c.pid) b = this.bodies[i];
-    if (!b || b.buried) { this.done(c); return; }
-    b.buried = 1;
+    if (!b || b.st !== 1 || b.m) { this.done(c); return; }
+    b.m = 1;
   }
-  const s = this.addStruct(kind, kind === 'cairn' ? c.x : c.tx, kind === 'cairn' ? c.y : c.ty, c.clan, c.id, 0.02);
-  if (kind === 'cairn') s.who = c.pid;
+  const s = this.addStruct(kind, kind === 'cairn' ? this.graveOf(c.pid).x : c.tx, kind === 'cairn' ? this.graveOf(c.pid).y : c.ty, c.clan, c.id, 0.02);
+  if (kind === 'cairn') { s.who = c.pid; s.gv = 1; const b = this.graveOf(c.pid); if (b) b.sid = s.id; }
   if (kind === 'glyph') {
     s.concept = concept; s.word = c.lex[concept] || this.speak(c, concept);
     const cl = this.clans[c.clan]; if (cl) cl.glyphT = this.time + DAY * 5;
@@ -2129,7 +2129,7 @@ Sim.prototype.second = function () {
   this.stepStructs(); this.wear(); if (this.ops.length) this.stepOps();
   let fires = 0; for (let i = 0; i < this.structs.length; i++) if (this.structs[i].k === 'fire') fires++;
   this.fires = fires;
-  for (let i = this.bodies.length - 1; i >= 0; i--) { const b = this.bodies[i]; if (now - b.t > DAY * (b.buried ? 0.3 : 1.6)) this.bodies.splice(i, 1); }
+  this.graveTick();
   // gloams gather in the dark, in proportion to how many there are to hunt
   if (this._light < 0.2 && pop > 16) {
     const want = Math.floor(Math.min(9, Math.floor(pop / 38) + (this._season === 3 ? 1 : 0)) * (this.law('lanterns') ? 0.4 : 1));
@@ -3539,9 +3539,9 @@ Sim.prototype.considerHex = function (c, cand, night) {
   if (!h.plan || now - h.plan.t > DAY * 0.6) {
     h.plan = null; const O = [], lean = MOTIVES[h.m].lean, add = (k, w, x, y, tid, n) => O.push([k, w * lean[k] * (0.6 + rng.next() * 0.8), x, y, tid, n]), cl = this.clans[c.clan];
     let prey = null, pd = 1e9; this.forNear(c.x, c.y, 230, (o, d2) => { if (o !== c && o.a === 'sleep' && !o.hex && !this.isKin(c, o) && o.id !== c.mate && now - o.born > CHILD) { const a = c.rel[o.id] ? c.rel[o.id][0] : 0, s = d2 * (1.2 + a); if (a < 0.45 && s < pd) { pd = s; prey = o; } } }); if (prey) add('drink', 1 + (now - c.born > c.life * 0.7 ? 1.2 : 0) + c.hunger, prey.x, prey.y, prey.id, prey.name);
-    const st = this.nearestStruct(c.x, c.y, 420, s => s.k === 'cairn' && s.prog >= 1 && !s.dug), F = this.worstClan(c.clan), away = { x: clamp(c.x + rng.range(-90, 90), 20, WPX - 20), y: clamp(c.y + rng.range(-90, 90), 20, WPY - 20) }, sp = this.walkable(away.x, away.y) ? away : c;
+    const st = this.openGrave(c.x, c.y, 420), F = this.worstClan(c.clan), away = { x: clamp(c.x + rng.range(-90, 90), 20, WPX - 20), y: clamp(c.y + rng.range(-90, 90), 20, WPY - 20) }, sp = this.walkable(away.x, away.y) ? away : c;
     let foe = this.alive(h.m === 'hate' ? h.w : 0), fa = -0.3; if (!foe) for (const i in c.rel) if (c.rel[i][0] < fa) { const o = this.alive(+i); if (o && !o.curse && !o.hex) { fa = c.rel[i][0]; foe = o; } } if (foe && foe.curse) foe = null; if (!foe && F) { const o = this.alive(F.lead); if (o && !o.curse) foe = o; }
-    if (foe) add('curse', 1.1 - fa * 0.4, sp.x, sp.y, foe.id, foe.name); if (F && st && this.gloams.length < 6) add('raise', 0.9 + h.p, st.x, st.y + 9, F.id, F.name); if (F) add('wither', 0.55 + (cl && cl.feud[F.id] ? 0.5 : 0), sp.x, sp.y, F.id, F.name);
+    if (foe) add('curse', 1.1 - fa * 0.4, sp.x, sp.y, foe.id, foe.name); if (F && st && this.gloams.length < 6) add('raise', 0.6 + h.p * 0.8, st.x, st.y + 9, F.id, F.name); if (F) add('wither', 0.55 + (cl && cl.feud[F.id] ? 0.5 : 0), sp.x, sp.y, F.id, F.name);
     if (!O.length) { h.cd = now + DAY * 0.5; return; } const p = O.sort((a, b) => b[1] - a[1])[0]; h.plan = { k: p[0], x: p[2], y: p[3], w: p[4], n: p[5], t: now };
   }
   const p = h.plan; if (p.k === 'drink') { const o = this.alive(p.w); if (!o || o.a !== 'sleep') { h.plan = null; return; } p.x = o.x; p.y = o.y; } cand(1.12 + 0.2 * h.p, 'hex', p.x, p.y, p.w, SPELLS[p.k].why(p.n), 0, p.k);
@@ -3555,7 +3555,7 @@ Sim.prototype.castSpell = function (c, p) {
   const h = c.hex, now = this.time, rng = this.rng, Z = this.shadow, harm = (id, v) => { Z.harm[id] = (Z.harm[id] || 0) + v; }; let tell = '', x = c.x, y = c.y;
   if (p.k === 'curse') { const o = this.alive(p.w); if (!o || o.held) return; if (o.holy && rng.chance(0.7)) { c.hp = Math.max(0.1, c.hp - 0.3); c.fear = 1; this.log('shadow', 'A curse meant for ' + o.name + ' turned around and went home.', c.x, c.y); return; } o.curse = { by: c.id, t: now, end: now + DAY * (2.5 + 2 * h.p), p: h.p }; this.remember(o, 'cursed', o.x, o.y, 0, -0.7, 0.9); harm(o.clan, 1); tell = o.name + ' of the ' + this.clanName(o.clan) + ' woke cold and could not say why.'; x = o.x; y = o.y; this.pushFx({ type: 'hex', x, y }); }
   else if (p.k === 'drink') { const o = this.alive(p.w); if (!o || o.held) return; const d = DAY * (4 + 6 * h.p); o.life -= d; c.life += d * 0.7; c.hunger *= 0.2; c.hp = Math.min(1, c.hp + 0.4); c.fatigue *= 0.4; o.fatigue = 1; o.curse = o.curse || { by: c.id, t: now, end: now + DAY, p: 0.1 }; this.remember(o, 'drained', o.x, o.y, 0, -0.7, 0.9); harm(o.clan, 0.9); tell = o.name + ' went to sleep, and woke up days older.'; this.pushFx({ type: 'drain', x: o.x, y: o.y, tx: c.x, ty: c.y }); this.hurt(o, 0.22, 'shadow', false); }
-  else if (p.k === 'raise') { const F = this.clans[p.w]; if (!F || F.dead) return; const st = this.nearestStruct(c.x, c.y, 40, s => s.k === 'cairn' && !s.dug); if (st) st.dug = 1; this.raiseShade(c, c.x, c.y, F.id); if (h.p > 0.6) this.raiseShade(c, c.x + 14, c.y, F.id); tell = (st ? 'The stones over ' + this.nameOf(st.who) + ' have been moved' : 'A grave has been opened') + ', and something is walking.'; if (st) { for (const o of this.creatures) if (o.rel[st.who] && o.rel[st.who][0] > 0.4) { o.grief = Math.min(1, o.grief + 0.25); harm(o.clan, 0.3); } } }
+  else if (p.k === 'raise') { const F = this.clans[p.w]; if (!F || F.dead) return; const st = this.openGrave(c.x, c.y, 44); if (st) st.dug = 1; this.raiseShade(c, c.x, c.y, F.id); if (h.p > 0.6) this.raiseShade(c, c.x + 14, c.y, F.id); tell = (st ? 'The grave of ' + st.n + ' has been opened' : 'A grave has been opened') + ', and something is walking.'; if (st) { for (const o of this.creatures) if (o.mem.some(m => m.k === 'death' && m.w === st.id)) { o.grief = Math.min(1, o.grief + 0.25); harm(o.clan, 0.3); } } }
   else { const F = this.clans[p.w]; if (!F || F.dead) return; let n = 0; for (const q of this.plants) if (Math.hypot(q.x - F.x, q.y - F.y) < 170 && q.f > 0) { q.f = 0; n++; } for (const s of this.structs) if (s.k === 'cache' && s.clan === F.id) s.stock *= 0.65; harm(F.id, 1.1); tell = 'Everything ripe around the ' + F.name + ' went black in one night.'; x = F.x; y = F.y; this.pushFx({ type: 'hex', x, y, big: 1 }); }
   h.n++; h.sp[p.k] = (h.sp[p.k] || 0) + 1; h.p = Math.min(1, h.p + 0.07); c.joy = Math.min(1, c.joy + 0.15); this.stats.hexes = (this.stats.hexes || 0) + 1;
   const fk = 'hex_' + p.k; if (tell && (!this.firsts[fk] || now > (Z.said || 0))) { this.firsts[fk] = this.firsts[fk] || now; Z.said = now + DAY * 5; this.log('shadow', tell + (h.seen ? ' It was ' + c.name + '.' : ''), x, y); }
@@ -4134,6 +4134,84 @@ Sim.prototype.gamesDay = function () {
 }
 
 /* =====================================================================
+   Section 5q: the dead. A body stays where it fell until someone who
+   knew them carries it to where the others are, and digs. If no one
+   comes, there are bones, and then grass. A grave lasts a year or two,
+   longer under stones, and for good if the Watcher says so. What was
+   in them is kept with it, and can be called back up, though not to
+   the world: only to paradise.
+   ===================================================================== */
+const BODY_DAYS = 1.7, BONE_DAYS = 8, GRAVE_DAYS = 32, GRAVE_MAX = 170, KEEP_MAX = 60, BURY_FAR = 760;
+Sim.prototype.graveOf = function (id) { for (let i = this.bodies.length - 1; i >= 0; i--) if (this.bodies[i].id === id) return this.bodies[i]; return null; };
+/* what is kept of someone */
+Sim.prototype.soulIn = function (c) {
+  const r3 = v => Math.round(v * 1000) / 1000; return { g: c.g.map(r3), s: c.sex, b: Math.round(c.born), L: Math.round(c.life), gen: c.gen, kd: c.kd || 0, mt: c.mate || 0, kn: c.kids.length, sc: c.scars || 0, a: c.arm || 0, sh: c.shd || 0, tl: c.tool || 0, w: c.know.watcher > 0 ? 1 : 0, bl: this.chosen(c) ? 1 : 0, ho: c.holy ? c.holy.g.slice() : 0, dd: c.holy ? c.holy.deeds : 0, hx: c.hex ? 1 : 0, gw: c.gw || 0, at: [c.att.awe, c.att.won, c.att.fear, c.att.res].map(r3) };
+};
+Sim.prototype.epitaph = function (c) {
+  const g = c.g, age = this.time - c.born, cl = this.clans[c.clan]; if (age < CHILD) return this.rng.pick(['Not here long enough.', 'Small, and loud, and missed.', 'We had only just learned your laugh.']); if (c.gw) return 'Champion of the Games.'; if (c.holy) return cap(this.titleOf(c)) + ' to the ' + (cl ? cl.name : 'world') + '.'; if (c.firstOf && SKILLS[c.firstOf]) return 'Who gave us ' + SKILLS[c.firstOf].name + '.'; if (this.leads(c)) return 'Who led the ' + cl.name + '.';
+  if (c.kids.length > 5) return this.rng.pick([(c.sex ? 'Father' : 'Mother') + ' to half of us.', c.kids.length + ' children, and a name for every one.', 'Look at the children. That was ' + (c.sex ? 'him' : 'her') + '.']); if (age > DAY * 90) return 'Who saw ' + Math.round(age / DAY) + ' days.'; if ((c.built || 0) > 7) return this.rng.pick(['Look around you. That was ' + (c.sex ? 'him' : 'her') + '.', 'The roof over you. The fire. All of it.', 'Built most of what you can see from here.']); if ((c.taught || 0) > 4) return this.rng.pick(['Taught us most of it.', 'We still do it the way ' + (c.sex ? 'he' : 'she') + ' showed us.']); const L = [[g[G.BOLD], 'Was not afraid of much.'], [g[G.NUR], 'Kept the rest of us alive.'], [g[G.CUR], 'Wanted to know what was over there.'], [g[G.IND], 'Never once sat still.'], [g[G.DEV], 'Is up there with you now, we think.'], [g[G.SOC], 'Knew everyone.'], [g[G.AGG], 'Would have argued with this stone.']].sort((a, b) => b[0] - a[0]); return L[0][1];
+};
+{ const d0 = Sim.prototype.die;
+  Sim.prototype.die = function (c, cause, by) {
+    if (c.dead) return; const o = this.soulIn(c), ep = this.epitaph(c), rk = this.leads(c) || c.holy || c.gw || c.founder || c.firstOf ? 2 : o.bl || c.kids.length > 4 ? 1 : 0, kid = this.time - c.born < CHILD ? 1 : 0; d0.call(this, c, cause, by); const b = this.graveOf(c.id); if (!b) return; b.g = o; b.ep = ep; b.rk = rk; b.kid = kid; b.rc = c.rc || 0; b.c = cause; b.st = 0; b.hu = this.clans[c.clan] ? this.clans[c.clan].hue : 40; b.cn = this.clanName(c.clan); };
+}
+Sim.prototype.graveLife = function (b) { return GRAVE_DAYS * (b.m ? 1.7 : 1) * (b.rk > 1 ? 1.7 : b.rk ? 1.25 : 1); };
+Sim.prototype.graveAge = function (b) { return b.st === 1 ? clamp01((this.time - b.bt) / (DAY * this.graveLife(b))) : b.st === 2 ? clamp01((this.time - b.bt) / (DAY * BONE_DAYS)) : clamp01((this.time - b.t) / (DAY * BODY_DAYS)); };
+Sim.prototype.dropGrave = function (b) { const i = this.bodies.indexOf(b); if (i >= 0) this.bodies.splice(i, 1); const s = b.sid && this.sById.get(b.sid); if (s) this.removeStruct(s); };
+Sim.prototype.graveTick = function () {
+  const now = this.time, B = this.bodies; let free = 0; for (let i = B.length - 1; i >= 0; i--) { const b = B[i];
+    if (!b.st) { if (now - b.t > DAY * BODY_DAYS && !(b.cl && now - b.ct < 3)) { b.st = 2; b.bt = now; b.x = Math.round(b.x); b.y = Math.round(b.y); } continue; }
+    if (b.sid && !this.sById.has(b.sid)) b.sid = 0; if (b.k) { const s = b.sid && this.sById.get(b.sid); if (s && s.prog >= 1) s.hp = 1; continue; } if (this.graveAge(b) >= 1) this.dropGrave(b); else free++; }
+  while (free > GRAVE_MAX) { let w = null, a = -1; for (const b of B) if (b.st && !b.k) { const q = this.graveAge(b); if (q > a) { a = q; w = b; } } if (!w) break; this.dropGrave(w); free--; }
+};
+/* every people keeps its dead together, a little way off */
+Sim.prototype.yardOf = function (id) {
+  const cl = this.clans[id]; if (!cl || cl.dead || cl.n < 1) return null; const T = this.townOf(id), cx = T ? T.x : cl.x, cy = T ? T.y : cl.y, inTown = (x, y, p) => this.towns.some(t => Math.hypot(t.x - x, (t.y - y) / WALL_SQ) < t.r + p); let Y = cl.yard; if (Y && Math.hypot(Y.x - cx, Y.y - cy) < 520 && !inTown(Y.x, Y.y, 30) && !Y.full) return Y;
+  const R = (T ? T.r : 60) + 78, a0 = (id * 2.4) % TAU; for (let i = 0; i < 26; i++) { const a = a0 + i * 0.52, r = R + (i / 12 | 0) * 60, x = Math.round(cx + Math.cos(a) * r), y = Math.round(cy + Math.sin(a) * r * WALL_SQ); if (x < 90 || y < 80 || x > WPX - 90 || y > WPY - 80 || inTown(x, y, 34) || this.inArena(x, y, 70) || (this.altar && Math.hypot(this.altar.x - x, this.altar.y - y) < 130)) continue; let ok = true; for (const q of [[0, 0], [-64, -36], [64, -36], [-64, 50], [64, 50], [0, 60]]) if (this.tileAt(x + q[0], y + q[1]) < T_SAND) { ok = false; break; } if (!ok || this.nearestStruct(x, y, 74, s => s.k !== 'fire' && s.k !== 'glyph' && s.k !== 'cairn') || this.clans.some(o => o !== cl && o.yard && Math.hypot(o.yard.x - x, o.yard.y - y) < 150)) continue; return cl.yard = { x, y }; }
+  return null;
+};
+Sim.prototype.plotIn = function (Y) { for (let i = 0; i < 66; i++) { const row = i / 6 | 0, c = [2, 3, 1, 4, 0, 5][i % 6], x = Y.x + (c - 2.5) * 27 + (row % 2) * 9, y = Y.y - 34 + row * 25; if (!this.walkable(x, y) || this.tileAt(x, y) < T_SAND || this.bodies.some(b => (b.st && Math.abs(b.x - x) < 19 && Math.abs(b.y - y) < 17) || (!b.st && b.rx !== undefined && Math.abs(b.rx - x) < 19 && Math.abs(b.ry - y) < 17)) || this.nearestStruct(x, y, 18, s => s.k !== 'fire' && s.k !== 'cairn')) continue; return { x, y }; } Y.full = 1; return null; };
+Sim.prototype.considerBury = function (c, cand) {
+  const B = this.bodies, now = this.time; for (let i = B.length - 1; i >= 0; i--) { const b = B[i]; if (now - b.t > DAY * 2) break; if (b.st || !b.g || (b.cl && b.cl !== c.id && now - b.ct < 25)) continue; const d = Math.abs(b.x - c.x) + Math.abs(b.y - c.y); if (d > BURY_FAR) continue; const near = b.g.mt === c.id || c.mo === b.id || c.fa === b.id || c.mem.some(m => m.k === 'death' && m.w === b.id); if (!near && (b.clan !== c.clan || d > 460)) continue;
+    cand((near ? 0.66 + c.grief * 0.4 : 0.36 + 0.3 * c.g[G.NUR]) - d * 0.00022, 'bury', b.x, b.y, 0, near ? 'I will not leave ' + b.n + ' lying there.' : 'Someone should see to ' + b.n + '.', b.id); return; }
+};
+Sim.prototype.actBury = function (c) {
+  const b = this.graveOf(c.pid), now = this.time; if (!b || b.st || (b.cl && b.cl !== c.id && now - b.ct < 25)) { this.done(c); return; } b.cl = c.id; b.ct = now;
+  if (c.ph === 0) { if (this.moveToward(c, b.x, b.y, 1.1)) { const Y = this.yardOf(b.clan), p = Y && Math.hypot(Y.x - c.x, Y.y - c.y) < 900 ? this.plotIn(Y) : null; c.stuck = 0; if (p) { c.tx = b.rx = p.x; c.ty = b.ry = p.y; c.ph = 1; c.why = 'I am carrying ' + b.n + ' to where the others are.'; } else { c.ph = 2; c.at = 6; } } else if (c.stuck > 30) { b.ct = now + 40; b.cl = -1; this.done(c); } return; }
+  if (c.ph === 1) { c.lock = Math.max(c.lock || 0, now + 1); const there = this.moveToward(c, c.tx, c.ty, 0.72); b.x = Math.round(c.x * 10) / 10; b.y = Math.round((c.y + 0.5) * 10) / 10; if (there || c.stuck > 26) { c.ph = 2; c.at = 6; c.why = 'It does not have to be deep. It has to be done.'; } return; }
+  c.at -= TICK; if (c.at > 0) return; this.layDown(b, c.name); c.grief *= 0.7; this.remember(c, 'buried', b.x, b.y, 0, 0.1, 0.8).n = b.n; this.pushFx({ type: 'built', x: b.x, y: b.y }); this.first('s_grave', 'death', c.name + ' of the ' + this.clanName(c.clan) + ' carried ' + b.n + ' away from where it happened, and dug a place. No one had done that before.', b.x, b.y); this.done(c);
+};
+Sim.prototype.layDown = function (b, by) { b.x = Math.round(b.x); b.y = Math.round(b.y); b.st = 1; b.buried = 1; b.bt = this.time; b.by = by; b.fl = this.time; b.cl = 0; delete b.rx; delete b.ry;
+  /* never one on top of another */
+  for (let i = 0; i < 8 && this.bodies.some(q => q !== b && q.st === 1 && Math.abs(q.x - b.x) < 18 && Math.abs(q.y - b.y) < 15); i++) { const x = b.x + (i % 2 ? -1 : 1) * 21 * (1 + (i >> 1)); if (this.walkable(x, b.y) && this.tileAt(x, b.y) >= T_SAND) b.x = x; else b.y += 18; } this.clearPlants(b.x, b.y + 4); };
+/* the Watcher's part */
+Sim.prototype.keepGrave = function (id, on) { const b = this.graveOf(id); if (!b) return false; if (on && this.bodies.filter(q => q.k).length >= KEEP_MAX) return false; b.k = on ? 1 : 0; if (on) b.dug = 0; if (!on && b.st) b.bt = Math.max(b.bt, this.time - DAY * this.graveLife(b) * 0.7); return true; };
+Sim.prototype.buryNow = function (id) { const b = this.graveOf(id); if (!b || b.st === 1) return false; this.layDown(b, ''); this.pushFx({ type: 'bless', x: b.x, y: b.y }); this.forNear(b.x, b.y, 200, o => { if (o.mem.some(m => m.k === 'death' && m.w === b.id)) { o.grief *= 0.7; this.witness(o, 'gift', b.x, b.y, 0.4); } }); return true; };
+/* everything a face needs, out of the little that was kept */
+Sim.prototype.soulOf = function (b) {
+  const o = b.g; if (!o) return null; const c = { id: b.id, name: b.n, sex: o.s, g: o.g.slice(), born: o.b, life: o.L, gen: o.gen, clan: b.clan, rc: b.rc || 0, kd: o.kd, x: b.x, y: b.y, px: b.x, py: b.y, face: 1, a: 'idle', ph: 0, at: 0, hp: 1, hunger: 0.1, fatigue: 0, fear: 0, lonely: 0, bored: 0, cold: 0, grief: 0, joy: 0.6, preg: 0, carry: 0, load: 0, held: 0, know: { watcher: o.w }, att: { awe: o.at[0], won: o.at[1], fear: o.at[2], res: o.at[3] }, mem: [], rel: {}, kids: [], top: [], holy: o.ho ? { g: o.ho.slice(), grace: 1, deeds: o.dd, t: 0, told: {} } : null, hex: o.hx ? { p: 0.3, n: 0, m: '', seen: 1, w: 0 } : null, arm: o.a, shd: o.sh, tool: o.tl, scars: o.sc, blest: o.bl, gw: o.gw, why: '', mt: null, muts: 0, tale: [] }; if (o.gw) c.rk = { w: 1 }; padGenome(c.g, b.id); return c;
+};
+Sim.prototype.raiseSpirit = function (id) {
+  const b = this.graveOf(id); if (!b || !b.g || b.up) return null; const c = this.soulOf(b); b.up = 1; const pk = { heaven: 1, sp: 1, rid: this.rid || 'glass', from: this.land.name || 'the glass', t: this.time, dt: b.t, cause: b.c, ep: b.ep, list: [c], clans: { [b.clan]: { n: b.cn, h: b.hu } }, rel: { [b.id]: { mate: b.g.mt } }, far: {}, rites: {} }; let n = 0;
+  for (const o of this.creatures) { const m = o.mem.some(q => q.k === 'death' && q.w === b.id), nr = Math.hypot(o.x - b.x, o.y - b.y) < 230; if (!m && !nr) continue; if (m) { o.grief *= 0.3; o.joy = Math.min(1, o.joy + 0.4); n++; } if (nr) this.witness(o, 'gift', b.x, b.y, m ? 0.9 : 0.6); if (m && nr) this.remember(o, 'risen', b.x, b.y, 0, 1, 1.5).n = b.n; }
+  this.pushFx({ type: 'soul', x: b.x, y: b.y, id: b.id }); this.log('divine', 'Something rose out of the ground where ' + b.n + ' of the ' + b.cn + ' lies, and it had ' + (c.sex ? 'his' : 'her') + ' face. It looked at them, and went up.', b.x, b.y); return JSON.parse(JSON.stringify(pk));
+};
+Sim.prototype.restSpirit = function (id) { const b = this.graveOf(id); if (b && b.up) { b.up = 0; b.fl = this.time; return true; } return false; };
+{ const o0 = Sim.prototype.plantOk; Sim.prototype.plantOk = function (k, x, y) { if (!o0.call(this, k, x, y)) return false; for (const b of this.bodies) if (b.st === 1 && Math.abs(b.x - x) < 22 && y - b.y > -10 && y - b.y < 28) return false; return true; }; }
+{ const a0 = Sim.prototype.act, w0 = Sim.prototype.considerWork, s0 = Sim.prototype.addStruct, l0 = Sim.load;
+  Sim.prototype.act = function (c) { if (c.a === 'bury') { this.actBury(c); return; } return a0.call(this, c); };
+  Sim.prototype.considerWork = function (c, cand) { this.considerBury(c, cand); return w0.apply(this, arguments); };
+  /* the living build over the forgotten. A grave the Watcher keeps is moved with care instead */
+  Sim.prototype.addStruct = function (kind, x, y, clan, owner, prog) { if (kind !== 'fire' && kind !== 'glyph' && kind !== 'cairn') for (let i = this.bodies.length - 1; i >= 0; i--) { const b = this.bodies[i]; if (!b.st || Math.abs(b.x - x) > 22 || b.y - y > 16 || y - b.y > 22) continue; if (!b.k) { this.dropGrave(b); continue; } const Y = this.yardOf(b.clan), p = (Y && this.plotIn(Y)) || { x: clamp(x + 34, 20, WPX - 20), y: b.y }; b.x = Math.round(p.x); b.y = Math.round(p.y); const s = b.sid && this.sById.get(b.sid); if (s) { b.m = 1; b.sid = 0; this.removeStruct(s); } } return s0.call(this, kind, x, y, clan, owner, prog); };
+  /* worlds from before: their cairns become graves, with whatever the records still hold */
+  Sim.load = function (o) { const s = l0(o); for (const b of s.bodies) if (b.st === undefined) { b.st = 0; b.hu = s.clans[b.clan] ? s.clans[b.clan].hue : 40; b.cn = s.clanName(b.clan); }
+    for (const q of s.structs) if (q.k === 'cairn' && !q.gv && q.who) { q.gv = 1; if (s.graveOf(q.who)) { const b = s.graveOf(q.who); b.sid = q.id; b.m = 1; if (b.st !== 1) s.layDown(b, ''); continue; } const r = s.lives.find(z => z.id === q.who), L = s.ledger[q.who] || {}, cl = s.clans[r ? r.cl : L.cl !== undefined ? L.cl : q.clan]; s.bodies.push({ id: q.who, n: r ? r.n : s.nameOf(q.who), x: q.x, y: q.y, t: L.d || q.b, clan: cl ? cl.id : q.clan, h: L.h || 0, buried: 1, st: 1, bt: q.b, by: q.owner ? s.nameOf(q.owner) : '', m: 1, sid: q.id, rk: r ? 2 : 0, rc: cl && cl.rc || 0, c: r ? r.c : L.c || '', hu: cl ? cl.hue : 40, cn: cl ? cl.name : 'unknown', ep: '', g: r ? { g: r.g.slice(), s: r.s, b: r.b, L: r.L, gen: r.gen, kd: r.kd || 0, mt: 0, kn: r.kids.length, sc: r.scars, a: r.arm, sh: r.shd, tl: r.tool, w: r.know, bl: r.holy ? 1 : 0, ho: r.hg || 0, dd: r.deeds, hx: r.hx ? 1 : 0, gw: 0, at: [r.att.awe, r.att.won, r.att.fear, r.att.res] } : null }); }
+    return s; };
+}
+/* somewhere the wrong sort of person could dig. Not under a light the Watcher keeps */
+Sim.prototype.openGrave = function (x, y, r) { let b = null, bd = r * r; for (const q of this.bodies) if (q.st === 1 && !q.k && !q.dug && !q.kid) { const d = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y); if (d < bd) { bd = d; b = q; } } return b; };
+
+/* =====================================================================
    Section 6: art — ground painter, flora, structures, glyphs, the Ombri
    Nothing in this section or below may touch sim.rng: drawing must never
    change history. Visual randomness comes from position hashes.
@@ -4460,7 +4538,7 @@ function poseOf(c, t, moving, now) {
   const w = t * (c.a === 'flee' ? 15 : 9.5) + ph;
   if (moving) { P.step = w; P.bob = Math.abs(Math.sin(w)) * 0.09; P.tilt = c.a === 'flee' ? 0.22 : 0.07; } else { P.sq = 1 + Math.sin(t * 2.1 + ph) * 0.022; P.lx = Math.sin(t * 0.7 + ph) * 0.03; }
   if (m === 'joyful') { P.eye = 'happy'; if (!moving) P.bob += Math.max(0, Math.sin(t * 6 + ph)) * 0.07; } else if (m === 'frightened') { P.eye = 'wide'; P.ear = 0.75; } else if (m === 'grieving' || m === 'lonely') { P.eye = 'half'; P.ear = 0.8; P.tilt += 0.05; P.ly = 0.03; } else if (m === 'furious') { P.eye = 'angry'; P.ear = 0.45; } else if (m === 'exhausted' || m === 'starving' || m === 'in pain') { P.eye = 'half'; P.ear = 0.5; }
-  if (moving && c.a !== 'rite') { if (c.load || c.carry) P.arm = P.arm2 = 1.5; return P; }
+  if (moving && c.a !== 'rite') { if (c.load || c.carry || (c.a === 'bury' && c.ph === 1)) P.arm = P.arm2 = 1.5; return P; }
   switch (c.a) {
     case 'held': P.arm = 1.5 + Math.sin(t * 7 + ph) * 0.35; P.arm2 = 1.5 + Math.cos(t * 7 + ph) * 0.35; P.tilt = Math.sin(t * 3.1 + ph) * 0.13; P.step = t * 6 + ph; P.eye = 'wide'; P.ear = c.g[G.BOLD] > 0.55 ? -0.2 : 0.6; P.up = 1; break;
     case 'petition': if (c.ph) { P.arm = P.arm2 = 1.9 + Math.sin(t * 2 + ph) * 0.12; P.ly = -0.07; P.up = 1; P.eye = 'open'; } break;
@@ -4477,6 +4555,7 @@ function poseOf(c, t, moving, now) {
     case 'defy': P.arm = 2.5 + Math.sin(t * 10) * 0.4; P.arm2 = 0.5; P.ly = -0.06; P.eye = 'angry'; break;
     case 'hide': P.sq = 0.78; P.eye = 'wide'; P.ear = 1; P.arm = P.arm2 = 1.9; break;
     case 'tend': P.arm = P.arm2 = 1 + Math.sin(t * 5) * 0.3; P.tilt = 0.12; break;
+    case 'bury': if (c.ph === 1) { P.arm = P.arm2 = 1.45; P.eye = 'half'; P.tilt = 0.08; } else if (c.ph === 2) { const k = Math.sin(t * 6 + ph); P.arm = 1.1 + k * 0.7; P.arm2 = 0.9 + k * 0.6; P.tilt = 0.18 + k * 0.08; P.eye = 'half'; } break;
     case 'mourn': P.eye = 'shut'; P.ear = 1; P.tilt = 0.14; P.sq = 0.94; P.arm = P.arm2 = 0.7; break;
     case 'rite': {
       const r = typeof S !== 'undefined' && S ? S.rites[c.tid - 1] : null, f = r ? r.form : 'sway'; P.eye = 'shut';
@@ -5041,6 +5120,7 @@ function handleFx(e, vis) {
     case 'beam': part({ x: e.x, y: e.y - 30, tx: e.tx, ty: e.ty - 6, k: 'beam', c: hslHex(e.h, 0.9, 0.78), l: 0.35 }); burst(e.tx, e.ty, 8, ['#fff', '#ffe2a0'], 50); Snd.blip(140, 0.25, 'sawtooth', 0.2); break;
     case 'birth': for (let i = 0; i < 10; i++) part({ x: e.x + (Math.random() - 0.5) * 10, y: e.y - 6, vy: -12 - Math.random() * 14, vx: (Math.random() - 0.5) * 20, c: '#ffcf8a', s: 2.4, l: 1.6, k: 'glow' }); Snd.birth(); break;
     case 'death': for (let i = 0; i < 12; i++) part({ x: e.x + (Math.random() - 0.5) * 8, y: e.y - 6, vy: -18 - Math.random() * 16, vx: (Math.random() - 0.5) * 8, c: '#ffb36b', s: 2, l: 2.6, k: 'glow' }); Snd.death(); break;
+    case 'soul': Graves.rise(e.id); part({ x: e.x, y: e.y, k: 'pillar', c: '#cfe4ff', l: App.calm ? 1.4 : 3 }); Snd.angel(); break;
     case 'wail': for (let i = 0; i < (e.big ? 3 : 2); i++) part({ x: e.x, y: e.y - 22, k: 'ring', c: e.big ? '#ff9a5c' : '#a4efe6', s: 10 + i * 12, l: 1.2 + i * 0.3 }); Snd.wail(e.x, e.y, e.big); break;
     case 'cheer': Snd.cheer(e.x, e.y, e.big); if (e.big) for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, r = 40 + Math.random() * 70; part({ x: e.x + Math.cos(a) * r, y: e.y + Math.sin(a) * r * 0.7 - 20, vx: (Math.random() - 0.5) * 30, vy: -26 - Math.random() * 26, g: 46, c: ['#ffd76a', '#ff9db5', '#9fe3ff', '#b9f0a8', '#fff'][i % 5], s: 1.8, l: 2.2 }); } break;
     case 'crown': part({ x: e.x, y: e.y, k: 'pillar', c: '#ffe08a', l: App.calm ? 1.4 : 3 }); for (let i = 0; i < 40; i++) part({ x: e.x + (Math.random() - 0.5) * 70, y: e.y - Math.random() * 110, vy: 14 + Math.random() * 16, c: '#ffe39a', s: 2.6, l: 2.6, k: 'glow' }); Snd.angel(); break;
@@ -5105,11 +5185,11 @@ function drawScene(t, dt) {
   if (S.towns) for (const q of S.towns) if (vis(q.x, q.y, q.r + 60)) Town.ground(g, q);
   Arena.ground(g, vis); Arena.props(list, vis); Ruins.ground(g, t, vis); Coven.ground(g, t, vis);
   for (const r of S.ruins) if (r.k !== 'crater' && r.k !== 'ring' && vis(r.x, r.y, 50)) list.push({ y: r.y - 1, o: r, k: 11 });
-  for (const s of S.structs) if (vis(s.x, s.y, 60)) { if (s.k === 'glyph') { const sp = structSprite(s, 0, 0); g.globalAlpha = clamp01(s.hp * 2.5); g.drawImage(sp.cv, s.x - 36, s.y - 24, 72, 48); g.globalAlpha = 1; } else if (s.k === 'nest') { list.push({ y: s.y - 16, o: s, k: 1 }); if (s.prog >= 1) list.push({ y: s.y + 7, o: s, k: 9 }); } else list.push({ y: s.y, o: s, k: 1 }); }
-  const small = z < 0.5;
-  for (const d of Ground.decor) if (vis(d.x, d.y, 40) && !(S.arena && S.inArena(d.x, d.y, 26))) list.push({ y: d.y, o: d, k: 2 });
+  for (const s of S.structs) if (vis(s.x, s.y, 60) && !(s.gv && s.prog >= 1)) { if (s.k === 'glyph') { const sp = structSprite(s, 0, 0); g.globalAlpha = clamp01(s.hp * 2.5); g.drawImage(sp.cv, s.x - 36, s.y - 24, 72, 48); g.globalAlpha = 1; } else if (s.k === 'nest') { list.push({ y: s.y - 16, o: s, k: 1 }); if (s.prog >= 1) list.push({ y: s.y + 7, o: s, k: 9 }); } else list.push({ y: s.y, o: s, k: 1 }); }
+  const small = z < 0.5; Graves.map();
+  for (const d of Ground.decor) if (vis(d.x, d.y, 40) && !(S.arena && S.inArena(d.x, d.y, 26)) && !Graves.on(d.x, d.y)) list.push({ y: d.y, o: d, k: 2 });
   for (const p of S.plants) if (vis(p.x, p.y, 20)) list.push({ y: p.y, o: p, k: 3 });
-  for (const b of S.bodies) if (!b.buried && vis(b.x, b.y, 20)) list.push({ y: b.y, o: b, k: 4 });
+  for (const b of S.bodies) if (vis(b.x, b.y, 40)) list.push({ y: b.st === 1 ? b.y + 2 : b.y - 2 + (b.cl > 0 ? 4 : 0), o: b, k: 4 });
   const C = S.creatures, lerpK = 1 - Math.exp(-dt * (App.speed > 10 ? 9 : 16)), al = App.speed <= 3 ? App.alpha : -1;
   live.forEach((v, c) => { if (c.dead || S.cById.get(c.id) !== c) { if (v.slot !== undefined) Atlas.free.push(v.slot); live.delete(c); } });
   for (const c of C) {
@@ -5150,7 +5230,7 @@ function drawScene(t, dt) {
     } else if (q.k === 8) drawSite(g, o, t, lights);
     else if (q.k === 9) { const sp = sprite('nestrim', 48, 60, g => { g.lineWidth = 2.1; for (let i = 0; i < 7; i++) { g.strokeStyle = ['#8d7a4c', '#b5a069', '#6f6a45'][i % 3]; g.beginPath(); g.ellipse(24, 51.4 + (i % 3) * 0.9, 11.4 - (i % 2) * 0.8, 5, 0, 0.12 + i * 0.05, Math.PI - 0.12 - (i % 3) * 0.08); g.stroke(); } }); g.drawImage(sp.cv, o.x - 24, o.y - 54, 48, 60); }
     else if (q.k === 1) drawStruct(g, o, t, snowB, lights);
-    else if (q.k === 4) { g.globalAlpha = clamp01(1.6 - (now - o.t) / DAY); blob(g, o.x, o.y - 2, 8, 4.4, 'hsl(' + o.h + ',14%,46%)'); blob(g, o.x + 2, o.y - 3, 3, 1.8, '#3b3636'); g.globalAlpha = 1; }
+    else if (q.k === 4) Graves.draw(g, o, t, snowB, lights);
     else if (q.k === 10) drawAltar(g, o, t, lights);
     else if (q.k === 11) Ruins.draw(g, o, t, snowB);
     else if (q.k === 12) Arena.prop(g, o, t, lights);
@@ -5163,7 +5243,7 @@ function drawScene(t, dt) {
   /* cloud shadows drifting over the land */
   const w = S.weather, cl = w.kind === 'clear' || w.kind === 'heat' ? 0.35 : 0.8; g.globalAlpha = 0.13 * cl; const cd = disc('#0a1626'); for (let i = 0; i < 7; i++) { const r = 280 + h01(i, 5) * 260, x = ((h01(i, 1) * WPX + t * (9 + i * 2) * (w.wind >= 0 ? 1 : -1)) % (WPX + 900) + WPX + 900) % (WPX + 900) - 450, y = h01(i, 2) * WPY; g.drawImage(cd, x - r, y - r * 0.6, r * 2, r * 1.2); } g.globalAlpha = 1;
 
-  drawParticles(g, dt, z, false);
+  drawParticles(g, dt, z, false); Graves.rising(g, dt, t);
 
   /* ---- light: ambient colour multiplied over the scene, lamps added into it ---- */
   const L = LCTX, ls = LCV.width / W; L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.globalAlpha = 1; L.fillStyle = rgb(Sky.c); L.fillRect(0, 0, LCV.width, LCV.height); L.globalCompositeOperation = 'lighter';
@@ -5504,6 +5584,69 @@ const Arena = {
 };
 
 /* =====================================================================
+   Section 7f: the dead, drawn. Someone lying as they fell, the mound
+   over them, whatever their people put at the head of it, and the
+   light that comes up if you call.
+   ===================================================================== */
+const Graves = {
+  cv: new Map(), up: [], sel: 0,
+  soul(b) { if (!b.g) return null; if (b[V] && b[V].c) return b[V].c; const c = S.soulOf(b); c.clan = b.clan; c[V] = { ph: phenotype(c, b.t - c.born > c.life * 0.78) }; b[V] = { c }; return c; },
+  shut: { bob: 0, sq: 1, tilt: 0, arm: 0.25, arm2: 0.25, ear: 0.7, step: 0, eye: 'shut', lx: 0, ly: 0, sleep: false, up: 0 },
+  /* the body itself, on its side, with the colour gone out of it */
+  bodySprite(b) {
+    let q = this.cv.get(b.id); if (q) return q; const c = this.soul(b); if (!c) return null; if (this.cv.size > 40) this.cv.delete(this.cv.keys().next().value); const k = 3, w = 64, h = 40; q = mkCanvas(w * k, h * k); const g = q.getContext('2d'); g.scale(k, k); g.lineCap = g.lineJoin = 'round'; g.save(); g.translate(b.id % 2 ? 48 : 16, 30); g.scale(b.id % 2 ? 1 : -1, 1); g.rotate(-1.42); g.scale(0.94, 1); drawOmbri(g, Object.assign({}, c, { arm: 0, shd: 0, tool: 0, holy: null, hex: null, rk: null, hp: 1, [V]: c[V] }), bodySize(c, b.t), this.shut, 0, b.t, b.hu, null); g.restore(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(86,92,112,.42)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; this.cv.set(b.id, q); return q;
+  },
+  flower(g, x, y, s, c) { g.strokeStyle = '#5d8a55'; g.lineWidth = s * 0.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + s * 0.3, y - s * 2); g.stroke(); for (let k = 0; k < 5; k++) blob(g, x + s * 0.3 + Math.cos(k * 1.257) * s * 0.75, y - s * 2.1 + Math.sin(k * 1.257) * s * 0.62, s * 0.58, s * 0.5, c); blob(g, x + s * 0.3, y - s * 2.1, s * 0.4, s * 0.36, '#ffd96b'); },
+  /* what stands at the head. Origin at the foot of the marker; units are the world's */
+  marker(g, rc, hue, m, rk, ag) {
+    const r = '#2f2a30', rib = 'hsl(' + hue + ',52%,52%)', ribL = 'hsl(' + hue + ',60%,72%)', gold = rk > 1, st = ag > 1 ? ['#6f7a70', '#97a38f'] : ['#6d7079', '#a9adb0'], fs = (c, w) => { g.fillStyle = c; g.fill(); g.strokeStyle = r; g.lineWidth = w || 0.9; g.stroke(); };
+    if (rc === 0) { if (m) { for (const q of [[-6.6, 0, 2.7], [6.4, 0.4, 2.5], [-4.6, 1.6, 2.2], [4.6, 1.8, 2.3]]) { blob(g, q[0], q[1], q[2], q[2] * 0.72, r); blob(g, q[0], q[1] - 0.2, q[2] - 0.5, q[2] * 0.72 - 0.5, st[1]); } }
+      g.beginPath(); g.moveTo(-5.6, 0.6); g.bezierCurveTo(-7, -9, -5.4, -16.4, 0, -17); g.bezierCurveTo(5.4, -16.4, 7, -9, 5.6, 0.6); g.quadraticCurveTo(0, 2.2, -5.6, 0.6); fs(m ? st[1] : '#a5835c'); g.fillStyle = m ? st[0] : '#7d5f42'; g.globalAlpha *= 0.55; g.beginPath(); g.moveTo(1.6, -16.6); g.bezierCurveTo(5.4, -15.4, 6.6, -8.6, 5.2, 0.4); g.lineTo(2, 1); g.bezierCurveTo(4, -6, 3.6, -12, 1.6, -16.6); g.fill(); g.globalAlpha /= 0.55; /* a small flame, cut in */ g.fillStyle = gold ? '#e9b344' : '#4d4038'; g.beginPath(); g.moveTo(0, -13); g.bezierCurveTo(2.6, -9.6, 2.2, -6.4, 0, -6); g.bezierCurveTo(-2.4, -6.4, -2.2, -9, 0, -13); g.fill(); g.fillStyle = rib; g.beginPath(); g.moveTo(-6, -4.4); g.quadraticCurveTo(0, -2, 6, -4.4); g.lineTo(6, -2.4); g.quadraticCurveTo(0, 0, -6, -2.4); g.fill(); g.strokeStyle = ribL; g.lineWidth = 0.6; g.beginPath(); g.moveTo(-6, -4); g.quadraticCurveTo(0, -1.7, 6, -4); g.stroke(); }
+    else if (rc === 1) { if (m) { g.beginPath(); g.moveTo(-6.6, 1.4); g.lineTo(-6.6, -1.6); g.lineTo(6.6, -1.6); g.lineTo(6.6, 1.4); g.closePath(); fs(st[0]); g.beginPath(); g.moveTo(-5, -1.4); g.lineTo(-5, -11.6); g.quadraticCurveTo(-5, -17, 0, -17); g.quadraticCurveTo(5, -17, 5, -11.6); g.lineTo(5, -1.4); g.closePath(); fs(st[1]); g.strokeStyle = st[0]; g.lineWidth = 0.8; g.beginPath(); for (const y of [-7.6, -5.4, -3.4]) { g.moveTo(-2.8, y); g.lineTo(2.8 - (y > -4 ? 1.8 : 0), y); } g.stroke(); } else { g.beginPath(); g.moveTo(-1.5, 1); g.lineTo(-1.5, -15); g.lineTo(1.5, -15); g.lineTo(1.5, 1); g.closePath(); fs('#8d6b4a'); g.beginPath(); g.moveTo(-6, -13); g.lineTo(6, -13.6); g.lineTo(6, -7.6); g.lineTo(-6, -7); g.closePath(); fs('#b08a5e'); g.strokeStyle = '#6d5036'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-3.8, -10.8); g.lineTo(3.8, -11.2); g.moveTo(-3.8, -9); g.lineTo(2, -9.3); g.stroke(); }
+      blob(g, 0, m ? -12.4 : -16.4, 2, 2, gold ? '#e9b344' : rib); blob(g, 0, m ? -12.4 : -16.4, 1, 1, gold ? '#fff0b8' : ribL); }
+    else if (rc === 2) { const h = m ? 17 : 13; g.strokeStyle = '#4c3f58'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-1, 1); g.quadraticCurveTo(2.4, -h * 0.5, -0.6, -h); g.stroke(); g.strokeStyle = '#8a789c'; g.lineWidth = 1.2; g.stroke(); for (const q of [[-4.6, -h - 0.6, 4], [4, -h - 1.4, 4.2], [-0.4, -h - 4.2, 4.8], [0, -h + 0.6, 3.6]]) blob(g, q[0], q[1] + 0.8, q[2], q[2] * 0.8, '#2b4d5a'); for (const q of [[-4.6, -h - 1.4, 3.2], [3.6, -h - 2.2, 3.2], [-0.6, -h - 5, 3.7]]) blob(g, q[0], q[1], q[2], q[2] * 0.74, ag > 1 ? '#5f7f8c' : '#7f73c4'); if (m) { g.strokeStyle = gold ? '#ffd870' : '#eaf0ff'; g.lineWidth = 1.5; g.beginPath(); g.arc(0.4, -h * 0.5, 3.3, 0.5, 3.7); g.stroke(); } for (const x of [-4.4, 4]) { g.strokeStyle = rib; g.lineWidth = 0.6; g.beginPath(); g.moveTo(x, -h); g.lineTo(x, -h + 5); g.stroke(); blob(g, x, -h + 6, 1.1, 1.4, '#e2f3ff'); } }
+    else if (rc === 3) { for (const k of [-1, 1]) { g.strokeStyle = r; g.lineWidth = 2.6; g.beginPath(); g.moveTo(k * 6.4, 1); g.quadraticCurveTo(k * 9.4, -7, k * 4.6, -12.4); g.stroke(); g.strokeStyle = '#efe3c6'; g.lineWidth = 1.5; g.stroke(); } const a = m ? '#c08a58' : '#a87a50'; g.beginPath(); g.moveTo(-5, 1); g.lineTo(-4.4, -7); g.lineTo(-3, -7); g.lineTo(-2.6, -14); g.lineTo(2.6, -14); g.lineTo(3, -7); g.lineTo(4.4, -7); g.lineTo(5, 1); g.closePath(); fs(ag > 1 ? '#96865e' : a); g.fillStyle = rib; g.fillRect(-4.2, -5.2, 8.4, 1.7); blob(g, 0, -17, 3.9, 3.9, r); blob(g, 0, -17, 3.1, 3.1, gold ? '#ffcf4d' : '#e0a24a'); blob(g, 0, -17, 1.4, 1.4, '#7a4a24'); }
+    else { g.beginPath(); g.moveTo(-3.4, 1); g.lineTo(-1.5, m ? -13 : -9); g.lineTo(1.5, m ? -13 : -9); g.lineTo(3.4, 1); g.closePath(); fs('#c3cedb'); g.fillStyle = '#74839a'; g.beginPath(); g.moveTo(0.4, m ? -13 : -9); g.lineTo(1.5, m ? -13 : -9); g.lineTo(3.4, 1); g.lineTo(1, 1); g.fill(); g.fillStyle = rib; g.fillRect(-2.4, -4.6, 4.8, 1.2); const y = m ? -17.6 : -13.4; g.beginPath(); g.moveTo(0, y - 3.6); g.lineTo(2.6, y); g.lineTo(0, y + 3.2); g.lineTo(-2.6, y); g.closePath(); fs(gold ? '#ffe28a' : '#8ff0e4', 0.7); g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.moveTo(0, y - 2.6); g.lineTo(1, y); g.lineTo(-1.4, y); g.fill(); }
+  },
+  /* a whole grave. o: rc hue m rk kid ag dug snow id */
+  paint(g, o) {
+    const h = i => h01(i + (o.id % 7) * 5, o.hue + 3), k = o.kid ? 0.74 : o.rk > 1 ? 1.18 : 1; g.lineCap = g.lineJoin = 'round'; g.save(); g.scale(k, k); blob(g, 0, 7, 12.6, 6.4, 'rgba(24,22,28,.28)');
+    if (o.dug) { blob(g, 0, 6, 12, 5.8, '#5c4433'); blob(g, 0, 6, 9.4, 4.3, '#120e14'); for (let i = 0; i < 9; i++) blob(g, (h(i) - 0.5) * 28, 6 + (h(i + 20) - 0.35) * 11, 2.2 + h(i + 5), 1.6, i % 2 ? '#6d5140' : '#85654e'); g.save(); g.translate(-9, 1); g.rotate(-1.2); this.marker(g, o.rc, o.hue, o.m, o.rk, o.ag); g.restore(); g.restore(); return; }
+    g.save(); g.translate(0, 0); if (o.ag > 1) g.rotate((h(3) - 0.5) * 0.26); this.marker(g, o.rc, o.hue, o.m, o.rk, o.ag); g.restore();
+    const e = [['#4b3626', '#75563c', '#94714f'], ['#4a4a2e', '#6f7a48', '#8fa35c'], ['#46502f', '#6d8a4a', '#8bab5e']][o.ag]; blob(g, 0, 6.6, 10.8, 5, e[0]); blob(g, 0, 5.8, 10, 4.4, e[1]); blob(g, -1.4, 4.9, 7.4, 2.6, e[2]); if (!o.ag) for (let i = 0; i < 9; i++) blob(g, (h(i) - 0.5) * 17, 5.6 + (h(i + 9) - 0.5) * 5, 0.9, 0.7, i % 2 ? '#5a4030' : '#a98560');
+    if (o.m) for (let i = 0; i < 9; i++) { const a = 0.15 + i / 8 * (Math.PI - 0.3), x = Math.cos(a) * 11.4, y = 6.4 + Math.sin(a) * 5.2; blob(g, x, y + 0.5, 1.9, 1.4, '#4f525b'); blob(g, x - 0.2, y, 1.6, 1.05, ['#aeb2b4', '#9da2a4', '#bcbcb4'][i % 3]); }
+    if (o.ag) for (let i = 0; i < 7 + o.ag * 3; i++) { const x = (h(i + 30) - 0.5) * 24, y = 7 + (h(i + 40) - 0.3) * 6; Ruins.tuft(g, x, y, 2.4 + h(i) * 2, i); }
+    if (o.kid) this.flower(g, 7.6, 9, 1.5, '#ffd0dd'); if (o.snow) { blob(g, 0, 4.4, 8.6, 2.6, '#f1f6fb'); blob(g, 0, o.rc === 2 ? -21 : -16.4, 3.4, 1.5, '#f1f6fb'); } g.restore();
+  },
+  stage(b) { const a = S.graveAge(b); return b.k ? ((S.time - b.bt) > DAY * 4 ? 1 : 0) : a < 0.14 ? 0 : a < 0.66 ? 1 : 2; },
+  spec(b, sn) { return { rc: b.rc || 0, hue: b.hu === undefined ? 40 : b.hu, m: b.m && !(b.sid && S.sById.get(b.sid) && S.sById.get(b.sid).prog < 1) ? 1 : 0, rk: b.rk || 0, kid: b.kid || 0, ag: this.stage(b), dug: b.dug || 0, snow: sn ? 1 : 0, id: b.id }; },
+  bones(g, b, a) { const k = b.kid ? 0.7 : 1, f = b.id % 2 ? 1 : -1, c = '#e6dcc4', d = '#4d463e'; g.save(); g.translate(b.x, b.y); g.scale(k * f, k); g.lineCap = 'round'; blob(g, 0, 0.6, 13, 4.6, 'rgba(52,44,34,.32)'); for (const p of [[d, 2.7], [c, 1.5]]) { g.strokeStyle = p[0]; g.lineWidth = p[1]; g.beginPath(); g.moveTo(-1.6, 0); g.lineTo(9, 0.8); for (let i = 0; i < 4; i++) { g.moveTo(0.4 + i * 2.1, -3.4); g.quadraticCurveTo(2 + i * 2.1, 0, 0.8 + i * 2.1, 3); } g.moveTo(10.4, -2.4); g.lineTo(14, 1.4); g.moveTo(11, 3); g.lineTo(14.6, 3.6); g.stroke(); } blob(g, -5.6, -1.6, 4.1, 3.8, d); blob(g, -5.6, -1.7, 3.5, 3.2, c); blob(g, -6.8, -1.6, 0.95, 1.1, d); blob(g, -4.3, -1.7, 0.9, 1.05, d); if (a > 0.35) for (let i = 0; i < 7; i++) Ruins.tuft(g, h01(i, b.id) * 28 - 12, 3 + h01(i, 4) * 3, 4 + a * 4, i); g.restore(); },
+  draw(g, b, t, snowB, lights) {
+    const a = S.graveAge(b), fade = b.k || !b.st ? 1 : clamp01((1 - a) * 8); g.globalAlpha = fade; const near = Cam.z > 0.8;
+    if (!b.st) { const w = b.cl > 0 && S.time - b.ct < 1 ? S.cById.get(b.cl) : null, up = w && w.ph === 1 && w.a === 'bury', x = up && w[V] ? w[V].x : b.x, y = up && w[V] ? w[V].y : b.y, q = this.bodySprite(b); if (!up) blob(g, x, y + 1, 12, 4, 'rgba(20,20,28,.3)'); if (q) g.drawImage(q, x - 32, y - 30 - (up ? 8 : 0), 64, 40); else blob(g, x, y - 2, 8, 4.4, 'hsl(' + b.h + ',14%,46%)'); }
+    else if (b.st === 2) this.bones(g, b, a);
+    else { const o = this.spec(b, snowB), sp = sprite('gv' + [o.rc, o.hue, o.m, o.rk, o.kid, o.ag, o.dug, o.snow, o.id % 7].join('|'), 72, 60, q => { q.translate(36, 40); this.paint(q, o); }); g.drawImage(sp.cv, b.x - 36, b.y - 40, 72, 60);
+      if (near && S.time - b.fl < DAY * 3 && !b.dug) { const n = b.rk > 1 ? 5 : 3; for (let i = 0; i < n; i++) this.flower(g, b.x - 7 + i * (14 / (n - 1)), b.y + 9 + (i % 2) * 2, 1.25, ['#fff3f0', '#ffd0dd', '#cdb7f2', '#ffe08a', '#ffb69c'][(b.id + i) % 5]); } }
+    if (b.k && b.st) { const x = b.x + (b.kid ? 9 : 12), y = b.y + 6, f = Math.sin(t * 10 + b.id) * 0.6; blob(g, x, y, 2.5, 1.5, '#5a4632'); blob(g, x, y - 2.2, 1.7, 2.8, '#f6ead0'); emberFlame(g, x, y - 4.4, 1.7, 5.4 + f, Math.sin(t * 6 + b.id) * 0.5, '#ffb64a'); blob(g, x, y - 6, 0.8, 1.4, '#fff6cf'); lights.push([x, y - 6, 40, '#ffc877', 0.7, 0], [x, y - 6, 14, '#ffe0a0', 0.55, 1]); }
+    if (b.up && near) for (let i = 0; i < 3; i++) { const u = (t * 0.22 + i / 3 + b.id * 0.1) % 1; g.globalAlpha = fade * Math.sin(u * Math.PI) * 0.8; blob(g, b.x + Math.sin(t + i * 2.2) * 6, b.y - 4 - u * 26, 1.3, 1.3, '#dcecff'); }
+    g.globalAlpha = 1; if (this.sel === b.id && UI.open && UI.tab === 'grave') { g.strokeStyle = 'rgba(255,236,180,.9)'; g.lineWidth = 1.6; g.setLineDash([5, 4]); g.lineDashOffset = -t * 8; g.beginPath(); g.ellipse(b.x, b.y + 5, 18, 9, 0, 0, TAU); g.stroke(); g.setLineDash([]); }
+  },
+  /* anyone as they were, but made of light */
+  ghost(g, c, x, y, sz, P, t, now, hue, a, look) {
+    const w = Math.ceil(sz * 3.4), h = Math.ceil(sz * 3), k = this.gk || (this.gk = mkCanvas(16, 16)), d = 2, W_ = Math.min(1100, w * d), H_ = Math.min(1100, h * d); if (k.width < W_ || k.height < H_) { k.width = Math.max(k.width, W_); k.height = Math.max(k.height, H_); } const q = k.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, k.width, k.height); q.scale(d, d); q.lineCap = q.lineJoin = 'round'; q.save(); q.translate(w / 2, h - sz * 0.35); drawOmbri(q, c, sz, P, t, now, hue, look || null); q.restore(); q.globalCompositeOperation = 'source-atop'; q.globalAlpha = 1; q.fillStyle = 'rgba(196,222,255,.5)'; q.fillRect(0, 0, w, h); q.globalCompositeOperation = 'destination-out'; const f = q.createLinearGradient(0, h - sz * 1.0, 0, h - sz * 0.28); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.94)'); q.fillStyle = f; q.fillRect(0, h - sz * 1.0, w, sz); q.globalCompositeOperation = 'source-over';
+    const m = g.globalAlpha, r = g.createRadialGradient(x, y - sz * 0.95, 1, x, y - sz * 0.95, sz * 1.7); r.addColorStop(0, 'rgba(206,228,255,' + 0.5 * a + ')'); r.addColorStop(1, 'rgba(206,228,255,0)'); g.fillStyle = r; g.fillRect(x - sz * 1.8, y - sz * 2.7, sz * 3.6, sz * 3.6); g.globalAlpha = m * a * 0.84; g.drawImage(k, 0, 0, W_, H_, x - w / 2, y - h + sz * 0.35, w, h); g.globalAlpha = m;
+  },
+  rise(id) { const b = S.graveOf(id); if (b) this.up.push({ b, t: 0 }); },
+  /* going up, over everything else */
+  rising(g, dt, t) { if (!this.up.length) return; for (const u of this.up) { u.t += dt; const c = this.soul(u.b); if (!c) continue; const k = clamp01(u.t / 3.4), sz = bodySize(c, u.b.t) * 1.25, y = u.b.y - 4 - Math.pow(k, 1.8) * 130, a = clamp01(u.t * 1.6) * clamp01((1 - k) * 2.6); this.ghost(g, c, u.b.x + Math.sin(u.t * 1.7) * 3, y, sz, Object.assign({}, this.shut, { eye: k > 0.22 ? 'open' : 'shut', arm: 0.4 + k * 0.9, arm2: 0.4 + k * 0.9, ear: 0.3 - k * 0.4, ly: -0.03 }), t, u.b.t, u.b.hu, a); if (Math.random() < 0.5) part({ x: u.b.x + (Math.random() - 0.5) * 16, y: y - Math.random() * 20, vy: -8 - Math.random() * 14, c: '#dcecff', s: 1.7, l: 1.5, k: 'glow' }); } this.up = this.up.filter(u => u.t < 3.4); },
+  /* rocks and trees make room */
+  cells: new Set(), ct: 0, on(x, y) { return this.cells.size > 0 && this.cells.has((x / 26 | 0) + '|' + (y / 26 | 0)); }, map() { const n = performance.now(); if (n - this.ct < 700 && this.cs === S) return; this.ct = n; this.cs = S; this.cells.clear(); for (const b of S.bodies) if (b.st === 1) for (const q of [[-9, 0], [9, 0], [-9, 20], [9, 20], [0, 32]]) this.cells.add(((b.x + q[0]) / 26 | 0) + '|' + ((b.y + q[1]) / 26 | 0)); },
+  at(x, y) { let q = null, bd = 15; for (const b of S.bodies) { const d = b.st === 1 ? Math.hypot(b.x - x, (b.y - 3 - y) * 0.8) : Math.hypot(b.x - x, (b.y - 3 - y) * 1.1); if (d < bd) { bd = d; q = b; } } return q; },
+  open(id, go) { const b = S.graveOf(id); if (!b) { UI.toast('There is nothing left to find there.'); return; } this.sel = +id; App.sel = 0; App.follow = false; if (go) flyTo(b.x, b.y, Math.max(Cam.tz, 2.4)); UI.html = {}; UI.show('grave'); },
+  press(e) { if (Cam.z < 0.55) return false; const b = this.at(Mouse.wx, Mouse.wy); if (!b) return false; this.open(b.id); return true; }
+};
+
+/* =====================================================================
    Section 8: procedural audio. Nothing is sampled. Voices come from genes, and
    birdsong from the seed of the world.
    ===================================================================== */
@@ -5675,6 +5818,7 @@ function memText(c, m) {
   switch (m.k) {
     case 'ruin': { const q = m.n.split('|'), f = q[1] === 'field'; return f ? 'I found old spears in the grass, where ' + q[0].charAt(0).toLowerCase() + q[0].slice(1) + ' fought.' : q[3] === '1' ? 'I went back to what is left of our old place.' : 'I sat in what is left of the ' + q[0] + '. Someone lived here once.'; }
     case 'games': { const q = m.n.split('|'), o = ordinal(+q[1]); return q[0] === 'won' ? 'I won the ' + o + ' Games. I can still hear them shouting.' : q[0] === 'lost' ? who + ' beat me at the ' + o + ' Games, in front of everyone.' : 'I was there for the ' + o + ' Games. I shouted until my voice went.'; } case 'heir': { const q = m.n.split('|'); return q[0] + ' was ' + q[1] + '’s. It is mine to look after now.'; } case 'dread': { const q = m.n.split('|'); return 'I was there when ' + q[0] + ' fell.' + (q[1] ? ' ' + q[1] + ' struck the last blow.' : ''); }
+    case 'buried': return 'I dug the place where ' + m.n + ' is. My hands hurt for days.'; case 'risen': return 'I saw ' + m.n + ' go up. I am not guessing any more.';
     case 'coven': return 'I am not the only one. We are the ' + m.n + '.'; case 'gathering': { const q = m.n.split('|'); return 'The ' + q[0] + ' met, and we were ' + (WORKS[q[1]] || 'together') + '.'; } case 'leftfor': { const q = m.n.split('|'); return 'I left the ' + q[0] + ' in the night. I am one of the ' + q[1] + ' now.'; } case 'hexed': return 'Something offered, and I said yes.'; case 'resisted': return 'Something in the dark offered me everything. I went home.'; case 'cursed': return 'I woke cold, and it has not left me.'; case 'drained': return 'I lost days while I slept. I do not know where they went.'; case 'castout': return 'The ' + m.n + ' turned me out.'; case 'blamed': return 'The ' + m.n + ' said it was me. It was not me.'; case 'purged': return m.n === 'sky' ? 'The sky took the dark out of me. It did not ask.' : 'I put it down. I am not going back for it.'; case 'sawhex': return 'I saw what ' + who + ' does at night.'; case 'tempted': return 'The sky offered me something terrible, and I said no.';
     case 'altar': return 'The sky showed me where its altar stands.'; case 'refused': return 'I walked to the altar and asked. The Watcher said no.'; case 'answered': return m.n ? 'I stood at the altar and the Watcher answered me: “' + m.n + '”' : 'I stood at the altar and the Watcher heard me.'; case 'lifted': return m.v > 0 ? 'The sky picked me up. I saw everything at once.' : 'The sky picked me up. I could not find the ground.'; case 'carried': return 'I was carried here from ' + m.n + '. The air is different.'; case 'reshaped': return 'I woke up ' + m.n + '. I remember being otherwise.'; case 'taken': return 'The sky took ' + who + ' and did not bring them back.';
     case 'said': return 'I told them: “' + m.n + '”'; case 'heard': return who + ' said: “' + m.n + '”'; case 'robbed': return 'The ' + m.n + ' stole our food in the night.'; case 'battle': return 'I stood in the field against the ' + m.n + '.'; case 'land': return { bloom: 'The land gave more than we asked.', spring: 'Water came out of dry ground.', grove: 'Trees came where there were none.', mist: 'The whole world went white.', quake: 'The ground shook itself.' }[m.n] || 'The land closed its hand.';
@@ -5735,6 +5879,7 @@ const UI = {
     const e = $('tipc'); if (!Mouse.inside || Mouse.down || (App.tool !== 'observe' && App.tool !== 'carry') || Intro.i >= 0) { e.hidden = true; return; } const bb = pickBeing(Mouse.sx, Mouse.sy), c = bb ? null : pickAt(Mouse.sx, Mouse.sy); let h = '';
     if (bb) h = '<b>' + esc(bb.name) + '</b><small>' + esc(bb.why) + '</small>';
     else if (c) h = '<b>' + esc(c.name) + '</b><small>' + esc(c.why) + '</small>';
+    else if (Cam.z >= 0.55 && Graves.at(Mouse.wx, Mouse.wy)) { const b = Graves.at(Mouse.wx, Mouse.wy); h = '<b>' + esc(b.n) + '</b><small>' + esc(b.st === 1 ? b.ep || 'Of the ' + b.cn : b.st ? 'No one came to bury ' + (b.g && b.g.s ? 'him' : 'her') : 'Of the ' + b.cn + '. Not buried yet') + '</small>'; }
     else { const s = S.nearestStruct(Mouse.wx, Mouse.wy + 10, 22, () => true); if (s) h = s.k === 'fire' ? '<b>Burning stump</b><small>Lit by lightning</small>' : '<b>' + (s.k === 'cairn' ? 'Cairn for ' + esc(S.nameOf(s.who)) : s.k === 'glyph' ? '“' + esc(s.word) + '”' : cap(STRUCT[s.k].label)) + '</b><small>' + (s.prog < 1 ? 'Under construction, ' + pct(s.prog) : s.k === 'glyph' ? 'Their word for ' + s.concept + ', written for you' : s.k === 'cache' ? Math.floor(s.stock) + ' meals stored' : s.k === 'hearth' ? (s.fuel > 0 ? 'Burning' : 'Cold') : s.k === 'hut' || s.k === 'nest' ? 'Home to ' + s.occ : s.k === 'totem' ? Math.floor(s.stock) + ' offerings at its foot' : 'Raised by ' + esc(S.nameOf(s.owner))) + (s.clan >= 0 && s.k !== 'cairn' ? ' · ' + esc(S.clanName(s.clan)) : '') + '</small>'; }
     if (!h) { const r = Ruins.at(Mouse.wx, Mouse.wy); if (r) { const q = S.ruinWords(r); h = '<b>' + q[0] + '</b><small>' + esc(q[1]) + '</small>'; } }
     if (!h) { e.hidden = true; return; } if (this.th !== h) { this.th = h; e.innerHTML = h; } e.hidden = false; e.style.left = clamp(Mouse.sx + 16, 4, W - e.offsetWidth - 8) + 'px'; e.style.top = clamp(Mouse.sy + 18, 4, H - e.offsetHeight - 8) + 'px';
@@ -6014,7 +6159,7 @@ function bindInput() {
   const mv = e => { Mouse.sx = e.clientX; Mouse.sy = e.clientY; Mouse.wx = toWorldX(e.clientX); Mouse.wy = toWorldY(e.clientY); Mouse.lastMove = performance.now(); Mouse.inside = true; };
   CV.addEventListener('pointerdown', e => { Snd.start(); CV.setPointerCapture(e.pointerId); mv(e); ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const p = [...ptrs.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); Mouse.act = false; return; } Mouse.down = true; Mouse.moved = 0; Mouse.pan = App.tool === 'observe' || e.button !== 0 || (App.tool === 'carry' && !Hand.ids.length && !pickAt(e.clientX, e.clientY)); Mouse.act = !Mouse.pan; $('wrath').hidden = true; if (Mouse.act) useTool(0.016, true); if (Mouse.pan) CV.style.cursor = 'grabbing'; UI.sync(); });
   CV.addEventListener('pointermove', e => { const q = ptrs.get(e.pointerId); mv(e); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY; if (ptrs.size === 2) { const p = [...ptrs.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (pinch > 0 && d > 0) zoomAt((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, d / pinch); pinch = d; Mouse.moved = 99; return; } Mouse.moved += Math.abs(dx) + Math.abs(dy); if (Mouse.pan && Mouse.moved > 5) { App.follow = false; Cam.tx -= dx / Cam.z; Cam.ty -= dy / Cam.z; Cam.x -= dx / Cam.z; Cam.y -= dy / Cam.z; } });
-  const up = e => { ptrs.delete(e.pointerId); if (App.tool === 'carry' && Mouse.act && Hand.fresh && Mouse.moved > 24) Hand.release(e.clientX, e.clientY); Hand.fresh = false; if (Mouse.down && Mouse.pan && Mouse.moved <= 5 && e.type === 'pointerup' && e.button === 0) { const w_ = Fights.press(e.clientX, e.clientY), b = w_ ? null : pickBeing(e.clientX, e.clientY), c = b || w_ ? null : pickAt(e.clientX, e.clientY); if (w_) { /* went to see */ } else if (b) selectBeing(b.id); else if (c) select(c.id); else if (Folk.press(e.clientX, e.clientY)) { /* opened a clan by its name */ } else if (e.pointerType !== 'mouse' && Ruins.at(Mouse.wx, Mouse.wy) && !S.nearestStruct(Mouse.wx, Mouse.wy + 10, 22, () => true)) { const q = S.ruinWords(Ruins.at(Mouse.wx, Mouse.wy)); UI.toast(q[0] + '. ' + q[1] + '.'); } else if (App.sel) { App.sel = 0; App.follow = false; if (UI.open && UI.tab === 'who') UI.hide(); } } Mouse.down = Mouse.act = false; if (e.pointerType === 'touch') Mouse.inside = false; UI.sync(); };
+  const up = e => { ptrs.delete(e.pointerId); if (App.tool === 'carry' && Mouse.act && Hand.fresh && Mouse.moved > 24) Hand.release(e.clientX, e.clientY); Hand.fresh = false; if (Mouse.down && Mouse.pan && Mouse.moved <= 5 && e.type === 'pointerup' && e.button === 0) { const w_ = Fights.press(e.clientX, e.clientY), b = w_ ? null : pickBeing(e.clientX, e.clientY), c = b || w_ ? null : pickAt(e.clientX, e.clientY); if (w_) { /* went to see */ } else if (b) selectBeing(b.id); else if (c) select(c.id); else if (Graves.press(e)) { /* someone is buried here */ } else if (Folk.press(e.clientX, e.clientY)) { /* opened a clan by its name */ } else if (e.pointerType !== 'mouse' && Ruins.at(Mouse.wx, Mouse.wy) && !S.nearestStruct(Mouse.wx, Mouse.wy + 10, 22, () => true)) { const q = S.ruinWords(Ruins.at(Mouse.wx, Mouse.wy)); UI.toast(q[0] + '. ' + q[1] + '.'); } else if (App.sel) { App.sel = 0; App.follow = false; if (UI.open && UI.tab === 'who') UI.hide(); } } Mouse.down = Mouse.act = false; if (e.pointerType === 'touch') Mouse.inside = false; UI.sync(); };
   CV.addEventListener('pointerup', up); CV.addEventListener('pointercancel', up); CV.addEventListener('pointerleave', () => { if (!Mouse.down) Mouse.inside = false; }); CV.addEventListener('contextmenu', e => e.preventDefault()); CV.addEventListener('dblclick', e => { const c = pickAt(e.clientX, e.clientY); if (c) select(c.id, true); });
   CV.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY * (e.deltaMode ? 24 : 1), -240, 240) * 0.0016)); }, { passive: false });
   window.addEventListener('keydown', e => {
@@ -6290,7 +6435,7 @@ AI.pleaVoice = async function (p) {
    and of the days that passed without them.
    ===================================================================== */
 const Power = {
-  K: { food: 1, 'bless:plenty': 12, 'bless:heal': 10, 'bless:children': 10, 'bless:years': 14, 'bless:peace': 12, 'one:plenty': 4, 'one:heal': 5, 'one:children': 5, 'one:years': 6, 'one:peace': 4, anoint: 24, grant: 14, truth: 6, answer: 6, altar: 12, pair: 3, blood: 10, wind: 8, tempt: 8, purge: 12, uncurse: 5, angel: 30, beast: 24, smite: 5, meteor: 16, blight: 12, gloams: 12, storm: 10, flood: 22, frost: 22, land: 4, grow: 3, heaven: 10, scatter: 18, games: 20 },
+  K: { food: 1, 'bless:plenty': 12, 'bless:heal': 10, 'bless:children': 10, 'bless:years': 14, 'bless:peace': 12, 'one:plenty': 4, 'one:heal': 5, 'one:children': 5, 'one:years': 6, 'one:peace': 4, anoint: 24, grant: 14, truth: 6, answer: 6, altar: 12, pair: 3, blood: 10, wind: 8, tempt: 8, purge: 12, uncurse: 5, angel: 30, beast: 24, smite: 5, meteor: 16, blight: 12, gloams: 12, storm: 10, flood: 22, frost: 22, land: 4, grow: 3, heaven: 10, scatter: 18, games: 20, spirit: 14 },
   short: 0,
   price(k) { return !k || S.belief.free ? 0 : this.K[k] || 0; },
   tag(k) { const n = this.price(k); return n ? '<i class="cost' + (S.belief.v < n ? ' no' : '') + '">' + n + (k === 'land' || k === 'grow' ? ' a second' : '') + '</i>' : ''; },
@@ -6603,8 +6748,8 @@ const Heaven = {
     for (const r of L) {
       const dp = 0.86 + (r.y - 430) / 200 * 0.34, hop = r.hop > 0 ? Math.abs(Math.sin(r.hop * 9)) * 16 : 0; blob(g, r.x, r.y + 1, 19 * dp, 6 * dp, 'rgba(60,96,58,.35)'); if (this.sel === r) { g.strokeStyle = '#fff3c0'; g.lineWidth = 3; g.beginPath(); g.ellipse(r.x, r.y + 1, 27 * dp, 9.5 * dp, 0, 0, TAU); g.stroke(); }
       g.save(); g.translate(r.x, r.y - hop); g.scale(r.face, 1); if (r.b) { const b = Object.assign({}, r.b, { act: r.mv ? 'move' : 'rest', dir: 1 }); drawBeing(g, b, 33 * dp * Math.min(1.3, r.b.size), t + r.wob); } else {
-        const c = this.body(r), now = r.pk.t, tt = t + r.wob; c.a = r.st === 'play' ? 'play' : r.st === 'chat' ? 'chat' : 'idle'; const P = r.st === 'nap' && !r.mv ? { bob: 0, sq: 0.7 + Math.sin(tt * 1.6) * 0.03, tilt: 0, arm: 0.3, arm2: 0.3, ear: 1, step: 0, eye: 'shut', lx: 0, ly: 0, sleep: true, up: 0 } : poseOf(c, tt, r.mv > 0, now); if (r.st === 'splash' && !r.mv) { P.arm = P.arm2 = 1.1 + Math.sin(tt * 6) * 0.6; P.tilt = 0.14; } if (r.st === 'look' && !r.mv) { P.up = 1; P.ly = -0.06; } if (r.hop > 0) { P.eye = 'happy'; P.arm = P.arm2 = 2; } else if (P.eye === 'happy' && r.st !== 'play') P.eye = 'open'; if (!P.sleep && P.eye === 'open' && (tt * 0.31) % 1 < 0.035) P.eye = 'blink';
-        const sz = bodySize(c, now) * 3.5 * dp; drawOmbri(g, c, sz, P, tt, now, r.pk.clans[r.pk.list[0].clan] ? r.pk.clans[r.pk.list[0].clan].h : 44, null); } g.restore();
+        const c = this.body(r), now = r.pk.sp ? r.pk.dt : r.pk.t, tt = t + r.wob; c.a = r.st === 'play' ? 'play' : r.st === 'chat' ? 'chat' : 'idle'; const P = r.st === 'nap' && !r.mv ? { bob: 0, sq: 0.7 + Math.sin(tt * 1.6) * 0.03, tilt: 0, arm: 0.3, arm2: 0.3, ear: 1, step: 0, eye: 'shut', lx: 0, ly: 0, sleep: true, up: 0 } : poseOf(c, tt, r.mv > 0, now); if (r.st === 'splash' && !r.mv) { P.arm = P.arm2 = 1.1 + Math.sin(tt * 6) * 0.6; P.tilt = 0.14; } if (r.st === 'look' && !r.mv) { P.up = 1; P.ly = -0.06; } if (r.hop > 0) { P.eye = 'happy'; P.arm = P.arm2 = 2; } else if (P.eye === 'happy' && r.st !== 'play') P.eye = 'open'; if (!P.sleep && P.eye === 'open' && (tt * 0.31) % 1 < 0.035) P.eye = 'blink';
+        const sz = bodySize(c, now) * 3.5 * dp; const ch = r.pk.clans[r.pk.list[0].clan] ? r.pk.clans[r.pk.list[0].clan].h : 44; if (r.pk.sp) Graves.ghost(g, c, 0, -7 + Math.sin(tt * 1.3) * 4, sz, Object.assign(P, { step: 0, bob: 0 }), tt, r.pk.dt, ch, 0.96); else drawOmbri(g, c, sz, P, tt, now, ch, null); } g.restore();
       if (r.st === 'nap' && !r.mv) { const p = (t * 0.4 + r.wob) % 1; g.globalAlpha = Math.sin(p * Math.PI) * 0.8; g.strokeStyle = '#7a86b8'; g.lineWidth = 2; const x = r.x + r.face * 26, y = r.y - 34 - p * 22, q = 5 + p * 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + q, y); g.lineTo(x, y + q); g.lineTo(x + q, y + q); g.stroke(); g.globalAlpha = 1; }
       if (r.st === 'chat' && !r.mv && Math.sin(t * 0.9 + r.wob) > 0.2) { const x = r.x + 4, y = r.y - 98 * dp; blob(g, x, y, 15, 10, 'rgba(255,255,255,.9)'); blob(g, x - 4, y + 11, 3, 2.6, 'rgba(255,255,255,.9)'); for (let i = 0; i < 3; i++) blob(g, x - 6 + i * 6, y + Math.sin(t * 6 + i) * 1.4, 1.7, 1.7, '#8a7a9c'); }
     }
@@ -6625,7 +6770,7 @@ const Heaven = {
   say() { const e = $('hvq'); if (!e || !this.sel) return; const L = this.thought(this.sel); let q = L[Math.random() * L.length | 0]; if (q === this.lastq && L.length > 1) q = L[(L.indexOf(q) + 1) % L.length]; this.lastq = q; e.textContent = q; },
   card() {
     const e = $('hvcard'), r = this.sel, n = this.R.length; $('hvn').textContent = n ? n + ' of ' + this.MAX + ' places taken' : 'Empty, for now'; $('hvx').textContent = 'Back to ' + (S.land.name || 'the glass');
-    if (!r) { e.innerHTML = n ? '<p class="dim">Press anyone to sit with them. No one here grows older, and nothing can hurt them. ' + (S.land.name || 'The world') + ' waits until you go back.</p>' : '<p class="dim">No one is here yet. In your world, press Lift, pick someone up, and choose Paradise. Anyone you have blessed or made holy comes for free. Everyone else costs 10 belief. Angels and beasts can come too, from the Beings page.</p>'; return; }
+    if (!r) { e.innerHTML = n ? '<p class="dim">Press anyone to sit with them. No one here grows older, and nothing can hurt them. ' + (S.land.name || 'The world') + ' waits until you go back.</p>' : '<p class="dim">No one is here yet. In your world, press Lift, pick someone up, and choose Paradise. Anyone you have blessed or made holy comes for free. Everyone else costs 10 belief. Angels and beasts can come too, from the Beings page. The dead can be called here from their graves.</p>'; return; }
     const c = r.b ? null : r.pk.list[0], cl = c && r.pk.clans[c.clan], d = new Date(r.at), W_ = Realms.list.filter(w => w.id !== S.rid), day = d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' }); this.rt = performance.now() / 1000 + 9;
     e.innerHTML = '<h2>' + esc(this.nameOf(r)) + '</h2><p class="dim">' + (r.b ? (r.b.angel ? 'Angel' : 'Beast') + ', ' + FORMS[r.b.form].toLowerCase() : cap(raceWord(c.rc || 0, 1)) + (cl ? ' of the ' + esc(cl.n) : '') + (c.holy ? ', holy' : '') + ', from ' + esc(r.pk.from)) + '. Here since ' + day + '.</p><blockquote id="hvq"></blockquote><div class="btns"><button data-hv="pet">Stroke ' + (r.b ? 'it' : c.sex ? 'him' : 'her') + '</button><button data-hv="fruit">Give some fruit</button><button data-hv="home">Send home to ' + esc(S.land.name || 'the glass') + '</button></div>' + (!r.b && W_.length ? '<div class="hvto"><select id="hvsel" aria-label="Another realm">' + W_.map(w => '<option value="' + w.id + '">' + esc(w.name) + '</option>').join('') + '</select><button class="mini" data-hv="to">Send there instead</button></div>' : ''); this.say();
   },
@@ -6738,6 +6883,64 @@ const Coven = {
 }
 
 /* =====================================================================
+   Section 11g: the page for a grave, and spirits in paradise.
+   ===================================================================== */
+{
+  const his = b => b.g && b.g.s ? 'his' : 'her', him = b => b.g ? (b.g.s ? 'him' : 'her') : 'them';
+  const cost = b => S.belief.free || (b.g && b.g.bl) ? 0 : Power.K.spirit;
+  UI.r_grave = function () {
+    const b = S.graveOf(Graves.sel); if (!b) { this.gk9 = ''; $('body').innerHTML = '<p class="dim">Whatever was here has gone back into the ground.</p>'; return; }
+    const life = Life.of(b.id), o = b.g, days = o ? Math.round((b.t - o.b) / DAY) : 0, left = b.st === 1 ? Math.max(1, Math.ceil((1 - S.graveAge(b)) * S.graveLife(b))) : b.st === 2 ? Math.max(1, Math.ceil((1 - S.graveAge(b)) * BONE_DAYS)) : 0, n = cost(b), full = Heaven.R.length >= Heaven.MAX, key = [b.id, b.st, b.k, b.up, b.m, b.dug, left, n, !!life, full, S.time - b.fl < DAY * 3, this.sure === 'keep'].join('|'); if (this.gk9 === key && $('gcv')) return; this.gk9 = key;
+    const where = b.st === 1 ? (b.by ? 'Buried by ' + esc(b.by) : 'Laid to rest by you') + (b.m ? ', under stones' : '') + '. ' : b.st === 2 ? 'No one came. There are only bones now. ' : 'Not buried yet. Someone may come. ';
+    $('body').innerHTML = '<canvas id="gcv" width="664" height="440" aria-label="The resting place of ' + esc(b.n) + '"></canvas><h2 class="lifeh">' + esc(b.n) + '</h2><p class="dim">Of the ' + esc(b.cn) + (o ? '. ' + (days < 1 ? 'Lived less than a day' : 'Lived ' + days + (days === 1 ? ' day' : ' days')) : '') + '</p>' + (b.ep ? '<blockquote>' + esc(b.ep) + '</blockquote>' : '') + '<p class="lifet">' + (CAUSE_TEXT[b.c] ? cap((o ? (o.s ? 'he ' : 'she ') : 'they ') + CAUSE_TEXT[b.c]) + ', ' + S.dateStr(b.t) + '. ' : '') + where + (b.dug ? 'Someone has opened it since, at night. ' : '') + (S.time - b.fl < DAY * 3 && b.st === 1 && b.by ? 'There are fresh flowers.' : '') + '</p>' + (life ? '<div class="btns"><button data-life="' + b.id + '">Read ' + his(b) + ' whole life</button></div>' : '')
+      + '<h3>' + (b.st === 1 ? 'This grave' : 'This place') + '</h3><p class="dim">' + (b.k ? 'You are keeping this. It will not fade, a light burns beside it, and nothing can disturb it.' : b.st === 0 ? 'A body lies for a day or two before it is bones.' : (b.st === 1 ? 'Left alone, it will fade' : 'They will be gone') + ' in about ' + left + (left === 1 ? ' day.' : ' days.')) + '</p><div class="btns">' + (b.st !== 1 ? '<button data-act="gbury">Bury ' + him(b) + ' here</button>' : '') + (b.st ? '<button data-act="gkeep">' + (b.k ? 'Let it fade' : 'Keep it forever') + '</button>' : '') + '<button data-xy="' + Math.round(b.x) + ',' + Math.round(b.y) + '">Show me</button></div>'
+      + '<h3>' + cap(his(b)) + ' spirit</h3>' + (!o ? '<p class="dim">This is from before anything was kept with the dead. There is no one left here to call.</p>' : b.up ? '<p class="dim">' + (o.s ? 'He' : 'She') + ' is in paradise. What is here now is only a place to visit.</p><div class="btns"><button data-act="ghv">Go and see ' + him(b) + '</button></div>' : '<p class="dim">You can call ' + him(b) + ' up out of the ground and into paradise, just as ' + (o.s ? 'he' : 'she') + ' was. ' + (o.s ? 'He' : 'She') + ' cannot live again, but ' + (o.s ? 'he' : 'she') + ' can stay there for as long as you like. The people who miss ' + him(b) + ' will grieve less if they see it.</p><button class="go" data-act="gspirit">' + 'Raise ' + his(b) + ' spirit' + (S.belief.free ? '' : n ? '<small class="cost">' + n + '</small>' : '<small class="cost">free</small>') + '</button>' + (full ? '<p class="dim">Paradise is full. Someone has to leave it first.</p>' : ''));
+  };
+  /* the stone, close to, and whoever it is for */
+  Graves.hero = function (t) {
+    const cv = $('gcv'), b = S.graveOf(this.sel); if (!cv || !b) return; const g = cv.getContext('2d'), c = this.soul(b); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 664, 440); const nt = g.createLinearGradient(0, 0, 0, 440); nt.addColorStop(0, '#1a2338'); nt.addColorStop(0.62, '#3a4a5e'); nt.addColorStop(1, '#5c6b62'); g.fillStyle = nt; g.fillRect(0, 0, 664, 440); for (let i = 0; i < 40; i++) { g.globalAlpha = 0.3 + 0.4 * Math.abs(Math.sin(t * 0.7 + i)); blob(g, h01(i, 71) * 664, h01(i, 72) * 200, 1.6, 1.6, '#fff4d8'); } g.globalAlpha = 1; { const q = g.createRadialGradient(332, 220, 10, 332, 220, 300); q.addColorStop(0, 'rgba(255,226,170,.26)'); q.addColorStop(1, 'rgba(255,226,170,0)'); g.fillStyle = q; g.fillRect(0, 0, 664, 440); }
+    g.fillStyle = '#31483c'; g.beginPath(); g.moveTo(0, 330); g.quadraticCurveTo(332, 284, 664, 330); g.lineTo(664, 440); g.lineTo(0, 440); g.fill(); g.fillStyle = '#48664a'; g.beginPath(); g.moveTo(0, 346); g.quadraticCurveTo(332, 300, 664, 346); g.lineTo(664, 440); g.lineTo(0, 440); g.fill(); g.lineCap = 'round'; for (let i = 0; i < 60; i++) { g.save(); g.translate(h01(i, 81) * 664, 350 + h01(i, 82) * 84); g.scale(2.4, 2.4); Ruins.tuft(g, 0, 0, 5, i); g.restore(); }
+    if (c && b.st) { const k = b.up ? 0.2 : 0.62, sz = b.kid ? 92 : 128; this.ghost(g, c, 332 + (b.st === 1 ? 118 : 90), 338 + Math.sin(t * 1.2) * 5, sz, Object.assign({}, this.shut, { eye: (t * 0.31) % 1 < 0.035 ? 'blink' : 'open', ear: 0.15, arm: 0.35, arm2: 0.35, lx: -0.03 }), t, b.t, b.hu, k); }
+    g.save(); if (b.st === 1) { g.translate(262, 316); g.scale(9.6, 9.6); this.paint(g, this.spec(b, S.snow > 0.4)); if (S.time - b.fl < DAY * 3 && !b.dug) for (let i = 0; i < 4; i++) this.flower(g, -8 + i * 5, 11 + (i % 2) * 1.4, 1.2, ['#fff3f0', '#ffd0dd', '#cdb7f2', '#ffe08a'][(b.id + i) % 4]); if (b.k) { blob(g, 13, 8, 2.5, 1.5, '#5a4632'); blob(g, 13, 5.8, 1.7, 2.8, '#f6ead0'); emberFlame(g, 13, 3.6, 1.7, 5.4 + Math.sin(t * 10) * 0.6, Math.sin(t * 6) * 0.5, '#ffb64a'); blob(g, 13, 2, 0.8, 1.4, '#fff6cf'); } }
+    else if (b.st === 2) { g.translate(300, 372); g.scale(8, 8); g.translate(-b.x, -b.y); this.bones(g, b, S.graveAge(b)); } else { const q = this.bodySprite(b); g.translate(332, 380); g.scale(7, 7); blob(g, 0, 1, 13, 4, 'rgba(16,20,24,.4)'); if (q) g.drawImage(q, -32, -30, 64, 40); } g.restore();
+  };
+  const h0 = UI.handClick, t0 = UI.tick, w0 = UI.r_world, l0 = UI.r_life, R0 = UI.render;
+  UI.render = function (first) { if (this.tab !== 'grave') return R0.call(this, first); $('title').textContent = 'At rest'; this.r_grave(first); this.fold(); };
+  UI.tick = function (t, dt) { t0.call(this, t, dt); if (this.open && this.tab === 'grave') Graves.hero(t); };
+  UI.r_life = function () { l0.call(this); const b = S.graveOf(Life.id), k = document.querySelector('#body .topline'); if (b && k && !$('l_gv')) k.insertAdjacentHTML('beforeend', '<button class="mini" id="l_gv" data-grave="' + b.id + '">Visit the grave</button>'); };
+  UI.r_world = function (first) {
+    w0.call(this, first); if (!$('l_kept')) $('l_log').insertAdjacentHTML('afterend', '<h3>The dead</h3><div id="l_kept"></div>'); const row = b => '<button class="ev" data-grave="' + b.id + '"><i style="background:hsl(' + b.hu + ',45%,58%)"></i><span>' + esc(b.n) + '<small>Of the ' + esc(b.cn) + (b.up ? ', in paradise' : '') + '</small></span></button>', K = S.bodies.filter(b => b.k), N = S.bodies.filter(b => !b.k && b.st < 2 && b.g).slice(-6).reverse();
+    this.put('l_kept', (K.length ? '<p class="sub">Graves you are keeping</p>' + K.map(row).join('') : '') + (N.length ? '<p class="sub">Lately</p>' + N.map(row).join('') : '') || '<p class="dim">No one lies here yet.</p>'); this.fold();
+  };
+  UI.handClick = function (D, e) {
+    if (D.grave) { Graves.open(D.grave, true); return true; } const b = /^g(bury|keep|spirit|hv)$/.test(D.act || '') ? S.graveOf(Graves.sel) : null; if (!b) return h0.call(this, D, e); const re = () => { this.gk9 = ''; this.render(false); };
+    if (D.act === 'gbury') { S.buryNow(b.id); re(); return true; }
+    if (D.act === 'gkeep') { if (!S.keepGrave(b.id, !b.k)) this.toast('You are keeping ' + KEEP_MAX + ' graves already. Let one fade first.'); re(); return true; }
+    if (D.act === 'ghv') { const r = Heaven.R.find(q => q.pk && q.pk.sp && q.pk.list[0].id === b.id && q.pk.rid === S.rid); if (r) { Heaven.show(); Heaven.sel = r; Heaven.card(); } else { S.restSpirit(b.id); this.toast('There is no one by that name there now.'); re(); } return true; }
+    Heaven.raise(b); re(); return true;
+  };
+  Heaven.raise = function (b) {
+    if (!Tab.check() || !this.open_()) return; if (this.R.length >= this.MAX) { UI.toast('Paradise holds ' + this.MAX + '. Someone has to leave it first.'); return; } const n = cost(b); if (S.belief.v < n) { Power.refuse(n); return; } if (!b.st) S.buryNow(b.id); const pk = S.raiseSpirit(b.id); if (!pk) return; S.belief.v -= n; const c = pk.list[0]; this.R.push(this.wake({ pk, ph: Graves.soul(b)[V].ph, at: Date.now() })); this.save(); saveLocal(false); this.badge(); flyTo(b.x, b.y - 30, Math.max(Cam.tz, 2.2)); setTimeout(() => Heaven.on || UI.toast(c.name + ' is in paradise now.', 'Go and see', () => this.show()), 3200);
+  };
+  /* ---------- as spirits ---------- */
+  const c0 = Heaven.card, a0 = Heaven.act, th0 = Heaven.thought, s0 = Heaven.send;
+  Heaven.isSp = r => !!(r && r.pk && r.pk.sp);
+  Heaven.thought = function (r) {
+    if (!this.isSp(r)) return th0.call(this, r); const c = r.pk.list[0], g = c.g, L = ['I remember the ground. It was not as cold as I thought it would be.', 'I put my hand in the water and the water did not mind.', 'I keep waiting to be tired.', 'Is it still going on, down there? Without me?'], m = r.pk.rel && r.pk.rel[c.id], mt = m && m.mate && r.pk.rid === S.rid ? S.alive(m.mate) : null, dead = m && m.mate ? this.R.find(q => q.pk && q !== r && q.pk.list[0].id === m.mate) : null, al = this.R.find(q => q !== r && !q.b && !this.isSp(q));
+    if (dead) L.push(this.nameOf(dead) + ' is here. I had a whole speech ready. I forgot it.', 'We used to have to look for food, ' + this.nameOf(dead) + ' and I. We do not know what to do with the time.'); if (mt) L.push('Tell ' + mt.name + ' not to hurry.', mt.name + ' brings flowers. I know because I can smell them from here.'); if (al) L.push(this.nameOf(al) + ' is still alive. It makes the grass bend differently.'); const w = { hunger: 'I am not hungry. I keep noticing it.', cold: 'It is warm. I stood in the sun until I believed it.', fight: 'I do not remember what the fight was about. I have been trying.', gloam: 'It was fast. I want them to know it was fast.', age: 'I was not surprised. I had been putting things in order.', games: 'I can still hear the crowd, if I listen.', judged: 'They were frightened. I was frightened too.', blamed: 'It was not me. You knew that. Did you know that?', meteor: 'It was very bright. That was all.', drowning: 'I have forgiven the water.' }[r.pk.cause]; if (w) L.push(w, w); if (c.holy) L.push('I told them there was something after. I was guessing.'); if (g[G.AGG] > 0.62) L.push('I would have won, another day.'); if (S.time - c.born && r.pk.dt - c.born < CHILD) L.push('Can I stay up?', 'I grew a bit. Look. I did, though.'); return L;
+  };
+  Heaven.card = function () {
+    const r = this.sel; if (!this.isSp(r)) { c0.call(this); return; } const e = $('hvcard'), n = this.R.length, c = r.pk.list[0], cl = r.pk.clans[c.clan], age = Math.round((r.pk.dt - c.born) / DAY), b = r.pk.rid === S.rid ? S.graveOf(c.id) : null; $('hvn').textContent = n + ' of ' + this.MAX + ' places taken'; $('hvx').textContent = 'Back to ' + (S.land.name || 'the glass'); this.rt = performance.now() / 1000 + 9; const me = c.sex ? 'him' : 'her';
+    e.innerHTML = '<h2>' + esc(c.name) + '</h2><p class="dim">The spirit of ' + (c.sex ? 'a man' : 'a woman').replace(/a (wo)?man/, r.pk.dt - c.born < CHILD ? 'a child' : 'someone') + (cl ? ' of the ' + esc(cl.n) : '') + ', from ' + esc(r.pk.from) + '. ' + (c.sex ? 'He ' : 'She ') + (CAUSE_TEXT[r.pk.cause] || 'died') + ', at ' + age + (age === 1 ? ' day.' : ' days.') + '</p><blockquote id="hvq"></blockquote><div class="btns"><button data-hv="pet">Stroke ' + me + '</button><button data-hv="fruit">Give some fruit</button>' + (b ? '<button data-hv="grave">Visit the grave</button>' : '') + '<button data-hv="rest">' + (this.sure === r ? 'Yes, say goodbye' : 'Let ' + me + ' rest') + '</button></div>' + (this.sure === r ? '<p class="dim">' + (b ? (c.sex ? 'He' : 'She') + ' will go back to the grave. You can call ' + me + ' again for as long as it lasts.' : 'There is no grave left to go back to. This would be the last goodbye.') + '</p>' : ''); this.say();
+  };
+  Heaven.act = function (k) {
+    const r = this.sel; if (!this.isSp(r)) { a0.call(this, k); return; } if (k === 'home' || k === 'to') return; if (k === 'grave') { const id = r.pk.list[0].id; this.close(); Graves.open(id, true); return; }
+    if (k === 'rest') { if (this.sure !== r) { this.sure = r; this.card(); return; } this.sure = null; if (!Tab.check()) return; if (r.pk.rid === S.rid) S.restSpirit(r.pk.list[0].id); for (let i = 0; i < 6; i++) this.fx.push({ k: 'heart', x: r.x + (Math.random() - 0.5) * 40, y: r.y - 60, t: -i * 0.1, p: Math.random() * 9 }); this.gone(r); saveLocal(false); Snd.angel(); return; } a0.call(this, k);
+  };
+  Heaven.send = function (r, to) { if (this.isSp(r)) return; return s0.call(this, r, to); };
+}
+
+/* =====================================================================
    Section 12: waking up
    ===================================================================== */
 async function boot() {
@@ -6745,7 +6948,10 @@ async function boot() {
   $('pilldone').onclick = () => setTool('observe'); $('carry').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.send) Hand.sendTo(b.dataset.send); else if (b.dataset.put) Hand.putBack(); else if (b.dataset.act === 'toRealms') { Hand.putBack(); UI.show('realms'); } };
   $('body').addEventListener('click', e => { const h = e.target.closest('h3'); if (!h || !h.dataset.k || UI.tab === 'graph') return; if (UI.shut[h.dataset.k]) delete UI.shut[h.dataset.k]; else UI.shut[h.dataset.k] = 1; savePrefs(); UI.fold(); });
   const m = /[#?&]seed=([^&]+)/.exec(location.hash + location.search); let ok = false;
-  if (m) { const s = decodeURIComponent(m[1]), n = /^\d+$/.test(s) ? (+s) >>> 0 : hashStr(s), had = Realms.list.find(r => r.seed === n && r.born), raw = had && await Realms.get(had.id); if (raw) try { adopt(Sim.load(JSON.parse(raw))); ok = true; } catch (e) { ok = false; } if (!ok) { const z = SIZES.wide; setWorld(z[0], z[1]); adopt(new Sim(n)); ok = true; } } else ok = loadLocal(false);
+  if (m) { const s = decodeURIComponent(m[1]), n = /^\d+$/.test(s) ? (+s) >>> 0 : hashStr(s), had = Realms.list.filter(r => r.seed === n && r.born).sort((a, b) => (b.t || 0) - (a.t || 0)), L = [];
+    /* the quick copy first, since it is the last thing written on the way out; then the shelf, newest first */
+    try { const q = localStorage.getItem(KEY); if (q) L.push(() => q); } catch (e) { /* closed */ } for (const r of had) L.push(() => Realms.get(r.id));
+    for (const f of L) { if (ok) break; const back = [WW, WH]; try { const raw = await f(), o = raw && JSON.parse(raw); if (!o || o.seed !== n) continue; adopt(Sim.load(o)); ok = true; } catch (e) { ok = false; setWorld(back[0], back[1]); } } if (!ok) { const z = SIZES.wide; setWorld(z[0], z[1]); adopt(new Sim(n)); ok = true; } } else ok = loadLocal(false);
   if (!m && !ok) { let at = ''; try { at = localStorage.getItem('emberglass.at') || ''; } catch (e) { /* begin anew */ } const raw = at && await Realms.get(at); if (raw) try { adopt(Sim.load(JSON.parse(raw))); ok = true; } catch (e) { ok = false; } }
   const lived = ok && S.left ? Away.since() : 0; if (!m && ok && !lived) UI.toast('Welcome back.'); if (!ok) reseed('', 'wide');
   Tab.claim(); window.addEventListener('storage', e => { if (e.key === Tab.K) Tab.check(); }); Realms.note(); Realms.seedFew(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { /* the browser decides */ });
