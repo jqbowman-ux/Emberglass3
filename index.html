@@ -63,8 +63,8 @@ input:not([type=range]):not([type=checkbox]){background:rgba(6,14,15,.7);border:
 #carry{position:fixed;left:50%;top:16px;transform:translateX(-50%);width:max-content;max-width:min(760px,calc(100vw - 24px));padding:12px 16px 14px;z-index:4}#carry p{margin:0 0 9px;font:16px/1.35 var(--serif)}#carry .rs{display:flex;flex-wrap:wrap;gap:7px}#carry .rs button{display:flex;align-items:center;gap:9px;padding:6px 13px 6px 6px;border:1px solid var(--line);border-radius:11px;min-height:48px}#carry .rs button:hover,#carry .rs button.over{border-color:var(--ember);background:rgba(255,200,120,.16)}#carry small{display:block}
 .thumb{width:58px;height:36px;border-radius:7px;flex:none;background-size:cover;background-position:center}.big.thumb{width:92px;height:57px}
 .realm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:12px}.realm.on{border-color:var(--ember)}.realm>div:last-child{flex:1;min-width:0}.realm b{font:italic 18px/1.2 var(--serif)}.realm .btns{margin:7px 0 0}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}.topline .mini{display:inline-flex;align-items:center;gap:3px;min-height:32px}#w_btns{display:flex;gap:5px}.lit1{border-color:var(--ember)!important;color:var(--ember)}.star.lit1 svg{fill:var(--ember)}
-.node.far{border-style:dashed}.ordl{margin:8px 0 0!important;padding:8px 11px;border-radius:9px;background:rgba(200,225,220,.07);font-size:13px!important}.ordl b{color:var(--ember);font-weight:600}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}.topline .mini{display:inline-flex;align-items:center;gap:3px;min-height:32px}#w_btns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.lit1{border-color:var(--ember)!important;color:var(--ember)}.star.lit1 svg{fill:var(--ember)}
+.node.far{border-style:dashed}.dream{margin:8px 0 0!important;font:italic 15px/1.4 var(--serif);color:#ffd0e2}.ordl{margin:8px 0 0!important;padding:8px 11px;border-radius:9px;background:rgba(200,225,220,.07);font-size:13px!important}.ordl b{color:var(--ember);font-weight:600}
 .plea{border:1px solid var(--line);border-radius:12px;padding:11px 13px 12px;margin:9px 0}.plea.wait{border-color:rgba(255,200,120,.55)}.plea .who{display:flex;align-items:center;gap:9px}.plea .who canvas{width:52px;height:52px;flex:none}.plea .who small{display:block}.plea blockquote{margin:7px 0 6px}.plea .btns{margin:9px 0 0}.plea .yes{background:var(--ember);color:#1d1a12;border-color:var(--ember);font-weight:600}.plea .yes:hover{background:#ffd796!important;color:#1d1a12}
 #b_prev{width:100%;height:240px;display:block;border-radius:12px;background:#0b1517}.sl .hue{-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(0,55%,60%),hsl(60,55%,60%),hsl(120,55%,60%),hsl(180,55%,60%),hsl(240,55%,60%),hsl(300,55%,60%),hsl(360,55%,60%))}.tri{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:6px 0;font-size:13px}.stick{position:sticky;bottom:-22px;background:#101c1c;padding:10px 0 14px;margin-top:14px;z-index:2}.stick .go{margin-top:0}
 .chips .on:hover{background:#ffd796!important}.bar.gene{grid-template-columns:78px 1fr 24px 116px}.bar.gene b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.bar.gene small{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pen{color:var(--dim);margin-left:7px;padding:3px;vertical-align:middle}.pen:hover{color:var(--ember)}#nameform{margin:0;font:14px var(--sans)}#body h3{cursor:pointer}#body h3::after{content:"–";float:right;color:var(--dim);font-weight:400;padding:0 4px}#body h3.shut::after{content:"+"}#body[data-tab=graph] h3{cursor:default}#body[data-tab=graph] h3::after{content:none}
@@ -102,6 +102,7 @@ body.cine .hud{visibility:hidden!important;pointer-events:none!important}body.ci
 .wk2 .wrow{width:100%}.wrow{display:flex;align-items:center;gap:12px;max-width:100%;text-align:left;padding:9px 10px;border-radius:10px}.wrow:hover{background:rgba(200,225,220,.07)}.wrow>i{width:9px;height:30px;border-radius:4px;flex:none}.wrow b{display:block;font-weight:600}.wrow small{display:block;line-height:1.4}.wrow.big canvas{width:64px;height:64px;border-radius:12px;flex:none}.wk2{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.wk2 h3{margin-top:14px}.wklog p{display:flex;gap:12px;margin:0 0 9px;font-family:var(--serif);font-size:16.5px;line-height:1.5}.wklog p>i{width:8px;height:8px;border-radius:50%;margin-top:9px;flex:none}.wkls{margin:0;padding-left:22px}.wkls li{margin:3px 0}
 @media (max-width:760px){#wiki{grid-template:auto auto 1fr/1fr}#wiki header{grid-column:1;flex-wrap:wrap;gap:8px 10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}#wkname{font-size:19px}#wkq{order:5;width:100%;font-size:16px}#wknav{flex-direction:row;padding:6px 8px;border-right:0;border-bottom:1px solid rgba(200,225,220,.1);scrollbar-width:none}#wknav button{flex:none;padding:9px 13px}#wkbody{padding:18px 16px 60px}.wkinfo{float:none;width:auto;margin:0 0 18px}.wk2{grid-template-columns:1fr}#wkbody h2{font-size:28px}}
 .dcard{background:rgba(141,77,240,.13);border:1px solid rgba(181,140,240,.35);border-radius:12px;padding:12px 14px;margin:2px 0 14px;font-size:13.5px}.dcard b{display:block;margin-bottom:3px}.dcard .btns{margin-top:9px}
+.sheet{position:fixed;left:0;top:0;pointer-events:none;display:none}
 </style>
 </head>
 <body>
@@ -140,8 +141,8 @@ const T_DEEP = 0, T_SHALLOW = 1, T_SAND = 2, T_SCRUB = 3, T_MEADOW = 4, T_FOREST
 const TILE_NAMES = ['deep water', 'shallows', 'sand', 'scrub', 'meadow', 'forest', 'rock'];
 const TILE_SPEED = [0.25, 0.5, 0.95, 1, 1, 0.82, 0.62];
 const CELL = 64;
-/* the glass comes in three sizes; everything that depends on area scales with AREA */
-const SIZES = { cozy: [160, 100], wide: [224, 140], vast: [288, 180] };
+/* the glass comes in four sizes; everything that depends on area scales with AREA */
+const SIZES = { cozy: [160, 100], wide: [224, 140], vast: [288, 180], boundless: [384, 240] };
 let WW, WH, WPX, WPY, GW, GH, AREA, POP_CAP;
 function setWorld(w, h) { WW = w; WH = h; WPX = w * TILE; WPY = h * TILE; GW = Math.ceil(WPX / CELL); GH = Math.ceil(WPY / CELL); AREA = w * h / 16000; POP_CAP = Math.round(380 * Math.pow(AREA, 0.3)); }
 setWorld(224, 140);
@@ -342,7 +343,7 @@ function Sim(seed) {
   this.rng = new RNG(this.seed ^ 0xA5F1C3);
   this.time = DAY * 0.1; this.tick = 0; this.nextId = 1;
   this.creatures = []; this.plants = []; this.structs = []; this.ruins = []; this.arena = null; this.games = null; this.gamesT = 0; this.gamesN = 0; this.hall = []; this.noGames = 0; this.dreadT = 0; this.gloams = []; this.dip = {}; this.ops = []; this.kinds = []; this.ww = WW; this.wh = WH; this.tread = new Uint16Array(WW * WH); this.beings = []; this.truths = []; this.bodies = [];
-  this.clans = []; this.rites = []; this.ledger = {}; this.chron = []; this.firsts = {}; this.pend = []; this.lives = []; this.lifeN = 0; this.left = 0; this.still = 0; this.sv = 0; this.sorted = 1; this.wars = []; this.warN = 0; this.years = []; this.lostLines = 0; this._nm = null; this.fest = null; this.festN = 0; this.bet = null; this.belief = newBelief(); this.shadow = newShadow(); this.eggs = {}; this.towns = [];
+  this.clans = []; this.rites = []; this.ledger = {}; this.chron = []; this.firsts = {}; this.pend = []; this.lives = []; this.lifeN = 0; this.left = 0; this.still = 0; this.sv = 0; this.sorted = 1; this.crowd = 1; this.wars = []; this.warN = 0; this.years = []; this.lostLines = 0; this._nm = null; this.fest = null; this.festN = 0; this.bet = null; this.belief = newBelief(); this.shadow = newShadow(); this.eggs = {}; this.towns = [];
   this.hist = { step: DAY / 2, next: 0, t: [], pop: [], food: [], bold: [], soc: [], cur: [], agg: [], dev: [], size: [], hue: [], know: [], aware: [], clans: [] };
   this.weather = { kind: 'clear', inten: 0, target: 0, next: DAY * 0.6, wind: 0.3 };
   this.snow = 0; this.flood = 0; this.floodT = 0; this.coldSnap = 0; this.blightT = 0;
@@ -360,7 +361,7 @@ function Sim(seed) {
   this._light = this.light(); this._temp = this.temp(); this._season = this.seasonIdx(); this.anyDead = false; this.fires = 0;
 }
 
-const SAVE_KEYS = ['seed', 'time', 'tick', 'nextId', 'creatures', 'plants', 'structs', 'ruins', 'arena', 'games', 'gamesT', 'gamesN', 'hall', 'noGames', 'dreadT', 'still', 'sv', '_gm', 'ww', 'wh', 'land', 'dip', 'ops', 'kinds', 'gloams', 'beings', 'truths', 'bodies', 'clans', 'rites', 'ledger', 'chron', 'firsts', 'hist', 'weather', 'snow', 'flood', 'floodT', 'coldSnap', 'blightT', 'observer', 'mood', 'lexDom', 'skillCount', 'famine', 'stats', 'genePool', 'lexLogT', 'seaLevel', 'deepDelta', 'rockLevel', 'forestM', 'scrubM', 'altar', 'muta', 'rid', 'belief', 'shadow', 'eggs', 'rn', 'sorted', 'wars', 'warN', 'years', 'lostLines', 'fest', 'festN', 'bet', 'towns', 'lives', 'lifeN', 'left'];
+const SAVE_KEYS = ['seed', 'time', 'tick', 'nextId', 'creatures', 'plants', 'structs', 'ruins', 'arena', 'games', 'gamesT', 'gamesN', 'hall', 'noGames', 'dreadT', 'still', 'sv', '_gm', 'ww', 'wh', 'land', 'dip', 'ops', 'kinds', 'gloams', 'beings', 'truths', 'bodies', 'clans', 'rites', 'ledger', 'chron', 'firsts', 'hist', 'weather', 'snow', 'flood', 'floodT', 'coldSnap', 'blightT', 'observer', 'mood', 'lexDom', 'skillCount', 'famine', 'stats', 'genePool', 'lexLogT', 'seaLevel', 'deepDelta', 'rockLevel', 'forestM', 'scrubM', 'altar', 'muta', 'rid', 'belief', 'shadow', 'eggs', 'rn', 'sorted', 'wars', 'warN', 'years', 'lostLines', 'fest', 'festN', 'bet', 'towns', 'lives', 'lifeN', 'left', 'crowd', 'impT'];
 
 /* ---------- clock helpers ---------- */
 Sim.prototype.seasonIdx = function () { return Math.floor(this.time / SEASON) % 4; };
@@ -561,17 +562,20 @@ Sim.prototype.stepPlants = function () {
     const rate = spec.rate * spec.season[seas] * wm * (0.65 + 0.7 * this.moist[ti]) * (p.k === 'cap' ? capK : 1);
     if (rate > 0) { if (p.f < spec.max) p.f = Math.min(spec.max, p.f + rate * dt / DAY); }
     else if (p.k === 'berry' && p.f > 0) p.f = Math.max(0, p.f - 0.3 * dt / DAY);
-    if (seedF > 0 && total < 1150 * AREA && p.f > 1 && rng.next() < 0.06 * seedF * dt / DAY) {
+    if (seedF > 0 && total < 1150 * AREA * this.lush() && p.f > 1 && rng.next() < 0.06 * seedF * dt / DAY) {
       const nx = p.x + rng.range(-52, 52), ny = p.y + rng.range(-52, 52);
       if (this.plantOk(p.k, nx, ny) && this.pgrid[this.cellOf(nx, ny)].length < 4) this.addPlant(p.k, nx, ny, 0.2);
     }
-    if (total > 520 * AREA && rng.next() < 0.011 * dt / DAY) (dead || (dead = [])).push(p);
+    if (total > 520 * AREA * this.lush() && rng.next() < 0.011 * dt / DAY) (dead || (dead = [])).push(p);
   }
   if (dead) for (const p of dead) this.removePlant(p);
 };
+/* how many the glass can hold, and how thickly food has to grow to feed them. Both belong to the world and are saved with it */
+Sim.prototype.cap = function () { return Math.round(POP_CAP * (this.crowd || 1)); };
+Sim.prototype.lush = function () { return Math.pow(this.crowd || 1, 0.75); };
 /* wild regrowth keeps the land from ever becoming a permanent desert */
 Sim.prototype.wildSeed = function () {
-  const rng = this.rng, want = Math.round((this.plants.length < 500 * AREA ? 26 : this.plants.length < 800 * AREA ? 8 : 2) * AREA);
+  const rng = this.rng, want = Math.round((this.plants.length < 500 * AREA * this.lush() ? 26 : this.plants.length < 800 * AREA * this.lush() ? 8 : 2) * AREA * this.lush());
   if (this.seasonIdx() === 3) return;
   for (let k = 0; k < want; k++) {
     const p = this.randomLand(rng, 8), kind = rng.pick(['berry', 'berry', 'root', 'cap']);
@@ -749,8 +753,8 @@ Sim.prototype.landDay = function () {
    Section 3: creatures — genome expression, memory, bonds, needs, mind
    ===================================================================== */
 const CHILD = DAY * 5;
-const MEM_HALF = { takenin: 50, lantern: 40, trophy: 50, captive: 50, stayed: 40, home: 40, food: 5, danger: 10, death: 30, gift: 24, wrath: 28, fight: 14, kind: 14, mate: 30, birth: 30, found: 40, rite: 8, famine: 36, spoke: 40, blessed: 30, granted: 50, truth: 40, anointed: 80, forsaken: 60, being: 26, touched: 40, robbed: 20, land: 26, said: 30, heard: 14, battle: 45, spared: 60, unanswered: 20, built: 20, made: 24, told: 6, learned: 30, altar: 200, refused: 40, answered: 60, lifted: 40, carried: 200, reshaped: 90, taken: 50, ruin: 14, games: 60, heir: 80, dread: 60, buried: 40, risen: 200 };
-const MEM_KEEP = { takenin: 1.8, trophy: 1.8, lantern: 1.3, captive: 2, home: 1.6, stayed: 1.4, death: 1.6, found: 1.5, gift: 1.4, wrath: 1.5, spoke: 2, anointed: 3, forsaken: 2, truth: 1.6, granted: 2, spared: 2, touched: 1.5, altar: 3, answered: 2, carried: 3, reshaped: 2, taken: 1.6, refused: 1.4, famine: 1.4, mate: 1.3, birth: 1.3 };
+const MEM_HALF = { dream: 80, takenin: 50, lantern: 40, trophy: 50, captive: 50, stayed: 40, home: 40, food: 5, danger: 10, death: 30, gift: 24, wrath: 28, fight: 14, kind: 14, mate: 30, birth: 30, found: 40, rite: 8, famine: 36, spoke: 40, blessed: 30, granted: 50, truth: 40, anointed: 80, forsaken: 60, being: 26, touched: 40, robbed: 20, land: 26, said: 30, heard: 14, battle: 45, spared: 60, unanswered: 20, built: 20, made: 24, told: 6, learned: 30, altar: 200, refused: 40, answered: 60, lifted: 40, carried: 200, reshaped: 90, taken: 50, ruin: 14, games: 60, heir: 80, dread: 60, buried: 40, risen: 200 };
+const MEM_KEEP = { dream: 2.4, takenin: 1.8, trophy: 1.8, lantern: 1.3, captive: 2, home: 1.6, stayed: 1.4, death: 1.6, found: 1.5, gift: 1.4, wrath: 1.5, spoke: 2, anointed: 3, forsaken: 2, truth: 1.6, granted: 2, spared: 2, touched: 1.5, altar: 3, answered: 2, carried: 3, reshaped: 2, taken: 1.6, refused: 1.4, famine: 1.4, mate: 1.3, birth: 1.3 };
 
 Sim.prototype.makeCreature = function (g, x, y, mother, father, age) {
   const rng = this.rng;
@@ -862,7 +866,7 @@ Sim.prototype.clanRelAdd = function (a, b, d) {
 
 /* ---------- per-tick needs ---------- */
 Sim.prototype.needs = function (c) {
-  const dt = TICK, g = c.g, asleep = c.a === 'sleep' && c.ph === 1, now = this.time;
+  const dt = TICK * 2, g = c.g, asleep = c.a === 'sleep' && c.ph === 1, now = this.time;
   let hr = (0.75 + 0.5 * g[G.MET]) / (DAY * 2.3) * (asleep ? 0.36 : 1) * (1 + c.cold * 0.7);
   if (c.preg > 0) hr *= 1.2; if (c.mu) hr *= 1 + 0.006 * Math.min(40, c.mu[0] + c.mu[1]);      // a changed body costs more to feed
   hr *= raceOf(c).eat; hr *= 0.92 + 0.16 * g[G.STR];      // muscle has to be fed
@@ -1147,7 +1151,7 @@ Sim.prototype.decide = function (c) {
   if (!child) {
     /* -- mating -- */
     if (mateC) {
-      const pop_ = c.rc ? Math.min(pop, ((this.rn && this.rn[c.rc]) || 10) * 5.4) : pop - ((this.rn && pop - this.rn[0]) || 0) * 0.65, popF = clamp01(1.55 - pop_ / (250 * POP_CAP / 380)) + (pop_ < 30 ? 0.5 : 0);
+      const pop_ = c.rc ? Math.min(pop, ((this.rn && this.rn[c.rc]) || 10) * 5.4) : pop - ((this.rn && pop - this.rn[0]) || 0) * 0.65, popF = clamp01(1.55 - pop_ / (250 * this.cap() / 380)) + (pop_ < 30 ? 0.5 : 0);
       const U = 0.62 * (0.5 + g[G.FERT]) * popF * (1 - h) + (seas === 0 ? 0.08 : 0) - (seas === 3 ? 0.12 : 0);
       cand(U, 'court', mateC.x, mateC.y, mateC.id, mateC.id === c.mate ? 'I want to be with my mate, ' + mateC.name + '.' : 'I am drawn to ' + mateC.name + '.');
     }
@@ -1192,7 +1196,7 @@ Sim.prototype.decide = function (c) {
     /* -- expeditions -- */
     if (c.mis) { if (c.hp < 0.5 && c.mis.k !== 'food') { c.mis = null; c.fear = Math.max(c.fear, 0.6); } else { const m = c.mis, fn = this.clanName(m.foe); cand(1.12, 'march', m.x, m.y, 0, m.k === 'raid' ? (m.ph ? 'I have their food. I run for home.' : c.hunger > 0.5 ? 'We are hungry, and the ' + fn + ' are not. We go tonight.' : 'The ' + fn + ' owe us. We go to their stores tonight.') : m.k === 'food' ? 'I am carrying food to the ' + fn + '.' : m.ph ? 'We stand here until it is decided.' : 'We go to face the ' + fn + '. I hope it is quick.'); } }
     /* -- leading or joining a migration -- */
-    if (c.mig) cand(0.62, 'migrate', c.mig.x, c.mig.y, 0, c.mig.lead === c.id ? 'There are too many of us here. I will lead my kin to new ground.' : c.mig.lead === 0 ? 'We are too few. I am walking to the people who will take us in.' : 'I am following ' + this.nameOf(c.mig.lead) + ' to new ground.');
+    if (c.mig) cand(0.62, 'migrate', c.mig.x, c.mig.y, 0, c.mig.lead === c.id ? 'There are too many of us here. I will lead my kin to new ground.' : c.mig.dm === 1 ? 'I have wanted to do this for as long as I can remember.' : c.mig.dm ? 'I did it. Now I can go home.' : c.mig.lead === 0 ? 'We are too few. I am walking to the people who will take us in.' : 'I am following ' + this.nameOf(c.mig.lead) + ' to new ground.');
   }
 
   /* ----- incidental discovery, driven by circumstance ----- */
@@ -2192,6 +2196,16 @@ Sim.prototype.measureMood = function () {
 };
 
 /* ---------- once per simulated day ---------- */
+/* once a day each, but never all in the same moment, so that nothing stutters */
+Sim.prototype.fade = function (c) {
+  const now = this.time;
+  /* memory: fade and prune */
+  for (let j = c.mem.length - 1; j >= 0; j--) if (this.memStr(c.mem[j]) < 0.06) c.mem.splice(j, 1);
+  /* relationships: drift toward neutral, forget strangers */
+  let nr = 0;
+  for (const id in c.rel) { const r = c.rel[id]; nr++; if (now - r[2] > DAY * 6) { r[1] *= 0.93; r[0] *= 0.97; if (r[1] < 0.03 && Math.abs(r[0]) < 0.15) { delete c.rel[id]; nr--; } } }
+  if (nr > 26) { let wid = null, wv = 1e9; for (const id in c.rel) { const r = c.rel[id], v = r[1] + Math.abs(r[0]); if (v < wv) { wv = v; wid = id; } } if (wid) delete c.rel[wid]; }
+};
 Sim.prototype.daily = function () {
   const now = this.time, rng = this.rng, C = this.creatures, O = this.observer;
   /* clans: membership, centre, hunger */
@@ -2203,12 +2217,6 @@ Sim.prototype.daily = function () {
     const c = C[i], cl = this.clans[c.clan], child = now - c.born < CHILD;
     if (cl) { cl.n++; const h = c.home ? this.sById.get(c.home) : null; cl._x += h ? h.x : c.x; cl._y += h ? h.y : c.y; cl._h += c.hunger; }
     if (c.home) { if (!this.sById.get(c.home)) c.home = 0; else occ[c.home] = (occ[c.home] || 0) + 1; }
-    /* memory: fade and prune */
-    for (let j = c.mem.length - 1; j >= 0; j--) if (this.memStr(c.mem[j]) < 0.06) c.mem.splice(j, 1);
-    /* relationships: drift toward neutral, forget strangers */
-    let nr = 0;
-    for (const id in c.rel) { const r = c.rel[id]; nr++; if (now - r[2] > DAY * 6) { r[1] *= 0.93; r[0] *= 0.97; if (r[1] < 0.03 && Math.abs(r[0]) < 0.15) { delete c.rel[id]; nr--; } } }
-    if (nr > 26) { let wid = null, wv = 1e9; for (const id in c.rel) { const r = c.rel[id], v = r[1] + Math.abs(r[0]); if (v < wv) { wv = v; wid = id; } } if (wid) delete c.rel[wid]; }
     /* skills unused are slowly forgotten */
     for (const k in c.know) {
       if (!(c.know[k] > 0)) continue;
@@ -2307,7 +2315,7 @@ Sim.prototype.daily = function () {
     delete cl.ev.dusk; delete cl.ev.dawn;
   }
   this.countTruths();
-  this.census(); this.purpose(); this.politics(); this.landDay(); this.orders(); this.altarDay(); this.wills(); if (this.tick % Math.round(DAY * 3 / TICK) === 0) this.kinds_();
+  this.census(); this.politics(); this.landDay(); this.orders(); this.altarDay(); this.wills(); if (this.tick % Math.round(DAY * 3 / TICK) === 0) this.kinds_();
   { const T = this.tread; for (let i = 0; i < T.length; i++) if (T[i]) T[i] = Math.floor(T[i] * 0.93); }
   this.mergers();
   this.migrations();
@@ -2407,7 +2415,7 @@ Sim.prototype.step = function () {
   for (let i = 0; i < C.length; i++) {
     const c = C[i]; if (c.dead) continue;
     c.px = c.x; c.py = c.y; if (c.held) continue;
-    this.needs(c); if (c.dead) continue;
+    if ((this.tick + c.id) & 1) { this.needs(c); if (c.dead) continue; if ((this.tick + 1) % 1200 === c.id % 1200) this.fade(c); }
     if (now >= c.next && now >= c.lock) this.decide(c);
     this.act(c);
     if (((this.tick + c.id) & 3) === 0 && c.a !== 'sleep' && c.a !== 'court' && !c.dead) {     // personal space
@@ -2422,7 +2430,7 @@ Sim.prototype.step = function () {
   if (this.gloams.length) this.stepGloams();
   if (this.beings.length) this.stepBeings();
   if (this.tick % 10 === 0) this.second();
-  if (this.tick % Math.round(DAY / TICK) === 0) this.daily();
+  { const n = Math.round(DAY / TICK), k = this.tick % n; if (k === 0) this.daily(); else if (k === 40 && this.tick > n) this.purpose(); }
   if (this.anyDead) {
     for (let i = C.length - 1; i >= 0; i--) if (C[i].dead) { this.cById.delete(C[i].id); C[i] = C[C.length - 1]; C.pop(); }
     C.sort(byId); this.anyDead = false;
@@ -3390,7 +3398,7 @@ Sim.prototype.beliefTick = function (dt) {
 const newBelief = () => ({ v: 30, cap: 40, inc: 4, n: 0, love: 0, dread: 0, spite: 0, free: 0 });
 
 /* ---------- the tale: the few things in each life worth telling, kept in order even after the memory has faded ---------- */
-const TALE = { captive: 9, home: 8, stayed: 8, takenin: 9, trophy: 6, lantern: 3, hexed: 9, resisted: 7, cursed: 6, drained: 6, castout: 9, blamed: 9, purged: 9, tempted: 7, birth: 9, mate: 7, death: 6, blessed: 5, anointed: 9, forsaken: 9, granted: 7, truth: 6, found: 9, battle: 6, fight: 3, kind: 3, famine: 4, being: 4, touched: 5, spared: 8, answered: 8, refused: 8, unanswered: 5, lifted: 4, carried: 9, reshaped: 7, taken: 7, spoke: 5, gift: 3, wrath: 5, built: 2, made: 2 };
+const TALE = { dream: 10, captive: 9, home: 8, stayed: 8, takenin: 9, trophy: 6, lantern: 3, hexed: 9, resisted: 7, cursed: 6, drained: 6, castout: 9, blamed: 9, purged: 9, tempted: 7, birth: 9, mate: 7, death: 6, blessed: 5, anointed: 9, forsaken: 9, granted: 7, truth: 6, found: 9, battle: 6, fight: 3, kind: 3, famine: 4, being: 4, touched: 5, spared: 8, answered: 8, refused: 8, unanswered: 5, lifted: 4, carried: 9, reshaped: 7, taken: 7, spoke: 5, gift: 3, wrath: 5, built: 2, made: 2 };
 const TALE_MAX = { resisted: 1, cursed: 2, drained: 2, tempted: 2, fight: 3, kind: 2, famine: 1, being: 2, touched: 2, blessed: 3, unanswered: 2, lifted: 1, spoke: 2, gift: 1, wrath: 2, built: 3, made: 2, death: 6, battle: 3 };
 { const rem0 = Sim.prototype.remember;
   Sim.prototype.remember = function (c, k, x, y, w, v, s) {
@@ -3430,7 +3438,7 @@ Sim.prototype.careOf = function (c) { const T = c.tale || []; let s = (c.pin ? 5
 /* a night away is about ten days to them; no absence, however long, is more than one of their years */
 const awayDays = h => !(h >= 1 / 6) ? 0 : Math.min(24, 3 * Math.pow(h, 0.6));
 Sim.prototype.leaveNote = function () { const K = this.creatures.map(c => ({ id: c.id, n: c.name, care: this.careOf(c) })).filter(k => k.care >= 1).sort((a, b) => b.care - a.care || a.id - b.id).slice(0, 40); return { t: this.time, pop: this.creatures.length, births: this.stats.births || 0, deaths: this.stats.deaths || 0, label: this.mood.label, aware: this.mood.aware, know: K, wait: this.altar ? this.altar.q.filter(p => p.st === 'wait').map(p => p.id) : [] }; };
-const NEWS_W = { shadow: 6.2, famine: 6.5, feud: 6, disaster: 5.5, death: 5, peace: 5, discovery: 5, lost: 4.5, clan: 4.5, milestone: 4, watcher: 3.5, danger: 3, divine: 3, ruin: 3, will: 3, build: 3, birth: 2.5, language: 2, rite: 2, land: 2 };
+const NEWS_W = { dream: 4.2, shadow: 6.2, famine: 6.5, feud: 6, disaster: 5.5, death: 5, peace: 5, discovery: 5, lost: 4.5, clan: 4.5, milestone: 4, watcher: 3.5, danger: 3, divine: 3, ruin: 3, will: 3, build: 3, birth: 2.5, language: 2, rite: 2, land: 2 };
 Sim.prototype.accountOf = function (F) {
   const now = this.time, out = [], said = {}, days = Math.max(1, Math.round((now - F.t) / DAY)), dy = n => n + (n === 1 ? ' day' : ' days');
   /* first, the ones you know */
@@ -3622,7 +3630,7 @@ const R_CLANS = [null, [['Stone', 'Oak', 'King', 'North', 'Mill', 'Ash', 'Red', 
 function raceName(rng, rc, taken) { let best = '', bs = -1; const N = R_NAMES[rc]; for (let k = 0; k < 50; k++) { const w = cap((rng.pick(N[0]) + rng.pick(N[1])).toLowerCase()), s = nameSafety(w, taken || []); if (s > bs) { bs = s; best = w; } if (s >= 3) break; } return best; }
 Sim.prototype.raceCount = function (rc) { let n = 0; for (const c of this.creatures) if ((c.rc || 0) === rc) n++; return n; };
 /* newcomers must be able to grow even in a full world, up to a share of it */
-Sim.prototype.hasRoom = function (rc) { const n = this.creatures.length; return n < POP_CAP || (rc && n < POP_CAP * 1.3 && (this.rn && this.rn[rc] || 0) < POP_CAP * 0.24); };
+Sim.prototype.hasRoom = function (rc) { const n = this.creatures.length, m = this.cap(); return n < m || (rc && n < m * 1.3 && (this.rn && this.rn[rc] || 0) < m * 0.24); };
 Sim.prototype.raceKind = function (rc) { let k = this.kinds.find(q => q.rc === rc && q.from < 0); if (!this.kinds.length) this.kinds_(); if (!k && rc) { k = { id: this.kinds.length, name: RACES[rc].name, from: -1, rc, t: this.time, cen: null }; this.kinds.push(k); } return k || this.kinds[0]; };
 
 /* ---------- arrival ---------- */
@@ -4146,7 +4154,7 @@ Sim.prototype.gamesDay = function () {
 { const d0 = Sim.prototype.decide, n0 = Sim.prototype.needs, s0 = Sim.prototype.step, p0 = Sim.prototype.purpose, b0 = Sim.prototype.buildSpot, k0 = Sim.prototype.plantOk, l0 = Sim.load, a0 = Sim.prototype.act;
   Sim.prototype.decide = function (c) { if (c.gm) { if (this.games) return; c.gm = null; } return d0.call(this, c); };
   Sim.prototype.needs = function (c) { if (c.gm && this.games && this.games.ph > 0) return; return n0.call(this, c); };
-  Sim.prototype.act = function (c) { if (c.a !== 'games') return a0.call(this, c); if (!c.gm || !this.games) { c.gm = null; this.done(c); return; } const d = Math.hypot(c.tx - c.x, c.ty - c.y); if (d > 2) { const ph = this.games.ph; if (ph > 0 && d < 260) { const u = Math.min(d, (c.gm.go ? 46 : 30) * TICK); c.face = c.gm.go ? c.face : c.tx > c.x ? 1 : -1; c.x += (c.tx - c.x) / d * u; c.y += (c.ty - c.y) / d * u; } else this.moveToward(c, c.tx, c.ty, 1.5); } };
+  Sim.prototype.act = function (c) { if (c.a !== 'games') return a0.call(this, c); if (!c.gm || !this.games) { c.gm = null; this.done(c); return; } const d = Math.hypot(c.tx - c.x, c.ty - c.y); if (d > 2) { const ph = this.games.ph; if (ph > 0 && d < 260) { const u = Math.min(d, (c.gm.go ? 46 : 30) * TICK); c.face = c.gm.go ? c.face : c.tx > c.x ? 1 : -1; c.x += (c.tx - c.x) / d * u; c.y += (c.ty - c.y) / d * u; } else if (c.stuck > 60) { /* no way round the water: they swim for it, and walk again once their feet touch */ const u = Math.min(d, 15 * TICK), ux = (c.tx - c.x) / d, uy = (c.ty - c.y) / d; c.x += ux * u; c.y += uy * u; c.face = ux > 0 ? 1 : -1; if (this.walkable(c.x, c.y) && this.walkable(c.x + ux * 14, c.y + uy * 14)) c.stuck = 0; } else this.moveToward(c, c.tx, c.ty, 1.5); } };
   Sim.prototype.step = function () { const r = s0.apply(this, arguments); if (this.games && this.tick % 2 === 0) this.gamesStep(); return r; };
   Sim.prototype.purpose = function () { const r = p0.apply(this, arguments); this.gamesDay(); return r; };
   Sim.prototype.buildSpot = function (x, y, clear, dist) { const p = b0.call(this, x, y, clear, dist); return p && this.inArena(p.x, p.y, 26) ? null : p; };
@@ -4721,7 +4729,7 @@ Sim.prototype.festStep = function () {
    who and which clans it is about. Clans keep the list of who led them,
    wars keep their own account, and each year is added up when it is over.
    ===================================================================== */
-const CHRON_MAX = 6000, CHRON_KEEP = { feud: 3, games: 3, milestone: 4, origin: 5, peace: 3, clan: 2.4, shadow: 2, divine: 2, disaster: 2.4, famine: 3, danger: 1.8, discovery: 2.6, lost: 1.8, death: 1.6, watcher: 1.6, will: 1.4, kin: 1.4, ruin: 1.4, birth: 1.2, language: 1.2, land: 1, rite: 0.8, build: 0.9, weather: 0.3 };
+const CHRON_MAX = 6000, CHRON_KEEP = { dream: 2.4, feud: 3, games: 3, milestone: 4, origin: 5, peace: 3, clan: 2.4, shadow: 2, divine: 2, disaster: 2.4, famine: 3, danger: 1.8, discovery: 2.6, lost: 1.8, death: 1.6, watcher: 1.6, will: 1.4, kin: 1.4, ruin: 1.4, birth: 1.2, language: 1.2, land: 1, rite: 0.8, build: 0.9, weather: 0.3 };
 Sim.prototype.nameMap = function () { if (this._nm) return this._nm; const M = this._nm = new Map(); for (const i in this.ledger) { const n = this.ledger[i].n, L = M.get(n); if (L) L.push(+i); else M.set(n, [+i]); } return M; };
 Sim.prototype.whoIs = function (n) { const L = this.nameMap().get(n); if (!L) return 0; let b = 0, bs = -1; for (const i of L) { const q = this.ledger[i]; if (!q || q.n !== n) continue; const s = (q.d ? q.d : 1e12) + i / 1e6; if (s > bs) { bs = s; b = i; } } return b; };
 /* who and what a sentence is about. People are found by their names, which is how they would do it */
@@ -4773,7 +4781,8 @@ Sim.prototype.gateOut = function (c, m) { if (!m || m.gate !== 1) return; m.gate
   P.fallen = function (c) { const m = c.gm; this.gateOut(c, m); return f0.apply(this, arguments); };
   P.gored = function (c) { const m = c.gm; k0.apply(this, arguments); if (!m || (m.out && !c.dead)) this.gateOut(c, m); };
   P.gamesEnd = function (i) { const g = this.games; if (g) for (const t of g.teams) for (const id of t.ids) { const c = this.alive(id); if (c) this.gateOut(c, c.gm); } return e0.apply(this, arguments); };
-  P.die = function (c) { if (c.gm) this.gateOut(c, c.gm); return d0.apply(this, arguments); };
+  /* a spear left to somebody who is in the ring just then waits for them outside with the rest */
+  P.die = function (c) { if (c.gm) this.gateOut(c, c.gm); const r = d0.apply(this, arguments); if (this.games || this.fest) for (const i of c.kids.concat(c.mate || 0)) { const k = this.alive(i); if (k && atGate(k)) { if (k.arm > 1) k.gm.own[0] = Math.max(k.gm.own[0] || 0, k.arm); k.arm = 1; k.shd = 1; } } return r; };
 }
 /* people come and go on the same day they are counted, so whatever happened, the count comes last */
 { const D0 = Sim.prototype.daily; Sim.prototype.daily = function () { const r = D0.apply(this, arguments); for (const cl of this.clans) cl.n = 0; for (const c of this.creatures) if (!c.dead && this.clans[c.clan]) this.clans[c.clan].n++; return r; }; }
@@ -4794,6 +4803,51 @@ Sim.prototype.engaged = function (c) {
   /* from the first step toward each other, not from the first blow */
   const a0 = P.act; P.act = function (c) { if (c.a === 'fight' || c.a === 'mob') { c.fgt = this.time; if (c.a === 'fight') { const o = this.alive(c.tid); if (o && !o.held) { o.fgt = this.time; if (o.a === 'gaze' || o.a === 'plead' || o.a === 'defy') { o.lock = 0; this.done(o); } } } } else if ((c.a === 'gaze' || c.a === 'plead' || c.a === 'defy') && this.engaged(c)) { c.lock = 0; this.done(c); c.next = this.time; } return a0.apply(this, arguments); };
   P.gaze = function (id) { const c = this.alive(id); if (c && this.engaged(c)) { this.observer.lastAct = this.time; return; } return g0.apply(this, arguments); };
+}
+
+/* =====================================================================
+   Section 5zc: what they want. Not food or sleep, but the one thing. It
+   grows out of who they are and what has happened to them. Most of it is
+   small. Some of them get there. When one dies without, it does not always
+   die with them: a child may pick it up and carry it the rest of the way.
+   ===================================================================== */
+const DREAMS = {
+  far: ['to see the far side of the glass', 'saw the far side of the glass', 'never saw the far side of the glass', 'seeing the far side of the glass'], grave: ['to stand where %n is buried', 'stood where %n is buried', 'never went back to where %n is buried', 'standing where %n is buried'], friend: ['to have one true friend', 'found a true friend in %n', 'never found the friend they wanted', 'having one true friend'],
+  family: ['a house full of children', 'got the house full of children they had wanted', 'never had the full house they wanted', 'a house full of children'], teach: ['to teach somebody everything they know', 'taught everything they knew', 'never found anyone to teach it all to', 'teaching somebody everything they know'], build: ['to build something that outlasts them', 'built what they had meant to build', 'never built what they meant to', 'building something that outlasts them'],
+  peace: ['for the %a and the %b to stop', 'lived to see the %a and the %b make peace', 'did not live to see the %a and the %b make peace', 'the day the %a and the %b stop'], win: ['to win something with everybody watching', 'won, with everybody watching', 'never won anything that anybody saw', 'winning something with everybody watching'], let: ['to put down what the %a did', 'finally put down what the %a did', 'never put down what the %a did', 'putting down what the %a did'],
+  seen: ['for you to notice them', 'was noticed by you, and has not stopped talking about it', 'never knew whether you had noticed them', 'you noticing them'], old: ['to live to see grandchildren', 'lived to hold a grandchild', 'never held a grandchild', 'living to see grandchildren']
+};
+Sim.prototype.dreamSay = function (d, i) { return DREAMS[d.k][i].replace('%n', d.n || 'someone').replace('%a', d.a !== undefined ? this.clanName(d.a) : '').replace('%b', d.b !== undefined ? this.clanName(d.b) : ''); };
+Sim.prototype.farPlace = function (c) { let b = null, bs = -1; for (let i = 0; i < 14; i++) { const q = this.randomLand(this.rng, 8), d = Math.hypot(q.x - c.x, q.y - c.y), e = Math.min(q.x, q.y, WPX - q.x, WPY - q.y), s = Math.min(d, 1700) - e * 0.6; if (d > 700 && s > bs) { bs = s; b = q; } } return b && { x: Math.round(b.x), y: Math.round(b.y) }; };
+Sim.prototype.dreamUp = function (c) {
+  const g = c.g, rng = this.rng, O = [], add = (k, u, o) => { if (u > 0 && !(c.dn && c.dn.some(q => q.k === k))) O.push([u + rng.next() * 0.35, Object.assign({ k, t: Math.round(this.time) }, o)]); }; add('far', g[G.CUR] * 0.9 - 0.1); add('friend', g[G.SOC] * 0.7 - (Object.values(c.rel).some(r => r[0] > 0.7) ? 9 : 0)); add('family', g[G.NUR] * 0.8 - 0.12 - (c.kids.length > 2 ? 9 : 0)); add('teach', g[G.LEARN] * 0.7 - (knowCount(c.know) < 4 ? 9 : 0), { n0: c.taught || 0 }); add('build', g[G.IND] * 0.62 - 0.1, { n0: c.built || 0 }); add('win', g[G.BOLD] * 0.5 + g[G.STR] * 0.35 - 0.12); add('old', g[G.LONG] * 0.5 + g[G.NUR] * 0.2 - 0.1); if (c.know.watcher && !(c.bd > 0.3)) add('seen', 0.15 + g[G.DEV] * 0.7);
+  if (c.gr && c.gr.s > 0.3 && c.gr.of !== 'our ground') add('let', 0.55 + g[G.NUR] * 0.4 - g[G.AGG] * 0.3, { a: c.gr.cl }); for (const id of [c.mo, c.fa, c.mateWas]) { const L = id && this.ledger[id], b = L && L.d && this.graveOf(id); if (b) add('grave', 0.7, { id, n: L.n }); } for (const k in this.dip) { const D = this.dip[k]; if (D.war && (D.a === c.clan || D.b === c.clan)) add('peace', 0.35 + g[G.NUR] * 0.5 - g[G.AGG] * 0.4, { a: D.a, b: D.b }); }
+  if (!O.length) return; O.sort((p, q) => q[0] - p[0]); const d = O[0][1]; if (d.k === 'far') { const p = this.farPlace(c); if (!p) return; d.x = p.x; d.y = p.y; } c.dm = d;
+};
+/* has it happened? */
+Sim.prototype.dreamMet = function (c) {
+  const d = c.dm; switch (d.k) { case 'friend': for (const i in c.rel) if (c.rel[i][0] > 0.72) { const o = this.alive(+i); if (o && !this.isKin(c, o) && c.mate !== o.id) { d.n = o.name; return true; } } return false; case 'family': return c.kids.filter(i => this.alive(i)).length >= 4; case 'teach': return (c.taught || 0) >= d.n0 + 8; case 'build': return (c.built || 0) >= d.n0 + 18; case 'win': return !!(c.rk && (c.rk.w || c.rk.t > d.t)); case 'old': return c.kids.some(i => this.ledger[i] && this.ledger[i].k > 0 || (this.alive(i) && this.alive(i).kids.length > 0)); case 'let': return !c.gr || c.gr.cl !== d.a; case 'seen': return (c.cmT || 0) > d.t || !!d.ok; case 'peace': { const D = this.dip[pairKey(d.a, d.b)]; return !D || (!D.war && D.st < 2); } } return !!d.ok;
+};
+Sim.prototype.dreamDone = function (c) { const d = c.dm; c.dm = null; (c.dn || (c.dn = [])).push({ k: d.k, t: Math.round(this.time), s: this.dreamSay(d, 1) }); c.joy = 1; c.grief *= 0.3; c.lonely *= 0.4; c.fame += d.of ? 2 : 1; this.remember(c, 'dream', c.x, c.y, 0, 1, 1.5).n = this.dreamSay(d, 0); this.pushFx({ type: 'dream', x: c.x, y: c.y }); if (d.of || c.pin || this.time - (this.stats.dreamLog || -1e9) > DAY * 1.5) { this.stats.dreamLog = this.time; this.log('dream', c.name + ' of the ' + this.clanName(c.clan) + ' ' + this.dreamSay(d, 1) + '.' + (d.of ? ' ' + d.of + ' had wanted it first' + (d.g > 1 ? ', and ' + (d.g === 2 ? 'a child of theirs' : numWord(d.g - 1) + ' others') + ' after that' : '') + ', and never got there.' : ''), c.x, c.y); } };
+/* setting out. Only when nobody small is depending on them, and the weather is kind */
+Sim.prototype.dreamGo = function (c, push) {
+  const d = c.dm; if (!d || (d.k !== 'far' && d.k !== 'grave') || c.mig || c.mis || c.gm || c.held || c.cap || c.rt || c.preg > 0) return false; if (!push && (this._season === 3 || c.hunger > 0.4 || c.hp < 0.75 || c.fatigue > 0.5 || c.kids.some(i => { const k = this.alive(i); return k && this.time - k.born < CHILD; }))) return false;
+  let p = d; if (d.k === 'grave') { const b = this.graveOf(d.id); if (!b) { c.dm = null; return false; } p = { x: b.x + 8, y: b.y + 10 }; } c.mig = { x: clamp(p.x, 30, WPX - 30), y: clamp(p.y, 30, WPY - 30), lead: 0, t: this.time, dm: 1 }; c.next = this.time; return true;
+};
+Sim.prototype.dreamDay = function () {
+  const now = this.time, rng = this.rng; for (const c of this.creatures) { if (c.dead) continue; const age = now - c.born; if (age < CHILD * 1.4) continue; if (!c.dm) { if ((c.dn ? c.dn.length : 0) < 3 && rng.chance(c.dn && c.dn.length ? 0.03 : 0.1)) this.dreamUp(c); continue; } if (this.dreamMet(c)) { this.dreamDone(c); continue; } if (c.dm.k === 'peace') this.clanRelAdd(c.dm.a, c.dm.b, 0.012); else if (c.dm.k === 'let' && c.gr) c.gr.s = Math.max(0, c.gr.s - 0.02); else if (rng.chance(0.2)) this.dreamGo(c); }
+};
+/* on the road, and on the way back */
+Sim.prototype.dreamTick = function () { for (const c of this.creatures) { const m = c.mig; if (!m || m.dm !== 1) continue; if (Math.hypot(m.x - c.x, m.y - c.y) < 60) { if (c.dm) { c.dm.ok = 1; this.dreamDone(c); } const cl = this.clans[c.clan]; c.mig = cl && !cl.dead ? { x: clamp(cl.x, 30, WPX - 30), y: clamp(cl.y, 30, WPY - 30), lead: 0, t: this.time + 6, dm: 2 } : null; this.done(c); c.next = this.time + 6; c.why = 'So this is it.'; } else if (c.hunger > 0.75) c.mig = null; } };
+{ const P = Sim.prototype, D0 = P.daily, s0 = P.second, d0 = P.die, c0 = P.comfort, k0 = P.spoke, b0 = P.blessOne;
+  P.daily = function () { const r = D0.apply(this, arguments); this.dreamDay(); return r; }; P.second = function () { const r = s0.apply(this, arguments); this.dreamTick(); return r; };
+  const seen = c => { if (c && c.dm && c.dm.k === 'seen') c.dm.ok = 1; };
+  P.comfort = function (id) { const r = c0.apply(this, arguments), c = this.alive(id); if (r && r !== 'enough') { seen(c); if (c && c.dm && c.dm.k === 'seen') this.dreamDone(c); } return r; }; P.spoke = function (id) { const r = k0.apply(this, arguments); seen(this.alive(id)); return r; }; P.blessOne = function (c) { const r = b0.apply(this, arguments); if (r) seen(c); return r; };
+  P.die = function (c, cause) {
+    const d = c.dead ? null : c.dm, m = this.alive(c.mate); if (m && !c.dead) m.mateWas = c.id; d0.apply(this, arguments); if (!d) return; const rec = this.lives[this.lives.length - 1]; if (rec && rec.id === c.id) rec.dm = this.dreamSay(d, 2); if (d.k === 'grave' || d.k === 'seen' || d.k === 'let' || d.k === 'peace') return;
+    let h = null, bs = 0.35; for (const i of c.kids) { const k = this.alive(i); if (!k || k.dm || k.dead) continue; const r = k.rel[c.id], s = (r ? r[0] : 0.2) + k.g[G.MEM] * 0.4 + this.rng.next() * 0.3; if (s > bs) { bs = s; h = k; } } if (!h || !this.rng.chance(0.55)) return; h.dm = Object.assign({}, d, { t: Math.round(this.time), of: d.of || c.name, g: (d.g || 0) + 1, n0: d.k === 'teach' ? h.taught || 0 : h.built || 0, ok: 0 });
+    if (this.time - (this.stats.dreamPass || -1e9) > DAY * 3) { this.stats.dreamPass = this.time; this.log('dream', c.name + ' ' + this.dreamSay(d, 2) + '. ' + h.name + ' has decided to do it instead.', h.x, h.y); }
+  };
 }
 
 /* =====================================================================
@@ -5612,7 +5666,7 @@ function wallSprite(rc, hue, a, p, gate, tower, worn) {
    Section 7: renderer — camera, y-sorted scene, light, weather, particles
    ===================================================================== */
 let S = null;                                   // the living simulation
-const App = { speed: 1, paused: false, acc: 0, alpha: 1, tool: 'observe', sel: 0, follow: false, quality: 1, calm: false, uiHidden: false, eff: 1, fps: 60, booted: false };
+const App = { speed: 1, paused: false, acc: 0, alpha: 1, tool: 'observe', sel: 0, follow: false, quality: 1, calm: false, uiHidden: false, eff: 1, fps: 60, js: 0, jsd: 0, booted: false };
 const LAND = { trees: 1, plants: 1, clear: 1 };
 const Cam = { x: WPX / 2, y: WPY / 2, z: 1, tx: WPX / 2, ty: WPY / 2, tz: 1, vx: 0, vy: 0 };
 const Mouse = { sx: 0, sy: 0, wx: 0, wy: 0, inside: false, down: false, moved: 0, speed: 0, lastMove: 0, glow: 0 };
@@ -5624,10 +5678,10 @@ function resize() {
   const q = App.quality; DPR = Math.min(window.devicePixelRatio || 1, 2) * q; W = window.innerWidth; H = window.innerHeight;
   if (W * H * DPR * DPR > 4.2e6) DPR = Math.sqrt(4.2e6 / (W * H));
   CV.width = Math.round(W * DPR); CV.height = Math.round(H * DPR); CV.style.width = W + 'px'; CV.style.height = H + 'px';
-  LCV = LCV || document.createElement('canvas'); LCV.width = Math.ceil(W / 5); LCV.height = Math.ceil(H / 5); LCTX = LCV.getContext('2d');
+  LCV = LCV || document.createElement('canvas'); LCV.width = Math.ceil(W / 5); LCV.height = Math.ceil(H / 5); LCTX = LCV.getContext('2d', { willReadFrequently: true });
   vig = mkCanvas(W / 4, H / 4); const g = vig.getContext('2d'), r = g.createRadialGradient(vig.width / 2, vig.height * 0.46, Math.min(vig.width, vig.height) * 0.42, vig.width / 2, vig.height / 2, Math.hypot(vig.width, vig.height) * 0.56);
   r.addColorStop(0, 'rgba(6,14,18,0)'); r.addColorStop(1, 'rgba(6,14,18,.46)'); g.fillStyle = r; g.fillRect(0, 0, vig.width, vig.height);
-  Cam.tz = clamp(Cam.tz, minZoom(), 5.5);
+  Cam.tz = clamp(Cam.tz, minZoom(), 5.5); GPU.size();
 }
 const toWorldX = sx => (sx - W / 2) / Cam.z + Cam.x, toWorldY = sy => (sy - H / 2) / Cam.z + Cam.y;
 const toScrX = wx => (wx - Cam.x) * Cam.z + W / 2, toScrY = wy => (wy - Cam.y) * Cam.z + H / 2;
@@ -5707,6 +5761,7 @@ function handleFx(e, vis) {
     case 'work': burst(e.x, e.y, 2, ['#cbb28a', '#9c8a72'], 18, { l: 0.4 }); if (Math.random() < 0.4) Snd.knock(e.x, e.y); break;
     case 'built': Snd.raised(e.x, e.y); burst(e.x, e.y - 8, 18, ['#ffe39a', '#cbb28a', '#fff'], 46); part({ x: e.x, y: e.y - 10, k: 'ring', c: '#ffe39a', s: 14, l: 1 }); break;
     case 'offer': for (let i = 0; i < 9; i++) part({ x: e.x + (Math.random() - 0.5) * 16, y: e.y - 10, vy: -30 - Math.random() * 20, c: '#ffd98a', s: 2.2, l: 2, k: 'glow' }); break;
+    case 'dream': for (let i = 0; i < 14; i++) part({ x: e.x + (Math.random() - 0.5) * 26, y: e.y - 8 - 30 * Math.random(), vx: (Math.random() - 0.5) * 8, vy: -14 - Math.random() * 10, c: i % 2 ? '#ffb3d1' : '#fff0c8', s: 2.1, l: 1.9, k: 'glow' }); Snd.gift(); break;
     case 'bless': for (let i = 0; i < 8; i++) part({ x: e.x + (Math.random() - 0.5) * 20, y: e.y - 46 * Math.random(), vy: 16, c: '#ffeab0', s: 2.2, l: 1.3, k: 'glow' }); break;
     case 'miracle': part({ x: e.x, y: e.y - 8, k: 'ring', c: '#fff1c4', s: 8, l: 1.3 }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; part({ x: e.x, y: e.y - 14, vx: Math.cos(a) * 30, vy: Math.sin(a) * 22, c: '#fff1c4', s: 2.4, l: 1.1, k: 'spark' }); } Snd.blip(880, 0.5, 'sine', 0.2); break;
     case 'shield': part({ x: e.x, y: e.y - 8, k: 'ring', c: '#bfe0ff', s: 10, l: 0.7 }); break;
@@ -5746,9 +5801,9 @@ function viewOf(c, now) {
 const live = new Map();                          // creature → view, used to return atlas slots of the dead
 
 /* ---------- the frame ---------- */
-const list = [];
+const list = [], nestRim = () => sprite('nestrim', 48, 60, g => { g.lineWidth = 2.1; for (let i = 0; i < 7; i++) { g.strokeStyle = ['#8d7a4c', '#b5a069', '#6f6a45'][i % 3]; g.beginPath(); g.ellipse(24, 51.4 + (i % 3) * 0.9, 11.4 - (i % 2) * 0.8, 5, 0, 0.12 + i * 0.05, Math.PI - 0.12 - (i % 3) * 0.08); g.stroke(); } });
 function drawScene(t, dt) {
-  const g = CTX, now = S.time, z = Cam.z, yb = Math.floor(S.yearFrac() * 12), snowB = S.snow > 0.4 ? 1 : 0;
+  const chip = GPU.on && !GPU.gl.isContextLost(); let g = CTX; const now = S.time, z = Cam.z, yb = Math.floor(S.yearFrac() * 12), snowB = S.snow > 0.4 ? 1 : 0;
   Ground.update(S, App.speed >= 30 ? 14 : 22);
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0c1719'); bg.addColorStop(1, '#141210'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
@@ -5761,13 +5816,13 @@ function drawScene(t, dt) {
   const vis = (x, y, m) => x > vx0 - m && x < vx1 + m && y > vy0 - m && y < vy1 + m + 30;
 
   /* water glints */
-  if (z > 0.55 && S.snow < 0.7) {
+  if (!chip && z > 0.55 && S.snow < 0.7) {
     g.strokeStyle = 'rgba(232,250,245,.34)'; g.lineWidth = 1.1; g.beginPath(); const x0 = (vx0 / TILE) | 0, x1 = Math.min(WW - 1, (vx1 / TILE) | 0), y1 = Math.min(WH - 1, (vy1 / TILE) | 0), st = z < 1 ? 2 : 1;
     for (let ty = (vy0 / TILE) | 0; ty <= y1; ty += st) for (let tx = x0; tx <= x1; tx += st) if (S.type[ty * WW + tx] <= T_SHALLOW) { const r = h01(tx + 3, ty), p = (t * 0.16 + r * 7) % 1; if (r < 0.34 && p < 0.55) { const w = Math.sin(p / 0.55 * Math.PI) * 5, x = tx * TILE + r * 26, y = ty * TILE + (r * 71 % 1) * 14; g.moveTo(x - w, y); g.quadraticCurveTo(x, y - 1.6, x + w, y); } }
     g.stroke();
   }
   /* waves breathing against the shore */
-  if (z > 0.8 && S.snow < 0.6) { const Q = Ground.shore; for (let b = 0; b < 3; b++) { g.strokeStyle = 'rgba(240,252,250,' + (0.42 - b * 0.13) + ')'; g.lineWidth = 1.3 - b * 0.25; g.beginPath(); for (let i = 0; i < Q.length; i += 5) { const x = Q[i], y = Q[i + 1]; if (!vis(x, y, 10)) continue; const p = (t * 0.22 + Q[i + 4] * 0.5 + b / 3) % 1; if (((p * 3) | 0) !== b) continue; const dx = Q[i + 2], dy = Q[i + 3], o = 7 - p * 13, l = 7.5, cx = x + dx * o, cy = y + dy * o; g.moveTo(cx - dy * l, cy + dx * l); g.quadraticCurveTo(cx - dx * 2.4, cy - dy * 2.4, cx + dy * l, cy - dx * l); } g.stroke(); } }
+  if (!chip && z > 0.8 && S.snow < 0.6) { const Q = Ground.shore; for (let b = 0; b < 3; b++) { g.strokeStyle = 'rgba(240,252,250,' + (0.42 - b * 0.13) + ')'; g.lineWidth = 1.3 - b * 0.25; g.beginPath(); for (let i = 0; i < Q.length; i += 5) { const x = Q[i], y = Q[i + 1]; if (!vis(x, y, 10)) continue; const p = (t * 0.22 + Q[i + 4] * 0.5 + b / 3) % 1; if (((p * 3) | 0) !== b) continue; const dx = Q[i + 2], dy = Q[i + 3], o = 7 - p * 13, l = 7.5, cx = x + dx * o, cy = y + dy * o; g.moveTo(cx - dy * l, cy + dx * l); g.quadraticCurveTo(cx - dx * 2.4, cy - dy * 2.4, cx + dy * l, cy - dx * l); } g.stroke(); } }
   /* grass tufts & little flowers, only when close enough to read */
   if (z > 1.25) {
     const T = Ground.tufts, sb = seasonBlend(S.yearFrac()), lf = palAt('leaf2', sb), seas = S.seasonIdx(); g.globalAlpha = clamp01((z - 1.25) * 2) * (1 - S.snow * 0.8); g.strokeStyle = rgb([lf[0] * 0.8, lf[1] * 0.84, lf[2] * 0.8]); g.lineWidth = 0.9; g.beginPath();
@@ -5810,15 +5865,16 @@ function drawScene(t, dt) {
 
   /* shadows: one path, stretched away from a low sun */
   const df = clamp01(((S.time % DAY) / DAY) / S.dayLen()), damp = App.speed >= 30 ? 0.15 : 1, low = Sky.night > 0.6 ? 0 : Math.pow(Math.abs(df - 0.5) * 2, 2.2) * 2.1 * damp, sd = df < 0.5 ? -1 : 1;
-  g.fillStyle = 'rgba(14,22,30,' + (0.25 - low * 0.035) + ')'; g.beginPath();
+  if (!chip) { g.fillStyle = 'rgba(14,22,30,' + (0.25 - low * 0.035) + ')'; g.beginPath();
   for (const q of list) { const o = q.o; let x = o.x, y = o.y, rx = 0, h = 1; if (q.k === 5) { x = o[V].x; y = o[V].y; rx = bodySize(o, now) * 0.72; h = 1.1; } else if (q.k === 2) { rx = o.k === 'tree' ? 11 * o.s : o.k === 'rock' ? 8 * o.s : 0; h = o.k === 'tree' ? 1.6 : 0.6; } else if (q.k === 3) { rx = o.k === 'berry' ? 7 : 4; h = 0.7; } else if (q.k === 1) { rx = o.k === 'hut' ? 18 : o.k === 'fire' ? 0 : 9; h = o.k === 'totem' ? 2 : 0.9; } else if (q.k === 6) { x = o[V].x; y = o[V].y; rx = 15; } else if (q.k === 7) { x = o[V].x; y = o[V].y; rx = 19 * o.size; } else if (q.k === 10) rx = 0; if (o.held) rx = 0; if (rx) { const L = rx * low * h, X = x + 2 + sd * L; g.moveTo(X + rx + L, y + 1); g.ellipse(X, y + 1 + L * 0.12, rx + L, rx * 0.36, 0, 0, TAU); } }
-  g.fill();
+  g.fill(); }
 
   /* still water gives things back upside down */
   if (z > 0.8 && S.snow < 0.5) { for (const q of list) { const o = q.o; if (q.k > 2 || q.k === 9) continue; const x = o.x, y = o.y; if (S.tileAt(x, y + 13) > T_SHALLOW) continue; g.save(); g.translate(x + Math.sin(t * 1.8 + y) * 0.7, y + 2); g.scale(1, -0.62); g.globalAlpha = 0.2; if (q.k === 1) { if (o.k !== 'fire') { const c_ = S.clans[o.clan], sp = structSprite(o, c_ ? c_.hue : 30, 0, o.clan % 4); g.drawImage(sp.cv, -24, -54, 48, 60); } } else if (o.k === 'tree') { const sp = treeSprite(o.sp, o.cv, yb, 0); g.drawImage(sp.cv, -20 * o.s, -50 * o.s, 40 * o.s, 52 * o.s); } g.restore(); } g.globalAlpha = 1; }
   Air.contact(g, now, z);
   const O = S.observer, lights = Coven.light(t, []), wind = S.weather.wind * (0.4 + S.weather.inten);
-  for (const q of list) {
+  if (chip) { GPU.begin(t, z); GPU.scene(t, dt, z, now, yb, snowB, small, wind, lights, O, sd, low, App.speed >= 30); GPU.lamps = lights.filter(l => l[2] > 100 && l[4] > 0.4); }
+  else for (const q of list) {
     const o = q.o;
     if (q.k === 2) {
       const sn = snowB; let sp, w, h; if (o.k === 'tree') { sp = treeSprite(o.sp, o.cv, yb, sn); w = 40 * o.s; h = 52 * o.s; } else if (o.k === 'rock') { sp = rockSprite(o.sp, sn); w = 26 * o.s; h = 22 * o.s; } else { sp = reedSprite(o.sp, yb); w = 18 * o.s; h = 26 * o.s; }
@@ -5829,7 +5885,7 @@ function drawScene(t, dt) {
       const lv = o.f < 0.99 ? 0 : Math.min(4, Math.floor(o.f)); if (small && lv === 0) continue; const sp = plantSprite(o.k, lv, yb, snowB && o.k === 'berry' ? 1 : 0), s = o.k === 'berry' ? 0.94 : 0.84, k = o.k === 'gift' ? 1 + Math.sin(t * 3) * 0.05 : 1; g.drawImage(sp.cv, o.x - 13 * s * k, o.y - 23 * s * k, 26 * s * k, 26 * s * k);
       if (o.k === 'gift') lights.push([o.x, o.y - 6, 70, '#ffd27a', 0.8]); else if (o.k === 'cap' && lv > 0 && z > 0.6) lights.push([o.x, o.y - 8, 20, '#6fc4dd', 0.4]);
     } else if (q.k === 8) drawSite(g, o, t, lights);
-    else if (q.k === 9) { const sp = sprite('nestrim', 48, 60, g => { g.lineWidth = 2.1; for (let i = 0; i < 7; i++) { g.strokeStyle = ['#8d7a4c', '#b5a069', '#6f6a45'][i % 3]; g.beginPath(); g.ellipse(24, 51.4 + (i % 3) * 0.9, 11.4 - (i % 2) * 0.8, 5, 0, 0.12 + i * 0.05, Math.PI - 0.12 - (i % 3) * 0.08); g.stroke(); } }); g.drawImage(sp.cv, o.x - 24, o.y - 54, 48, 60); }
+    else if (q.k === 9) { const sp = nestRim(); g.drawImage(sp.cv, o.x - 24, o.y - 54, 48, 60); }
     else if (q.k === 1) drawStruct(g, o, t, snowB, lights);
     else if (q.k === 4) Graves.draw(g, o, t, snowB, lights);
     else if (q.k === 10) drawAltar(g, o, t, lights);
@@ -5839,10 +5895,12 @@ function drawScene(t, dt) {
     else if (q.k === 6) drawGloam(g, o, t, lights);
     else { const v = o[V], s = 21 * o.size; g.save(); g.translate(v.x, v.y); g.scale(o.dir, 1); drawBeing(g, o, s, t + o.id); g.restore(); lights.push([v.x, v.y - s * 1.4, (60 + 90 * o.maj) * o.size, hslHex(o.hue, 0.75, 0.68), 0.95 - o.dread * 0.35, 0], [v.x, v.y - s * 1.4, 70 * o.size, hslHex(o.hue, 0.8, 0.72), 0.55, 1]); if (App.being === o.id) { g.strokeStyle = 'rgba(255,226,160,.9)'; g.lineWidth = 1.6 / z; g.beginPath(); g.ellipse(v.x, v.y + 1, s * 1.3, s * 0.5, 0, 0, TAU); g.stroke(); if (o.angel && o.order === 'guard') { const p = S.cById.get(o.oid), px = p ? p.x : o.ox, py = p ? p.y : o.oy; g.setLineDash([6 / z, 5 / z]); g.beginPath(); g.ellipse(px, py, 130, 86, 0, 0, TAU); g.stroke(); g.setLineDash([]); } } }
   }
+  /* from here on, marks and words, on the sheet above everything */
+  if (chip) { g = GPU.octx; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, GPU.ocv.width, GPU.ocv.height); base(); for (const o of S.beings) if (App.being === o.id && o[V]) { const v = o[V], s = 21 * o.size; g.strokeStyle = 'rgba(255,226,160,.9)'; g.lineWidth = 1.6 / z; g.beginPath(); g.ellipse(v.x, v.y + 1, s * 1.3, s * 0.5, 0, 0, TAU); g.stroke(); if (o.order === 'guard') { const p = S.cById.get(o.oid), px = p ? p.x : o.ox, py = p ? p.y : o.oy; g.setLineDash([6 / z, 5 / z]); g.beginPath(); g.ellipse(px, py, 130, 86, 0, 0, TAU); g.stroke(); g.setLineDash([]); } } }
   if (App.sel) { const c = S.cById.get(App.sel); if (c && c[V]) { const v = c[V], r = bodySize(c, now) * 1.05; g.strokeStyle = 'rgba(255,226,160,.9)'; g.lineWidth = 1.5 / z; g.setLineDash([5 / z, 4 / z]); g.lineDashOffset = -t * 8 / z; g.beginPath(); g.ellipse(v.x, v.y + 1, r, r * 0.42, 0, 0, TAU); g.stroke(); g.setLineDash([]); } }
 
   /* cloud shadows drifting over the land */
-  const w = S.weather, cl = w.kind === 'clear' || w.kind === 'heat' ? 0.35 : 0.8; g.globalAlpha = 0.13 * cl; const cd = disc('#0a1626'); for (let i = 0; i < 7; i++) { const r = 280 + h01(i, 5) * 260, x = ((h01(i, 1) * WPX + t * (9 + i * 2) * (w.wind >= 0 ? 1 : -1)) % (WPX + 900) + WPX + 900) % (WPX + 900) - 450, y = h01(i, 2) * WPY; g.drawImage(cd, x - r, y - r * 0.6, r * 2, r * 1.2); } g.globalAlpha = 1;
+  const w = S.weather, cl = w.kind === 'clear' || w.kind === 'heat' ? 0.35 : 0.8; g.globalAlpha = 0.13 * cl; const cd = disc('#0a1626'); for (let i = 0; i < 7; i++) { const r = 280 + h01(i, 5) * 260, x = ((h01(i, 1) * WPX + t * (9 + i * 2) * (w.wind >= 0 ? 1 : -1)) % (WPX + 900) + WPX + 900) % (WPX + 900) - 450, y = h01(i, 2) * WPY; if (chip) GPU.soft(x, y, r * 1.15, r * 0.69, [0.03, 0.08, 0.14, 1], 0.13 * cl); else g.drawImage(cd, x - r, y - r * 0.6, r * 2, r * 1.2); } g.globalAlpha = 1;
 
   drawParticles(g, dt, z, false); Graves.rising(g, dt, t);
 
@@ -5851,13 +5909,13 @@ function drawScene(t, dt) {
   const nk = clamp01(Sky.night * 1.5 + 0.06);
   if (Mouse.glow > 0.02) lights.push([Mouse.wx, Mouse.wy, 150, '#bcd2ff', 0.42 * Mouse.glow]);
   for (const l of lights) { const r = l[2] * z * ls, x = (l[0] * z + ox) * ls, y = (l[1] * z + oy) * ls; L.globalAlpha = Math.min(1, l[4] * nk); L.drawImage(disc(l[3]), x - r, y - r, r * 2, r * 2); }
-  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(LCV, 0, 0, W, H);
+  { const f = chip ? CTX : g; f.setTransform(DPR, 0, 0, DPR, 0, 0); f.globalAlpha = 1; f.globalCompositeOperation = 'multiply'; f.drawImage(LCV, 0, 0, W, H); f.globalCompositeOperation = 'source-over'; }
   g.globalCompositeOperation = 'lighter'; base();
-  if (Sky.night > 0.1) for (const l of lights) if (l[2] < 90 && l[5]) { g.globalAlpha = Math.min(0.42, l[4] * Sky.night * 0.5); const r = l[2] * 0.42; g.drawImage(disc(l[3]), l[0] - r, l[1] - r, r * 2, r * 2); }
+  if (Sky.night > 0.1) for (const l of lights) if (l[2] < 90 && l[5]) { const r = l[2] * 0.42, a = Math.min(0.42, l[4] * Sky.night * 0.5); if (chip) { GPU.soft(l[0], l[1], r, r, cssCol(l[3]), a * 1.1, 1); continue; } g.globalAlpha = a; g.drawImage(disc(l[3]), l[0] - r, l[1] - r, r * 2, r * 2); }
   Air.light(g, t, z, vis, vx0, vy0, vx1, vy1);
   /* fireflies on warm nights */
   if (Sky.night > 0.35 && S.seasonIdx() < 3 && S.snow < 0.1 && z > 0.5) { const d = disc('#e6f28a'); for (let i = 0; i < 90; i++) { const x = (h01(i, 11) * WPX + Math.sin(t * 0.3 + i) * 40), y = (h01(i, 12) * WPY + Math.cos(t * 0.37 + i * 2) * 26); if (!vis(x, y, 0) || S.tileAt(x, y) < T_MEADOW) continue; g.globalAlpha = Math.max(0, Math.sin(t * 1.7 + i * 1.9)) * Sky.night; g.drawImage(d, x - 5, y - 5, 10, 10); } }
-  g.globalAlpha = 1; drawParticles(g, dt, z, true); g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1; drawParticles(g, dt, z, true); g.globalCompositeOperation = 'source-over'; if (chip) GPU.finish(t, z, ox, oy, sd, low);
 
   /* ---- the glass ---- */
   const rr = 46; g.fillStyle = '#0d1516'; g.beginPath(); g.rect(vx0 - 600, vy0 - 600, vx1 - vx0 + 1200, vy1 - vy0 + 1200); g.roundRect(0, 0, WPX, WPY, rr); g.fill('evenodd');
@@ -5940,7 +5998,7 @@ function drawParticles(g, dt, z, glow) {
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i], isG = p.k === 'glow' || p.k === 'spark' || p.k === 'bolt' || p.k === 'ring' || p.k === 'pillar' || p.k === 'beam'; if (isG !== glow) continue;
     p.t += dt; if (p.t >= p.l) { if (p.k === 'shot') War.land(p); else if (p.k === 'stone' && p.w) burst(p.tx, p.ty, 4, ['#cfd3d6', '#9c8a72'], 26, { l: 0.4 }); else if (p.k === 'stone') { cracks.push({ x: toScrX(p.tx), y: toScrY(p.ty), t: 0, s: (Math.random() * 1e5) | 0 }); Snd.blip(1900, 0.05, 'triangle', 0.2); } parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
-    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; const a = 1 - p.t / p.l; g.globalAlpha = Math.min(1, a * 1.5);
+    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; const a = 1 - p.t / p.l; if (GPU.on) { if (p.k === 'glow') { const r = p.s * 2.4; GPU.soft(p.x, p.y, r, r, cssCol(p.c), Math.min(1, a * 1.5), 1); continue; } if (p.k === 'smoke') { GPU.soft(p.x, p.y, p.s * (1 + p.t) * 1.5, p.s * (1 + p.t) * 1.2, cssCol(p.c), a * 0.5); continue; } if (!p.k) { GPU.dot(p.x, p.y, p.s * 0.62, p.s * 0.5, cssCol(p.c), Math.min(1, a * 1.5)); continue; } } g.globalAlpha = Math.min(1, a * 1.5);
     if (p.k === 'glow') { const r = p.s * 2.4; g.drawImage(disc(p.c), p.x - r, p.y - r, r * 2, r * 2); }
     else if (p.k === 'spark') { const s = p.s * (1.5 + Math.sin(p.t * 12) * 0.3) * Math.min(1, a * 1.6), q = s * 0.2; g.globalAlpha = a; g.fillStyle = p.c; g.beginPath(); g.moveTo(p.x, p.y - s); g.lineTo(p.x + q, p.y - q); g.lineTo(p.x + s, p.y); g.lineTo(p.x + q, p.y + q); g.lineTo(p.x, p.y + s); g.lineTo(p.x - q, p.y + q); g.lineTo(p.x - s, p.y); g.lineTo(p.x - q, p.y - q); g.closePath(); g.fill(); }
     else if (p.k === 'ring') { g.strokeStyle = p.c; g.lineWidth = 1.4; g.beginPath(); g.ellipse(p.x, p.y, p.s + p.t * 26, (p.s + p.t * 26) * 0.55, 0, 0, TAU); g.stroke(); }
@@ -6396,6 +6454,195 @@ Sim.prototype.catchLantern = function (c) { c.joy = 1; c.grief = 0; c.lonely = 0
 }
 
 /* =====================================================================
+   Section 7j: the graphics chip. Everything that stands up in the world
+   is a small picture, and a graphics chip can place tens of thousands of
+   small pictures at once if it is asked in one breath. So the ground stays
+   on the first sheet of glass, everything standing goes on a second one
+   painted by the chip, and words and marks go on a third. Shadows are the
+   true outline of whatever casts them, and edges catch the light from
+   whichever way it comes. If the chip will not play, the old way of
+   painting is still here, whole, and takes over.
+   ===================================================================== */
+const GPU_VS = `#version 300 es
+precision highp float; layout(location=0) in vec2 q; layout(location=1) in vec4 m0; layout(location=2) in vec2 m1; layout(location=3) in vec4 uv; layout(location=4) in vec4 col; layout(location=5) in vec4 ex;
+uniform vec4 cam; uniform vec2 res; out vec2 vq; out vec2 vuv; out vec4 vc; flat out vec4 vx; out vec2 vs;
+void main(){ vec2 w = vec2(m1.x + m0.x*q.x + m0.z*q.y, m1.y + m0.y*q.x + m0.w*q.y); vec2 s = w*cam.z + cam.xy; vq = q; vuv = mix(uv.xy, uv.zw, q); vc = col; vx = ex; vs = s/res; gl_Position = vec4(s.x/res.x*2.0-1.0, 1.0-s.y/res.y*2.0, 0.0, 1.0); }`;
+const GPU_FS = `#version 300 es
+precision highp float; precision highp sampler2DArray; in vec2 vq; in vec2 vuv; in vec4 vc; flat in vec4 vx; in vec2 vs; out vec4 o;
+uniform sampler2DArray uS; uniform sampler2D uC; uniform sampler2D uL; uniform float t; uniform vec4 sun; uniform vec2 texS; uniform vec2 texC; uniform float fx; uniform float night;
+float A(vec2 u, bool c){ return c ? texture(uC, u).a : texture(uS, vec3(u, vx.y)).a; }
+void main(){ int k = int(vx.x + 0.5);
+  if (k < 2) { bool c = k == 1; vec4 p = c ? texture(uC, vuv) : texture(uS, vec3(vuv, vx.y)); if (p.a < 0.004) discard; vec3 L = texture(uL, vs).rgb; vec3 r = p.rgb * vc.rgb * L;
+    if (fx > 0.5 && vx.z > 0.0) { vec2 e = (c ? texC : texS) * vx.z; vec2 g = vec2(A(vuv - vec2(e.x, 0.0), c) - A(vuv + vec2(e.x, 0.0), c), A(vuv - vec2(0.0, e.y), c) - A(vuv + vec2(0.0, e.y), c)); g = -g; if (vx.w < 0.0) g.x = -g.x;
+      vec2 d = vec2(0.012, 0.0); vec3 lx = texture(uL, vs + d.xy).rgb - texture(uL, vs - d.xy).rgb, ly = texture(uL, vs + d.yx).rgb - texture(uL, vs - d.yx).rgb; vec3 w3 = vec3(0.4, 0.4, 0.2); vec2 gd = vec2(dot(lx, w3), dot(ly, w3)); float gs = length(gd);
+      if (gs > 0.004) r += L * max(0.0, dot(-g, gd / gs)) * min(1.0, gs * 5.0) * 0.42 * p.a * vec3(1.0, 0.82, 0.6);
+      r += sun.w * max(0.0, dot(-g, sun.xy)) * p.a * L * vec3(1.0, 0.9, 0.7); r *= 1.0 + sun.z * (vq.x - 0.5) * 0.22; }
+    o = vec4(r, p.a) * vc.a; return; }
+  if (k == 2) { float d = length(vq * 2.0 - 1.0), w = fwidth(d) + 0.001, a = (1.0 - smoothstep(1.0 - w, 1.0, d)) * vc.a; vec3 L = vx.y > 0.5 ? vec3(1.0) : texture(uL, vs).rgb; o = vec4(vc.rgb * L * a, a); return; }
+  if (k == 3) { float d = length(vq * 2.0 - 1.0), a = max(0.0, 1.0 - d); a = a * a * (0.6 + 0.4 * a) * vc.a; o = vec4(vc.rgb * a, vx.y > 0.5 ? 0.0 : a); return; }
+  if (k == 4) { vec2 p = vec2(vq.x * 2.0 - 1.0, 1.0 - vq.y); float s = vx.z; p.x += sin(p.y * 5.0 - t * 7.0 + s) * 0.16 * p.y + sin(p.y * 11.0 - t * 13.0 + s * 2.0) * 0.06 * p.y; float w = 0.62 * pow(max(0.0, 1.0 - p.y), 0.62) * (0.55 + 0.75 * sqrt(max(0.0, p.y)) * (1.0 - p.y) + 0.28); float d = abs(p.x) / max(w, 0.001), h = p.y + 0.12 * sin(t * 9.0 + s * 3.0);
+    if (d > 1.0 || p.y < 0.02) discard; vec3 c0 = vx.y > 0.5 ? vec3(0.35, 0.18, 0.72) : vec3(0.94, 0.36, 0.14), c1 = vx.y > 0.5 ? vec3(0.65, 0.44, 1.0) : vec3(1.0, 0.66, 0.24), c2 = vx.y > 0.5 ? vec3(0.93, 0.88, 1.0) : vec3(1.0, 0.95, 0.74); float i = d + h * 0.62; vec3 c = mix(c2, c1, smoothstep(0.22, 0.5, i)); c = mix(c, c0, smoothstep(0.62, 0.98, i)); float a = (1.0 - smoothstep(0.82, 1.0, d)) * smoothstep(0.02, 0.1, p.y) * vc.a; o = vec4(c * a, a); return; }
+  if (k == 5 || k == 6) { float a = (k == 6 ? texture(uC, vuv).a : texture(uS, vec3(vuv, vx.y), 1.2).a) * vc.a; o = vec4(0.0, 0.0, 0.0, a); return; }
+  o = vec4(vc.rgb * vc.a, vc.a); }`;
+const WATER_VS = `#version 300 es
+precision highp float; layout(location=0) in vec2 q; uniform vec4 cam; uniform vec2 res; out vec2 w; out vec2 vs; void main(){ vs = q; vec2 s = q * res; w = (s - cam.xy) / cam.z; gl_Position = vec4(q.x*2.0-1.0, 1.0-q.y*2.0, 0.0, 1.0); }`;
+const WATER_FS = `#version 300 es
+precision highp float; in vec2 w; in vec2 vs; out vec4 o; uniform sampler2D uM; uniform sampler2D uL; uniform vec2 world; uniform float t; uniform float snow; uniform float zoom; uniform vec2 wind; uniform float day;
+float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+void main(){ if (w.x < 0.0 || w.y < 0.0 || w.x > world.x || w.y > world.y) discard; vec4 m = texture(uM, w / world); vec3 L = texture(uL, vs).rgb; vec3 r = vec3(0.0);
+  if (m.r > 0.02) { float d = m.r, ice = 1.0 - smoothstep(0.35, 0.7, snow); vec2 p = w * 0.03; vec2 q = p + vec2(n(p * 1.7 + t * 0.12), n(p * 1.7 + 9.0 - t * 0.1)) * 0.9; float a = n(q * 1.9 + t * 0.16), b = n(q * 2.1 - t * 0.13 + 4.0); float c = pow(1.0 - abs(a - b), 9.0);
+    r += vec3(0.62, 0.86, 0.84) * c * 0.22 * smoothstep(0.1, 0.5, d) * ice; float edge = smoothstep(0.04, 0.2, d) * (1.0 - smoothstep(0.2, 0.62, d)); float wave = sin(d * 21.0 - t * 1.25 + n(w * 0.04) * 5.0); r += vec3(0.95, 1.0, 0.98) * smoothstep(0.72, 1.0, wave) * edge * (0.16 + 0.34 * n(w * 0.11 + t * 0.2)) * ice;
+    vec2 g = w * 0.075 + vec2(t * 0.24, t * 0.07); float s = n(g * 2.6) * n(g * 4.3 + 7.0); r += vec3(1.0, 0.98, 0.9) * smoothstep(0.56, 0.75, s) * 0.5 * day * smoothstep(0.35, 0.8, d) * ice; }
+  if (m.g > 0.05 && zoom > 0.7) { vec2 p = w * 0.0052 - wind * t; float b = n(p) * 0.6 + n(p * 2.7 + 3.0) * 0.4; float g = smoothstep(0.52, 0.72, b) * m.g; r += vec3(0.55, 0.6, 0.3) * g * 0.085 * (0.35 + day) * (1.0 - snow); }
+  o = vec4(r * L, 0.0); }`;
+const cssCol = (() => { const M = new Map(); return s => { let v = M.get(s); if (v) return v; if (M.size > 4000) M.clear(); let r = 0, g = 0, b = 0, a = 1; if (s[0] === '#') { const n = s.length < 6 ? [1, 2, 3, 4].map(i => s[i] ? parseInt(s[i] + s[i], 16) : 255) : [1, 3, 5, 7].map(i => i < s.length ? parseInt(s.slice(i, i + 2), 16) : 255); [r, g, b] = n; a = n[3] / 255; } else { const p = (s.match(/-?[\d.]+/g) || [0, 0, 0]).map(Number); if (p.length > 3) a = p[3]; if (s[0] === 'h') { const h = ((p[0] % 360) + 360) % 360, S1 = p[1] / 100, l = p[2] / 100, k = S1 * Math.min(l, 1 - l), f = n => { const q = (n + h / 30) % 12; return 255 * (l - k * Math.max(-1, Math.min(q - 3, 9 - q, 1))); }; r = f(0); g = f(8); b = f(4); } else { r = p[0]; g = p[1]; b = p[2]; } } v = [r / 255, g / 255, b / 255, a]; M.set(s, v); return v; }; })();
+const NOT_HERE = { gpu: 1 };                     // thrown by the stand-in below when it is asked for something only a real canvas can do
+const GPU = {
+  on: false, mode: 'auto', cv: null, gl: null, ocv: null, octx: null, fx: 1, why: '',
+  N: 21, cap: 4096, buf: null, n: 0, A: 2048, LAYERS: 4, C: 2048,
+  init() {
+    if (!this.ocv) { const mk = id => { const c = document.createElement('canvas'); c.id = id; c.className = 'sheet'; CV.insertAdjacentElement('afterend', c); return c; }; this.ocv = mk('over'); this.octx = this.ocv.getContext('2d'); this.cv = mk('chip'); this.cv.addEventListener('webglcontextlost', e => { e.preventDefault(); this.on = false; this.why = 'lost'; this.built = false; this.show(); }); this.cv.addEventListener('webglcontextrestored', () => { this.gl = null; this.start(); }); this.scr = mkCanvas(512, 512); this.sg = this.scr.getContext('2d', { willReadFrequently: true }); this.tiny = mkCanvas(1, 1); }
+    this.start();
+  },
+  show() { for (const c of [this.cv, this.ocv]) if (c) c.style.display = this.on ? 'block' : 'none'; App.fit = true; },
+  start() {
+    this.on = false; this.why = ''; if (this.mode === 'plain') { this.why = 'chosen'; this.show(); return; } if (this.mode === 'auto' && this.slow_) { this.why = 'slow'; this.show(); return; }
+    try { const gl = this.gl || (this.gl = this.cv.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: this.mode === 'auto' })); if (!gl) { this.why = 'none'; this.show(); return; }
+      /* a computer without a working chip will pretend to have one, very slowly. The old way is quicker there */
+      if (this.mode === 'auto') { const x = gl.getExtension('WEBGL_debug_renderer_info'), nm = String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nm)) { this.why = 'soft'; this.show(); return; } }
+      if (this.built) { this.on = true; this.show(); return; }
+      const sh = (t, s) => { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(q)); return q; }, prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const q = gl.getActiveUniform(p, i).name; u[q] = gl.getUniformLocation(p, q); } return { p, u }; };
+      this.P = prog(GPU_VS, GPU_FS); this.Q = prog(WATER_VS, WATER_FS); const max = gl.getParameter(gl.MAX_TEXTURE_SIZE), small = Math.min(screen.width, screen.height) < 700; this.C = max >= 4096 && !small ? 4096 : 2048; this.LAYERS = small ? 3 : 4;
+      this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao); const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      this.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); this.buf = new Float32Array(this.cap * 18); gl.bufferData(gl.ARRAY_BUFFER, this.buf.byteLength, gl.DYNAMIC_DRAW); for (let i = 1; i < 6; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); }
+      const tex = (t, f) => { const q = gl.createTexture(); gl.bindTexture(t, q); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, f); return q; };
+      gl.activeTexture(gl.TEXTURE0); this.tS = tex(gl.TEXTURE_2D_ARRAY, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAX_LEVEL, 4); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 5, gl.RGBA8, this.A, this.A, this.LAYERS);
+      gl.activeTexture(gl.TEXTURE1); this.tC = tex(gl.TEXTURE_2D, gl.LINEAR); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, this.C, this.C); gl.activeTexture(gl.TEXTURE2); this.tL = tex(gl.TEXTURE_2D, gl.LINEAR); gl.activeTexture(gl.TEXTURE3); this.tM = tex(gl.TEXTURE_2D, gl.LINEAR);
+      if (gl.getError()) throw new Error('memory'); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.sheets(); this.cells(); this.mask = ''; this.on = this.built = true;
+    } catch (e) { this.on = false; this.why = String(e.message || e); } this.show();
+  },
+  /* what it is really doing, in words */
+  say() { return this.on ? 'The graphics chip is doing the drawing.' : { chosen: 'Drawing the simple way, as you asked.', slow: 'The graphics chip was too slow here, so it is drawing the simple way.', soft: 'This browser has no graphics chip to use, so it is drawing the simple way.', none: 'This browser will not share its graphics chip, so it is drawing the simple way.', lost: 'The browser took the graphics chip back. It should return in a moment.' }[this.why] || 'The graphics chip did not start, so it is drawing the simple way.'; },
+  /* give up what is seen least first: soft edges of light, then sharpness, and only then the chip itself */
+  ease() { if (this.fx) { this.fx = 0; return true; } if (App.quality > 0.7) { App.quality -= 0.15; App.fit = true; return true; } if (this.mode === 'auto') { this.slow_ = 1; this.fx = 1; App.quality = 1; this.start(); return true; } return false; },
+  size() { for (const c of [this.cv, this.ocv]) if (c) { c.width = CV.width; c.height = CV.height; c.style.width = W + 'px'; c.style.height = H + 'px'; } },
+  /* ---------- pictures that never change: packed on a few big sheets, sized down ahead of time for when the camera is far away ---------- */
+  sheets() { this.at = new WeakMap(); this.sx = this.sy = this.sh = this.sl = 0; this.dirtyS = false; },
+  pic(cv) {
+    let e = this.at.get(cv); if (e) return e; const gl = this.gl, w = cv.width, h = cv.height, pad = 16; if (!w || w > this.A - pad || h > this.A - pad) return null; if (this.sx + w + pad > this.A) { this.sx = 0; this.sy += this.sh; this.sh = 0; } if (this.sy + h + pad > this.A) { this.sl++; this.sx = this.sy = this.sh = 0; } if (this.sl >= this.LAYERS) { this.sheets(); this.cut = true; }
+    if (this.sx === 0 && this.sy === 0) { gl.activeTexture(gl.TEXTURE0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, this.sl, this.A, this.A, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(this.A * this.A * 4)); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); }
+    const x = this.sx + 8, y = this.sy + 8, A = this.A; gl.activeTexture(gl.TEXTURE0); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, x, y, this.sl, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv); this.sx += w + pad; this.sh = Math.max(this.sh, h + pad); e = [x / A, y / A, (x + w) / A, (y + h) / A, this.sl]; this.at.set(cv, e); this.dirtyS = true; return e;
+  },
+  /* ---------- pictures that move: painted small, a few at a time, and kept until they need it again ---------- */
+  cells() { this.PG = 512; const n = (this.C / this.PG) ** 2; this.pages = []; for (let i = 0; i < n; i++) this.pages.push({ w: 0, h: 0, n: 0, free: [] }); this.cel = new Map(); this.frame_ = 0; },
+  cell(w, h) {
+    w = Math.min(512, Math.ceil(w / 16) * 16); h = Math.min(512, Math.ceil(h / 16) * 16); let e = -1; for (let i = 0; i < this.pages.length; i++) { const p = this.pages[i]; if (p.w === w && p.h === h && p.free.length) return this.take(i); if (e < 0 && !p.n) e = i; }
+    if (e < 0) { /* let go of whatever has not been seen for longest */ const L = [...this.cel.values()].sort((a, b) => a.seen - b.seen); for (const c of L) { if (c.seen >= this.frame_ - 1) break; this.drop(c); const p = this.pages[c.pg]; if (!p.n) { e = c.pg; break; } if (p.w === w && p.h === h) return this.take(c.pg); } } if (e < 0) return null;
+    const p = this.pages[e]; p.w = w; p.h = h; p.free = []; const cx = Math.floor(512 / w), cy = Math.floor(512 / h); for (let i = cx * cy - 1; i >= 0; i--) p.free.push(i); return this.take(e);
+  },
+  take(i) { const p = this.pages[i], k = p.free.pop(), cx = Math.floor(512 / p.w), pc = this.C / 512; p.n++; return { pg: i, k, w: p.w, h: p.h, x: (i % pc) * 512 + (k % cx) * p.w, y: ((i / pc) | 0) * 512 + ((k / cx) | 0) * p.h }; },
+  drop(c) { const p = this.pages[c.pg]; p.n--; p.free.push(c.k); this.cel.delete(c.key); if (!p.n) { p.w = p.h = 0; p.free = []; } },
+  /* paint o into its cell if it is due. box: how far it reaches left, up, right and down of its own foot */
+  shot(key, x, y, box, every, sig, draw) {
+    const now = this.now, want = this.scale; let c = this.cel.get(key); const bw = box[0] + box[2], bh = box[1] + box[3], s = Math.min(want, 508 / bw, 508 / bh); let due = !c || c.sig !== sig || (c.s !== s) || now - c.t > every; if (c && due && this.spent > this.budget && !(c.sig !== sig && this.spent < this.budget * 1.6)) due = false;
+    if (due) { const t0 = performance.now(); if (c && (c.s !== s || c.bw !== bw || c.bh !== bh)) { this.drop(c); c = null; } if (!c) { const q = this.cell(bw * s + 4, bh * s + 4); if (!q) return null; c = q; c.key = key; c.s = s; c.bw = bw; c.bh = bh; this.cel.set(key, c); }
+      const g = this.sg, gl = this.gl; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.setLineDash([]); g.clearRect(0, 0, c.w, c.h); g.save(); g.beginPath(); g.rect(0, 0, c.w, c.h); g.clip(); g.setTransform(s, 0, 0, s, 2 + (box[0] - x) * s, 2 + (box[1] - y) * s); c.L = []; draw(g, c.L); g.restore(); for (const l of c.L) { l[0] -= x; l[1] -= y; }
+      gl.activeTexture(gl.TEXTURE1); gl.texSubImage2D(gl.TEXTURE_2D, 0, c.x, c.y, c.w, c.h, gl.RGBA, gl.UNSIGNED_BYTE, g.getImageData ? this.part_(c.w, c.h) : this.scr); c.t = now; c.sig = sig; this.spent += performance.now() - t0; this.painted++; }
+    c.seen = this.frame_; return c;
+  },
+  /* only the corner that was painted. A sheet of exactly that size is the one form every browser takes */
+  part_(w, h) { const k = w * 1000 + h, M = this.parts_ || (this.parts_ = new Map()); let q = M.get(k); if (!q) { if (M.size > 40) M.clear(); const c = mkCanvas(w, h); q = [c, c.getContext('2d', { willReadFrequently: true })]; M.set(k, q); } q[1].clearRect(0, 0, w, h); q[1].drawImage(this.scr, 0, 0, w, h, 0, 0, w, h); return q[0]; },
+  /* ---------- the list handed over at the end ---------- */
+  put(a, b, c, d, x, y, u0, v0, u1, v1, r, g, bl, al, k, e1, e2, e3) {
+    if (this.n * 18 + 18 > this.buf.length) { const q = new Float32Array(this.buf.length * 2); q.set(this.buf); this.buf = q; } const B = this.buf; let i = this.n++ * 18; B[i++] = a; B[i++] = b; B[i++] = c; B[i++] = d; B[i++] = x; B[i++] = y; B[i++] = u0; B[i++] = v0; B[i++] = u1; B[i++] = v1; B[i++] = r; B[i++] = g; B[i++] = bl; B[i++] = al; B[i++] = k; B[i++] = e1; B[i++] = e2; B[i] = e3;
+  },
+  /* a finished picture, its top left at x,y before M is applied */
+  img(cv, x, y, w, h, al, M, rim) { const e = this.pic(cv); if (!e) return; if (M) this.put(M[0] * w, M[1] * w, M[2] * h, M[3] * h, M[4] + M[0] * x + M[2] * y, M[5] + M[1] * x + M[3] * y, e[0], e[1], e[2], e[3], 1, 1, 1, al, 0, e[4], rim === undefined ? 3 : rim, M[0] < 0 ? -1 : 1); else this.put(w, 0, 0, h, x, y, e[0], e[1], e[2], e[3], 1, 1, 1, al, 0, e[4], rim === undefined ? 3 : rim, 1); },
+  dot(x, y, rx, ry, c, al, lit) { this.put(rx * 2, 0, 0, ry * 2, x - rx, y - ry, 0, 0, 1, 1, c[0], c[1], c[2], c[3] * al, 2, lit ? 1 : 0, 0, 0); },
+  soft(x, y, rx, ry, c, al, add) { this.put(rx * 2, 0, 0, ry * 2, x - rx, y - ry, 0, 0, 1, 1, c[0], c[1], c[2], al, 3, add ? 1 : 0, 0, 0); },
+  flame(x, y, w, h, seed, fel, al) { this.put(w * 2, 0, 0, h, x - w, y - h, 0, 0, 1, 1, 1, 1, 1, al === undefined ? 1 : al, 4, fel ? 1 : 0, seed, 0); },
+  cellAt(c, x, y, box, al) { const C = this.C, s = c.s, w = c.w / s, h = c.h / s; this.put(w, 0, 0, h, x - box[0] - 2 / s, y - box[1] - 2 / s, c.x / C, c.y / C, (c.x + c.w) / C, (c.y + c.h) / C, 1, 1, 1, al, 1, 0, 2, 1); },
+  /* the outline of whatever was put at i, laid along the ground away from the light */
+  shade(i, yb, sx, sy, al) { const B = this.buf, j = i * 18, a = B[j], b = B[j + 1], c = B[j + 2], d = B[j + 3], x = B[j + 4], y = B[j + 5], k = B[j + 14]; if (k > 1.5) return; this.sha.push(a - sx * b, -sy * b, c - sx * d, -sy * d, x + sx * (yb - y), yb + sy * (yb - y), B[j + 6], B[j + 7], B[j + 8], B[j + 9], 0, 0, 0, al, k > 0.5 ? 6 : 5, B[j + 15], 0, 0); },
+  /* the dark place right under something */
+  foot(x, y, r, al) { this.sha.push(r * 2, 0, 0, r * 0.66, x - r, y - r * 0.33, 0, 0, 1, 1, 0, 0, 0, al, 3, 0, 0, 0); },
+  sha: [],
+  begin(t, z) { this.now = t; this.n = 0; this.sha.length = 0; this.spent = 0; this.painted = 0; this.frame_++; const L = [1.2, 1.8, 2.7, 4, 6, 9, 12], w = z * DPR; let s = L[L.length - 1]; for (const q of L) if (q >= w * 0.92) { s = q; break; } this.scale = s; this.budget = App.speed > 10 ? 3 : 5; }
+};
+/* ---------- a stand-in for a canvas. It can place pictures and dots, which is most of what most things need, and says so if it is asked for more ---------- */
+const Stand = {
+  m: [1, 0, 0, 1, 0, 0], st: [], a: 1, f: '#000', P: [], hard: false,
+  reset() { this.m = [1, 0, 0, 1, 0, 0]; this.st.length = 0; this.a = 1; this.P.length = 0; this.hard = false; },
+  save() { this.st.push([this.m, this.a, this.f]); }, restore() { const q = this.st.pop(); if (q) { this.m = q[0]; this.a = q[1]; this.f = q[2]; } },
+  transform(a, b, c, d, e, f) { const m = this.m; this.m = [m[0] * a + m[2] * b, m[1] * a + m[3] * b, m[0] * c + m[2] * d, m[1] * c + m[3] * d, m[0] * e + m[2] * f + m[4], m[1] * e + m[3] * f + m[5]]; },
+  translate(x, y) { this.transform(1, 0, 0, 1, x, y); }, scale(x, y) { this.transform(x, 0, 0, y, 0, 0); }, rotate(r) { const c = Math.cos(r), s = Math.sin(r); this.transform(c, s, -s, c, 0, 0); },
+  drawImage(cv, ...q) { if (q.length === 8) throw NOT_HERE; GPU.img(cv, q[0], q[1], q.length > 2 ? q[2] : cv.width, q.length > 2 ? q[3] : cv.height, this.a, this.m); },
+  beginPath() { this.P.length = 0; this.hard = false; }, ellipse(x, y, rx, ry, r, a0, a1) { if (r || Math.abs(a1 - a0) < 6.28) this.hard = true; else this.P.push([x, y, rx, ry]); }, arc(x, y, r, a0, a1) { if (Math.abs(a1 - a0) < 6.28) this.hard = true; else this.P.push([x, y, r, r]); },
+  moveTo() { this.hard = true; }, lineTo() { this.hard = true; }, quadraticCurveTo() { this.hard = true; }, bezierCurveTo() { this.hard = true; }, rect() { this.hard = true; }, roundRect() { this.hard = true; }, closePath() {},
+  fill() { if (this.hard || typeof this.f !== 'string') throw NOT_HERE; const c = cssCol(this.f), m = this.m; for (const q of this.P) GPU.put(m[0] * q[2] * 2, m[1] * q[2] * 2, m[2] * q[3] * 2, m[3] * q[3] * 2, m[4] + m[0] * (q[0] - q[2]) + m[2] * (q[1] - q[3]), m[5] + m[1] * (q[0] - q[2]) + m[3] * (q[1] - q[3]), 0, 0, 1, 1, c[0], c[1], c[2], c[3] * this.a, 2, 0, 0, 0); },
+  stroke() { throw NOT_HERE; }, fillRect() { throw NOT_HERE; }, strokeRect() { throw NOT_HERE; }, clip() { throw NOT_HERE; }, setLineDash() {}, fillText() { throw NOT_HERE; }, strokeText() { throw NOT_HERE; }, createLinearGradient() { throw NOT_HERE; }, createRadialGradient() { throw NOT_HERE; }, setTransform() { throw NOT_HERE; },
+  get globalAlpha() { return this.a; }, set globalAlpha(v) { this.a = v; }, get fillStyle() { return this.f; }, set fillStyle(v) { this.f = v; }, strokeStyle: '', lineWidth: 1, lineCap: '', lineJoin: '', set globalCompositeOperation(v) { if (v !== 'source-over') throw NOT_HERE; }, get globalCompositeOperation() { return 'source-over'; }
+};
+Object.assign(GPU, {
+  hardT: new WeakMap(),
+  /* try the quick way. If the thing turns out to need a real canvas, take back what was put down and paint it into a cell instead */
+  thing(key, o, x, y, box, every, sig, lights, draw) {
+    const h = this.hardT.get(o); if (h === undefined || (h && this.now - h > 7)) { const n0 = this.n, l0 = lights.length; try { Stand.reset(); draw(Stand, lights); this.hardT.set(o, 0); return n0; } catch (e) { if (e !== NOT_HERE) throw e; this.n = n0; lights.length = l0; this.hardT.set(o, this.now); } } else if (h === 0) { const n0 = this.n, l0 = lights.length; try { Stand.reset(); draw(Stand, lights); return n0; } catch (e) { if (e !== NOT_HERE) throw e; this.n = n0; lights.length = l0; this.hardT.set(o, this.now); } }
+    const c = this.shot(key, x, y, box, every, sig, draw); if (!c) return -1; for (const l of c.L) lights.push([l[0] + x, l[1] + y].concat(l.slice(2))); const n0 = this.n; this.cellAt(c, x, y, box, 1); return n0;
+  },
+  /* everything standing, back to front */
+  scene(t, dt, z, now, yb, snowB, small, wind, lights, O, sunX, low, far) {
+    const night = Sky.night, shA = 0.4 * (1 - clamp01((night - 0.35) * 2.2)) * (1 - 0.35 * S.weather.inten), sx = sunX * (0.22 + low * 0.5), sy = 0.2, day = shA > 0.02 && !far, lamps = this.lamps || [], fire = night > 0.3 && z > 1.1, wob = z > 0.9;
+    for (const q of list) {
+      const o = q.o; if (q.k === 2) {
+        let sp, w, h; if (o.k === 'tree') { sp = treeSprite(o.sp, o.cv, yb, snowB); w = 40 * o.s; h = 52 * o.s; } else if (o.k === 'rock') { sp = rockSprite(o.sp, snowB); w = 26 * o.s; h = 22 * o.s; } else { sp = reedSprite(o.sp, yb); w = 18 * o.s; h = 26 * o.s; } let a = 1; if (o.k === 'tree') { const tg = o.hid === 2 ? 0.16 : o.hid ? 0.3 : 1; o.f += (tg - o.f) * Math.min(1, dt * 6); o.hid = 0; a = o.f; }
+        const i = this.n; if (o.k !== 'rock' && wob) { const s = Math.sin(t * 1.1 + o.x * 0.03) * 0.022 + wind * 0.035; TM[2] = -s; TM[4] = o.x; TM[5] = o.y; this.img(sp.cv, -w / 2, -h + 2, w, h, a, TM); } else this.img(sp.cv, o.x - w / 2, o.y - h + 2, w, h, a); if (this.n > i && o.k !== 'reed') { if (day) this.shade(i, o.y, sx, sy, shA * Math.max(0.45, a)); if (wob) this.foot(o.x, o.y + 0.5, (o.k === 'tree' ? 11 : 15) * o.s, 0.5 * a); }
+      } else if (q.k === 3) {
+        const lv = o.f < 0.99 ? 0 : Math.min(4, Math.floor(o.f)); if (small && lv === 0) continue; const sp = plantSprite(o.k, lv, yb, snowB && o.k === 'berry' ? 1 : 0), s = o.k === 'berry' ? 0.94 : 0.84, k = o.k === 'gift' ? 1 + Math.sin(t * 3) * 0.05 : 1, i = this.n; this.img(sp.cv, o.x - 13 * s * k, o.y - 23 * s * k, 26 * s * k, 26 * s * k, 1, null, 2); if (this.n > i && o.k === 'berry') { if (day) this.shade(i, o.y, sx * 0.8, sy, shA * 0.8); if (wob) this.foot(o.x, o.y + 0.5, 11, 0.42); } if (o.k === 'gift') lights.push([o.x, o.y - 6, 70, '#ffd27a', 0.8]); else if (o.k === 'cap' && lv > 0 && z > 0.6) lights.push([o.x, o.y - 8, 20, '#6fc4dd', 0.4]);
+      } else if (q.k === 1) this.struct(o, t, z, snowB, lights, day, sx, sy, shA);
+      else if (q.k === 5) this.person(o, t, dt, z, now, O, lights, day, sx, sy, shA, fire ? lamps : null);
+      else if (q.k === 9) this.img(nestRim().cv, o.x - 24, o.y - 54, 48, 60, 1);
+      else if (q.k === 4) { const i = this.thing('b' + o.id, o, o.x, o.y, [46, 60, 46, 26], 0.5, o.st + '|' + snowB + (Cam.z > 0.8 ? 1 : 0) + (Graves.sel === o.id ? 's' : ''), lights, (g, L) => Graves.draw(g, o, t, snowB, L)); if (i >= 0 && day) this.shade(i, o.y + 4, sx * 0.7, sy, shA * 0.7); }
+      else if (q.k === 11) { const i = this.thing('r' + (o.id || o.x + '_' + o.y), o, o.x, o.y, [56, 78, 56, 40], 2, '' + snowB, lights, g => Ruins.draw(g, o, t, snowB)); if (i >= 0 && day) this.shade(i, o.y, sx, sy, shA * 0.8); }
+      else if (q.k === 12) { if (o.fk === 'q') { const s = 21 * QUARRY[o.q.kd].size; const i = this.thing('quarry', o.q, o.x, o.y, [s * 2.9, s * 3.6, s * 2.9, s * 1.1], 0.03, o.q.dir + '|' + (o.q.hp > 0), lights, (g, L) => Arena.prop(g, o, t, L)); if (i >= 0 && day) this.shade(i, o.y, sx, sy, shA); } else this.thing('p' + (o.fk || '') + o.i, o.fk ? this.key('f' + o.i) : this.key('t' + o.i), o.x, o.y, [18, 62, 34, 10], 0.07, (o.fk ? o.n : (o.cl ? o.cl.id : -1)) + '', lights, (g, L) => Arena.prop(g, o, t, L)); }
+      else if (q.k === 8) this.thing('s' + o.x, o, o.x, o.y, [64, 74, 64, 46], 0.08, '', lights, (g, L) => drawSite(g, o, t, L));
+      else if (q.k === 10) { const i = this.thing('altar', o, o.x, o.y, [72, 70, 72, 34], 0.04, '', lights, (g, L) => drawAltar(g, o, t, L)); if (i >= 0 && day) this.shade(i, o.y + 6, sx, sy, shA * 0.8); }
+      else if (q.k === 6) { const v = o[V], r = 48 * (GLOAMS[o.v || 0].r || 1), b = [r, r * 1.35, r, r * 0.5], i = this.thing('g' + o.id, o, v.x, v.y, b, 0.045, (o.tx >= o.x) + '', lights, (g, L) => drawGloam(g, o, t, L)); if (i >= 0 && day) this.shade(i, v.y + 1, sx, sy, shA); }
+      else if (q.k === 7) { const v = o[V], s = 21 * o.size, i = this.thing('a' + o.id, o, v.x, v.y, [s * 3.1, s * 3.9, s * 3.1, s * 1.1], 0.03, o.dir + '|' + o.act, lights, g => { g.save(); g.translate(v.x, v.y); g.scale(o.dir, 1); drawBeing(g, o, s, t + o.id); g.restore(); }); lights.push([v.x, v.y - s * 1.4, (60 + 90 * o.maj) * o.size, hslHex(o.hue, 0.75, 0.68), 0.95 - o.dread * 0.35, 0], [v.x, v.y - s * 1.4, 70 * o.size, hslHex(o.hue, 0.8, 0.72), 0.55, 1]); if (i >= 0 && day) this.shade(i, v.y + 1, sx, sy, shA); }
+    }
+  },
+  kk: {}, key(k) { return this.kk[k] || (this.kk[k] = {}); },
+  struct(o, t, z, snowB, lights, day, sx, sy, shA) {
+    const i = this.n; if (!o.burn && (o.k === 'fire' || (o.k === 'hearth' && o.prog >= 1))) {
+      if (o.k === 'hearth') { this.img(structSprite(o, 20, 0).cv, o.x - 24, o.y - 54, 48, 60, 1); if (day) this.shade(i, o.y, sx, sy, shA); } else { this.dot(o.x, o.y, 6, 2.6, [0.17, 0.14, 0.13, 1], 1); this.dot(o.x, o.y - 3, 2.8, 4.6, [0.23, 0.17, 0.15, 1], 1); }
+      if (o.fuel > 0) { const k = 0.62 + Math.min(1, o.fuel) * 0.55, fel = o.k === 'hearth' && S.clans[o.clan] && S.clans[o.clan].fel; this.flame(o.x, o.y + 1, 8.6 * k, 21 * k, o.id % 17, fel, 1); this.flame(o.x + 2.4 * k, o.y + 1, 5 * k, 14 * k, o.id % 17 + 4, fel, 0.9); const fl = 0.9 + Math.sin(t * 13 + o.id) * 0.07; lights.push([o.x, o.y - 8, 150 * k, fel ? '#8b57ee' : '#ffa050', fl], [o.x, o.y - 8, 60, fel ? '#c4a4ff' : '#ffd08a', 0.7 * fl, 1]); if (Math.random() < 0.05 && App.speed <= 10 && !App.paused) part({ x: o.x, y: o.y - 14, vy: -20, vx: (Math.random() - 0.5) * 9 + S.weather.wind * 8, c: '#ffb45e', s: 1.3, l: 1.5, k: 'glow' }); } return;
+    }
+    const n = this.thing('h' + o.id, o, o.x, o.y, [34, 78, 38, 14], o.burn ? 0.05 : 0.09, '', lights, (g, L) => drawStruct(g, o, t, snowB, L)); if (n >= 0 && z > 0.9 && o.prog >= 0.5 && (o.k === 'hut' || o.k === 'totem' || o.k === 'cache')) this.foot(o.x, o.y + 0.5, o.k === 'hut' ? 27 : 15, 0.55); if (n >= 0 && day && o.prog >= 0.3 && o.k !== 'nest') this.shade(n, o.y, sx, sy, shA * (o.k === 'wall' ? 0.7 : 1));
+  },
+  person(c, t, dt, z, now, O, lights, day, sx, sy, shA, lamps) {
+    const v = c[V], sz = bodySize(c, now), close = sz * z > 21, asleep = c.a === 'sleep' && c.ph === 1, busy = v.mv > 0.4 || BUSY_A[c.a] || c.a === 'rite' || c.a === 'build' || c.a === 'craft' || c.a === 'play', flag = War.bear && War.bear.has(c.id), box = flag ? [sz * 2.1 + 14, Math.max(52, sz * 3.5), sz * 2.1 + 14, sz * 0.9] : c.holy || c.hex || c.curse || c.load || c.carry ? [sz * 1.9, sz * 3.3, sz * 1.9, sz * 0.9] : [sz * 1.7, sz * 3, sz * 1.7, sz * 0.8];
+    let bob = 0, c_ = null; const mv0 = v.mv;
+    if (close) c_ = this.shot('c' + c.id, v.x, v.y, box, asleep ? 0.2 : busy ? 0.034 : 0.075, c.a + c.ph + c.face + (flag ? 'f' : '') + (v.thr ? 't' : ''), (g, L) => drawCreature(g, c, t, dt, z, now, O, L));
+    else { bob = v.mv > 0.45 && !asleep ? Math.abs(Math.sin((t + v.wob) * 9.5)) * sz * 0.1 : 0; c_ = this.shot('c' + c.id, v.x, v.y, box, c.hex || c.holy ? 0.25 : 1.1 + (c.id % 10) * 0.1, (asleep ? 1 : 0) + '|' + c.face + (c.mis ? 'w' : '') + (c.carry ? 'c' : '') + (c.load || 0) + c.clan + (flag ? 'f' : '') + (c.gm ? 'g' : '') + (c.hp < 0.45 ? 'i' : ''), (g, L) => { v.mv = 0; try { drawCreature(g, c, t, dt, z, now, O, L); } finally { v.mv = mv0; } }); }
+    if (!c_) return; for (const l of c_.L) lights.push([l[0] + v.x, l[1] + v.y].concat(l.slice(2))); const i = this.n; this.cellAt(c_, v.x, v.y - bob, box, 1); if (c.held) return; const hut = asleep && c.home && c_.L.length === 0; if (hut) return;
+    if (z > 0.9) this.foot(v.x, v.y + 0.8, sz * 0.95, 0.5); if (day) this.shade(i, v.y + 1, sx, sy, shA); if (lamps) { let b = null, bs = 0; for (const l of lamps) { const dx = v.x - l[0], dy = v.y - l[1], d = Math.hypot(dx, dy); if (d < 9 || d > 150) continue; const s = l[4] * (1 - d / 150); if (s > bs) { bs = s; b = [dx / d, dy / d]; } } if (b) this.shade(i, v.y + 1, b[0] * 1.05, b[1] * 0.95, Math.min(0.42, bs * 0.7) * clamp01((Sky.night - 0.3) * 3)); }
+  },
+  /* where the water is, and where the grass is */
+  land() { const k = S.rid + '|' + S.terrainRev + '|' + WW + '|' + S.flood; if (k === this.mask) return; this.mask = k; const D = new Uint8Array(WW * WH * 4), T = S.type; for (let i = 0; i < WW * WH; i++) { D[i * 4] = T[i] <= T_DEEP ? 255 : T[i] === T_SHALLOW ? 150 : 0; D[i * 4 + 1] = T[i] === T_MEADOW ? 255 : T[i] === T_FOREST ? 110 : T[i] === T_SCRUB ? 130 : 0; D[i * 4 + 3] = 255; } const gl = this.gl; gl.activeTexture(gl.TEXTURE3); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, WW, WH, 0, gl.RGBA, gl.UNSIGNED_BYTE, D); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); },
+  finish(t, z, ox, oy, sunX, low) {
+    const gl = this.gl, nS = this.sha.length / 18; this.land(); gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, LCV); if (this.dirtyS) { gl.activeTexture(gl.TEXTURE0); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); this.dirtyS = false; }
+    gl.viewport(0, 0, this.cv.width, this.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(this.vao); const day = clamp01(1 - Sky.night * 2);
+    if (z > 0.35) { const u = this.Q.u; gl.useProgram(this.Q.p); gl.uniform4f(u.cam, ox, oy, z, 0); gl.uniform2f(u.res, W, H); gl.uniform2f(u.world, WPX, WPY); gl.uniform1f(u.t, t % 5000); gl.uniform1f(u.snow, S.snow); gl.uniform1f(u.zoom, z); gl.uniform2f(u.wind, 0.05 + S.weather.wind * 0.1, 0.014); gl.uniform1f(u.day, day * (1 - 0.8 * S.weather.inten * (S.weather.kind === 'clear' || S.weather.kind === 'heat' ? 0 : 1))); gl.uniform1i(u.uM, 3); gl.uniform1i(u.uL, 2); for (let i = 1; i < 6; i++) gl.disableVertexAttribArray(i); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); for (let i = 1; i < 6; i++) gl.enableVertexAttribArray(i); }
+    const u = this.P.u; gl.useProgram(this.P.p); gl.uniform4f(u.cam, ox, oy, z, 0); gl.uniform2f(u.res, W, H); gl.uniform1i(u.uS, 0); gl.uniform1i(u.uC, 1); gl.uniform1i(u.uL, 2); gl.uniform1f(u.t, t % 5000); gl.uniform1f(u.fx, z > 0.75 ? this.fx : 0); gl.uniform1f(u.night, Sky.night); gl.uniform2f(u.texS, 1 / this.A, 1 / this.A); gl.uniform2f(u.texC, 1 / this.C, 1 / this.C); const sl = Math.hypot(sunX * (0.4 + low), 0.7); gl.uniform4f(u.sun, -sunX * (0.4 + low) / sl, -0.7 / sl, -sunX * day, day * (0.16 + low * 0.2) * (1 - 0.7 * S.weather.inten));
+    const all = nS + this.n, F = this.fb && this.fb.length >= all * 18 ? this.fb : (this.fb = new Float32Array(Math.ceil(all * 1.4) * 18 + 1800)); F.set(this.sha, 0); F.set(this.buf.subarray(0, this.n * 18), nS * 18); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.bufferData(gl.ARRAY_BUFFER, F.subarray(0, all * 18), gl.DYNAMIC_DRAW);
+    const at = off => { const st = 72; gl.vertexAttribPointer(1, 4, gl.FLOAT, false, st, off); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, st, off + 16); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, st, off + 24); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, st, off + 40); gl.vertexAttribPointer(5, 4, gl.FLOAT, false, st, off + 56); };
+    if (nS) { gl.blendEquation(gl.MAX); at(0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nS); gl.blendEquation(gl.FUNC_ADD); } if (this.n) { at(nS * 72); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.n); }
+  }
+});
+const TM = [1, 0, 0, 1, 0, 0];
+
+/* =====================================================================
    Section 8: procedural audio. Nothing is sampled. Voices come from genes, and
    birdsong from the seed of the world.
    ===================================================================== */
@@ -6563,9 +6810,9 @@ const ICON = {
 const svg = (n, s) => '<svg viewBox="0 0 24 24" width="' + (s || 20) + '" height="' + (s || 20) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>';
 const DISASTERS = [['smite', 'Lightning', 'Strike one point'], ['meteor', 'Sky-stone', 'Craters the ground'], ['blight', 'Blight', 'Withers plants around a point'], ['gloams', 'Gloams', 'One of every kind, wherever you point'], ['storm', 'Storm', 'Everywhere, half a day'], ['flood', 'Flood', 'The low ground drowns'], ['frost', 'Killing frost', 'A day and a half of deep cold']];
 const AIMED = { smite: 1, meteor: 1, blight: 1, gloams: 1 };
-const KIND_LABEL = { origin: 'Origin', birth: 'Life', death: 'Death', kin: 'Kin', build: 'Building', discovery: 'Discovery', lost: 'Lost', language: 'Language', rite: 'Rite', clan: 'Clans', feud: 'Feud', peace: 'Peace', famine: 'Famine', danger: 'Danger', land: 'The land', will: 'Will', watcher: 'The Watcher', divine: 'Miracle', disaster: 'Disaster', weather: 'Weather', milestone: 'Milestone', ruin: 'Ruin', shadow: 'The dark', games: 'The Games' };
-const KIND_COL = { origin: '#ffd98a', birth: '#ffcf8a', milestone: '#ffcf8a', death: '#a8b3b5', kin: '#f3b8c4', build: '#d8b98a', discovery: '#9fe3ff', lost: '#8e9ba6', language: '#c3b4f5', rite: '#c3b4f5', clan: '#9ed8a8', feud: '#f08a74', peace: '#9ed8a8', famine: '#f08a74', danger: '#c9f27d', land: '#8fd3b0', will: '#c3b4f5', watcher: '#ffd98a', divine: '#fff1c4', disaster: '#f08a74', weather: '#9dbccb', ruin: '#8e9ba6', shadow: '#b58cf0', games: '#ffd05a' };
-const FILTERS = [['all', 'All', null], ['watcher', 'You', ['watcher', 'divine', 'disaster']], ['ideas', 'Ideas', ['discovery', 'lost', 'language', 'rite', 'build']], ['clans', 'Clans', ['clan', 'feud', 'peace', 'ruin', 'will', 'games']], ['life', 'Life & death', ['birth', 'death', 'kin', 'famine', 'danger', 'milestone', 'origin']], ['dark', 'Dark', ['shadow']], ['land', 'Land', ['land', 'weather']]];
+const KIND_LABEL = { dream: 'Dreams', origin: 'Origin', birth: 'Life', death: 'Death', kin: 'Kin', build: 'Building', discovery: 'Discovery', lost: 'Lost', language: 'Language', rite: 'Rite', clan: 'Clans', feud: 'Feud', peace: 'Peace', famine: 'Famine', danger: 'Danger', land: 'The land', will: 'Will', watcher: 'The Watcher', divine: 'Miracle', disaster: 'Disaster', weather: 'Weather', milestone: 'Milestone', ruin: 'Ruin', shadow: 'The dark', games: 'The Games' };
+const KIND_COL = { dream: '#ffb3d1', origin: '#ffd98a', birth: '#ffcf8a', milestone: '#ffcf8a', death: '#a8b3b5', kin: '#f3b8c4', build: '#d8b98a', discovery: '#9fe3ff', lost: '#8e9ba6', language: '#c3b4f5', rite: '#c3b4f5', clan: '#9ed8a8', feud: '#f08a74', peace: '#9ed8a8', famine: '#f08a74', danger: '#c9f27d', land: '#8fd3b0', will: '#c3b4f5', watcher: '#ffd98a', divine: '#fff1c4', disaster: '#f08a74', weather: '#9dbccb', ruin: '#8e9ba6', shadow: '#b58cf0', games: '#ffd05a' };
+const FILTERS = [['all', 'All', null], ['watcher', 'You', ['watcher', 'divine', 'disaster']], ['ideas', 'Ideas', ['discovery', 'lost', 'language', 'rite', 'build']], ['clans', 'Clans', ['clan', 'feud', 'peace', 'ruin', 'will', 'games']], ['life', 'Life & death', ['birth', 'death', 'kin', 'dream', 'famine', 'danger', 'milestone', 'origin']], ['dark', 'Dark', ['shadow']], ['land', 'Land', ['land', 'weather']]];
 const plantName = k => k === 'berry' ? 'emberberries' : k === 'root' ? 'mudroot' : k === 'cap' ? 'frostcaps' : k === 'gift' ? 'sky-fruit' : 'food';
 const ago = t => { const d = (S.time - t) / DAY; return d < 0.08 ? 'just now' : d < 1 ? 'today' : d < 2 ? 'yesterday' : Math.floor(d) + ' days ago'; };
 
@@ -6575,7 +6822,7 @@ function memText(c, m) {
   switch (m.k) {
     case 'ruin': { const q = m.n.split('|'), f = q[1] === 'field'; return f ? 'I found old spears in the grass, where ' + q[0].charAt(0).toLowerCase() + q[0].slice(1) + ' fought.' : q[3] === '1' ? 'I went back to what is left of our old place.' : 'I sat in what is left of the ' + q[0] + '. Someone lived here once.'; }
     case 'games': { const q = m.n.split('|'), o = ordinal(+q[1]); return q[0] === 'race' ? 'I won the ' + o + ' Long Race. My legs shook for two days.' : q[0] === 'won' ? 'I won the ' + o + ' Games. I can still hear them shouting.' : q[0] === 'lost' ? who + ' beat me at the ' + o + ' Games, in front of everyone.' : 'I was there for the ' + o + ' Games. I shouted until my voice went.'; } case 'heir': { const q = m.n.split('|'); return q[0] + ' was ' + q[1] + '’s. It is mine to look after now.'; } case 'dread': { const q = m.n.split('|'); return 'I was there when ' + q[0] + ' fell.' + (q[1] ? ' ' + q[1] + ' struck the last blow.' : ''); }
-    case 'captive': return 'The ' + m.n + ' took me from my home.'; case 'home': return 'I got home to the ' + m.n + '.'; case 'stayed': return 'They said I could go. I stayed with the ' + m.n + '.'; case 'takenin': return 'The ' + m.n + ' opened the door to me.'; case 'trophy': return m.n; case 'lantern': return 'I sent up a light for ' + who + '.';
+    case 'captive': return 'The ' + m.n + ' took me from my home.'; case 'home': return 'I got home to the ' + m.n + '.'; case 'stayed': return 'They said I could go. I stayed with the ' + m.n + '.'; case 'dream': return 'All my life I wanted ' + m.n.replace('they know', 'I know').replace('outlasts them', 'outlasts me').replace('notice them', 'notice me') + '. And then it happened.'; case 'takenin': return 'The ' + m.n + ' opened the door to me.'; case 'trophy': return m.n; case 'lantern': return 'I sent up a light for ' + who + '.';
     case 'buried': return 'I dug the place where ' + m.n + ' is. My hands hurt for days.'; case 'risen': return 'I saw ' + m.n + ' go up. I am not guessing any more.';
     case 'coven': return 'I am not the only one. We are the ' + m.n + '.'; case 'gathering': { const q = m.n.split('|'); return 'The ' + q[0] + ' met, and we were ' + (WORKS[q[1]] || 'together') + '.'; } case 'leftfor': { const q = m.n.split('|'); return 'I left the ' + q[0] + ' in the night. I am one of the ' + q[1] + ' now.'; } case 'hexed': return 'Something offered, and I said yes.'; case 'resisted': return 'Something in the dark offered me everything. I went home.'; case 'cursed': return 'I woke cold, and it has not left me.'; case 'drained': return 'I lost days while I slept. I do not know where they went.'; case 'castout': return 'The ' + m.n + ' turned me out.'; case 'blamed': return 'The ' + m.n + ' said it was me. It was not me.'; case 'purged': return m.n === 'sky' ? 'The sky took the dark out of me. It did not ask.' : 'I put it down. I am not going back for it.'; case 'sawhex': return 'I saw what ' + who + ' does at night.'; case 'tempted': return 'The sky offered me something terrible, and I said no.';
     case 'altar': return 'The sky showed me where its altar stands.'; case 'refused': return 'I walked to the altar and asked. The Watcher said no.'; case 'answered': return m.n ? 'I stood at the altar and the Watcher answered me: “' + m.n + '”' : 'I stood at the altar and the Watcher heard me.'; case 'lifted': return m.v > 0 ? 'The sky picked me up. I saw everything at once.' : 'The sky picked me up. I could not find the ground.'; case 'carried': return 'I was carried here from ' + m.n + '. The air is different.'; case 'reshaped': return 'I woke up ' + m.n + '. I remember being otherwise.'; case 'taken': return 'The sky took ' + who + ' and did not bring them back.';
@@ -6600,7 +6847,8 @@ const ACT_LABEL = { idle: 'Rest here', explore: 'Explore', forage: 'Search for f
 
 const UI = {
   /* somebody who is not from here, or is not here by choice, or was brought up to hate someone */
-  placeLine(c) { const o = []; if (c.cap) o.push('A captive of the ' + esc(S.clanName(c.clan)) + ', taken from the ' + esc(c.cap.n) + ' ' + ago(c.cap.t)); else if (c.tk) o.push('Taken in by the ' + esc(S.clanName(c.clan)) + (c.tk.from ? ', once of the ' + esc(c.tk.from) : '')); if (c.gr && c.gr.s > 0.15) o.push(c.gr.of === 'our ground' ? 'Wants back the ground the ' + esc(c.gr.n) + ' took' : (c.gr.g ? 'Was raised to hate the ' : 'Will not forgive the ') + esc(c.gr.n) + ', who killed ' + esc(c.gr.of)); return o.length ? '<p class="dim" style="margin:4px 0 0">' + o.join('.<br>') + '.</p>' : ''; },
+  dreamLine(c, d) { const go = d.k === 'far' || d.k === 'grave', on = c.mig && c.mig.dm === 1; return '<p class="dream">Dreams of ' + esc(S.dreamSay(d, 3)) + (d.of ? ', which ' + esc(d.of) + ' never managed' : '') + '.' + (on ? ' On the way there now.' : go && !c.mig && !c.cap && !c.held ? ' <button class="lk" data-act="dreamgo">Let them go</button>' : '') + '</p>'; },
+  placeLine(c) { const o = []; if (c.cap) o.push('A captive of the ' + esc(S.clanName(c.clan)) + ', taken from the ' + esc(c.cap.n) + ' ' + ago(c.cap.t)); else if (c.tk) o.push('Taken in by the ' + esc(S.clanName(c.clan)) + (c.tk.from ? ', once of the ' + esc(c.tk.from) : '')); if (c.gr && c.gr.s > 0.15) o.push(c.gr.of === 'our ground' ? 'Wants back the ground the ' + esc(c.gr.n) + ' took' : (c.gr.g ? 'Was raised to hate the ' : 'Will not forgive the ') + esc(c.gr.n) + ', who killed ' + esc(c.gr.of)); const d = c.dm; return (o.length ? '<p class="dim" style="margin:4px 0 0">' + o.join('.<br>') + '.</p>' : '') + (d ? this.dreamLine(c, d) : '') + (c.dn && c.dn.length ? '<p class="dim" style="margin:4px 0 0">' + c.dn.map(q => cap(esc(q.s))).join('.<br>') + '.</p>' : ''); },
   tab: 'who', open: false, filt: 'all', newsQ: [], newsT: 0, last: 0, html: {}, chart: null, table: false,
   init() {
     const rail = [['who', 'Everyone', 'who'], ['folk', 'Peoples', 'folk'], ['chron', 'Chronicle', 'book'], ['cult', 'Culture', 'culture'], ['host', 'Beings', 'host'], ['altar', 'Altar', 'altar'], ['realms', 'Realms', 'realms'], ['graph', 'Graphs', 'chart'], ['world', 'World', 'globe'], ['set', 'Settings', 'gear']];
@@ -6727,13 +6975,13 @@ const UI = {
 
   /* ---------- settings ---------- */
   r_set(first) {
-    if (!first) { this.put('s_mus', !Music.on || !Snd.on ? 'Written on the spot, a new piece each time.' : Music.now ? 'Now playing: “' + Music.now + '”. <button class="lk" data-act="skipmus">Play something else</button>' : 'A pause between pieces. The next one is on its way.'); this.put('s_info', 'Seed ' + S.seed + ' · ' + Math.round(App.fps) + ' fps · ' + S.creatures.length + ' minds' + (App.saved ? ' · saved ' + (Date.now() - App.saved < 60000 ? 'just now' : Math.round((Date.now() - App.saved) / 60000) + ' min ago') : '')); this.put('s_names', (() => { const n = S.lookAlikes(false); return n ? n + ' of the ' + S.creatures.length + ' here have a name very close to someone else’s. Pinned ones keep theirs.' : 'No two Ombri here have names that are easy to mix up.'; })()); this.put('aimind', AI.on() && AI.cfg.minds !== false ? (AI.err ? 'The last attempt failed: ' + esc(AI.err) + '. Trying again more slowly.' : 'About ' + Math.round(3600 / (AI.cfg.every || 60)) + ' thoughts an hour while the world runs. Pausing stops them.') : ''); return; } const a = AI.cfg;
-    $('body').innerHTML = '<h3>World</h3><p class="dim" id="s_info"></p><div class="btns"><button data-act="toRealms">Make or visit another realm</button></div><h3>Save</h3><div class="btns"><button data-act="save">Save</button><button data-act="load">Load last save</button><button data-act="export">Export file</button><button data-act="import">Import file</button></div><p class="dim">The world also saves itself every two minutes and when you leave. Export the ones you love: clearing your browser data erases them.</p><h3>Names</h3><p class="dim" id="s_names"></p><div class="btns"><button data-act="names">Rename the look-alikes</button></div><h3>Sound and motion</h3><label class="line">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="' + Snd.vol + '"></label><label class="line"><span>Background music</span><input type="checkbox" id="mus" ' + (Music.on ? 'checked' : '') + '></label><label class="line">Music volume <input type="range" id="mvol" min="0" max="1" step="0.05" value="' + Music.vol + '"></label><p class="dim" id="s_mus"></p><label class="line"><span>Calm mode: no flashes or shaking</span><input type="checkbox" id="calm" ' + (App.calm ? 'checked' : '') + '></label><label class="line"><span>Slow to 1× when someone reaches the altar</span><input type="checkbox" id="slow" ' + (App.slow !== false ? 'checked' : '') + '></label><label class="line"><span>Mark battles and raids on the world</span><input type="checkbox" id="fights" ' + (App.fights !== false ? 'checked' : '') + '></label><label class="line"><span>Tell me when a battle starts</span><input type="checkbox" id="alarm" ' + (App.alarm !== false ? 'checked' : '') + '></label><h3>How this world works</h3><label class="line"><span>Life goes on while I am away</span><input type="checkbox" id="live" ' + (App.live !== false ? 'checked' : '') + '></label><label class="line"><span>Miracles cost belief in this world</span><input type="checkbox" id="paid" ' + (S.belief.free ? '' : 'checked') + '></label><label class="line"><span>Dark magic can take hold in this world</span><input type="checkbox" id="dark" ' + (S.shadow.off ? '' : 'checked') + '></label><p class="dim">A night away is about ten days to them, and never more than a year. To make them wait for you, pause before you leave.</p><h3>A voice for them (optional)</h3><p class="dim">Connect a language model and you can hold a conversation with one creature. It is told only what that creature really knows, feels and remembers. Off by default; nothing else needs it.</p><label class="line"><span>Use a language model</span><input type="checkbox" id="aion" ' + (a.on ? 'checked' : '') + '></label><div class="chips"><button data-ai="ollama">Ollama, on this computer</button><button data-ai="claude">Claude</button></div><label class="fld">Endpoint<input id="aiurl" value="' + esc(a.url) + '" spellcheck="false"></label><label class="fld">Model<input id="aimodel" value="' + esc(a.model) + '" list="models" placeholder="llama3.2" spellcheck="false"><datalist id="models"></datalist></label><label class="fld">Key, if it needs one<input id="aikey" type="password" value="' + esc(a.key) + '" autocomplete="off"></label><label class="line"><span>Let leaders, holy ones and beings think for themselves</span><input type="checkbox" id="aiminds" ' + (a.minds === false ? '' : 'checked') + '></label><label class="line"><span>One of them thinks every</span><select id="aievery">' + [[30, '30 seconds'], [60, 'minute'], [120, '2 minutes'], [300, '5 minutes']].map(q => '<option value="' + q[0] + '"' + ((a.every || 60) === q[0] ? ' selected' : '') + '>' + q[1] + '</option>').join('') + '</select></label><p class="dim" id="aimind"></p><div class="btns"><button data-act="aitest">Test connection</button></div><p class="dim" id="aistat" role="status">Settings, including the key, stay in this browser. For Ollama, start it with OLLAMA_ORIGINS=* so a local file may reach it.</p><h3>Keys</h3><div class="keys"><span>Space</span>pause<span>1–5</span>speed<span>Drag, WASD</span>pan<span>Wheel, + −</span>zoom<span>Home</span>see everything<span>F</span>follow<span>Q E C B G X</span>tools<span>J</span>next one worth seeing<span>N</span>music<span>K</span>watch it like a film<span>/</span>find by name<span>O P</span>altar, realms<span>R T</span>raise, lower<span>H</span>hide the interface<span>M</span>mute<span>Esc</span>cancel</div><div class="btns"><button data-act="intro">Replay the introduction</button></div>'; this.html = {}; this.render(false);
+    if (!first) { this.put('s_mus', !Music.on || !Snd.on ? 'Written on the spot, a new piece each time.' : Music.now ? 'Now playing: “' + Music.now + '”. <button class="lk" data-act="skipmus">Play something else</button>' : 'A pause between pieces. The next one is on its way.'); this.put('s_draw', GPU.say()); this.put('s_crowd', 'Up to about ' + Math.round(S.cap() / 10) * 10 + ', and the land grows enough food for them. It fills slowly, over many years.' + ((S.crowd || 1) > 1 ? ' A phone or an older tablet may struggle.' : '')); this.put('s_info', 'Seed ' + S.seed + ' · ' + Math.round(App.fps) + ' fps · ' + S.creatures.length + ' minds' + (App.saved ? ' · saved ' + (Date.now() - App.saved < 60000 ? 'just now' : Math.round((Date.now() - App.saved) / 60000) + ' min ago') : '')); this.put('s_names', (() => { const n = S.lookAlikes(false); return n ? n + ' of the ' + S.creatures.length + ' here have a name very close to someone else’s. Pinned ones keep theirs.' : 'No two Ombri here have names that are easy to mix up.'; })()); this.put('aimind', AI.on() && AI.cfg.minds !== false ? (AI.err ? 'The last attempt failed: ' + esc(AI.err) + '. Trying again more slowly.' : 'About ' + Math.round(3600 / (AI.cfg.every || 60)) + ' thoughts an hour while the world runs. Pausing stops them.') : ''); return; } const a = AI.cfg;
+    $('body').innerHTML = '<h3>World</h3><p class="dim" id="s_info"></p><div class="btns"><button data-act="toRealms">Make or visit another realm</button></div><p class="sub">How many can live here</p><div class="chips">' + [[1, 'Usual'], [1.6, 'Busy'], [2.4, 'Teeming']].map(q => '<button data-crowd="' + q[0] + '" class="' + ((S.crowd || 1) === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join('') + '</div><p class="dim" id="s_crowd"></p><h3>Save</h3><div class="btns"><button data-act="save">Save</button><button data-act="load">Load last save</button><button data-act="export">Export file</button><button data-act="import">Import file</button></div><p class="dim">The world also saves itself every two minutes and when you leave. Export the ones you love: clearing your browser data erases them.</p><h3>Names</h3><p class="dim" id="s_names"></p><div class="btns"><button data-act="names">Rename the look-alikes</button></div><h3>Sound and motion</h3><label class="line">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="' + Snd.vol + '"></label><label class="line"><span>Background music</span><input type="checkbox" id="mus" ' + (Music.on ? 'checked' : '') + '></label><label class="line">Music volume <input type="range" id="mvol" min="0" max="1" step="0.05" value="' + Music.vol + '"></label><p class="dim" id="s_mus"></p><p class="sub">Drawing</p><div class="chips">' + [['auto', 'Automatic'], ['chip', 'Graphics chip'], ['plain', 'Simple']].map(q => '<button data-draw="' + q[0] + '" class="' + (GPU.mode === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join('') + '</div><p class="dim" id="s_draw"></p><label class="line"><span>Calm mode: no flashes or shaking</span><input type="checkbox" id="calm" ' + (App.calm ? 'checked' : '') + '></label><label class="line"><span>Slow to 1× when someone reaches the altar</span><input type="checkbox" id="slow" ' + (App.slow !== false ? 'checked' : '') + '></label><label class="line"><span>Mark battles and raids on the world</span><input type="checkbox" id="fights" ' + (App.fights !== false ? 'checked' : '') + '></label><label class="line"><span>Tell me when a battle starts</span><input type="checkbox" id="alarm" ' + (App.alarm !== false ? 'checked' : '') + '></label><h3>How this world works</h3><label class="line"><span>Life goes on while I am away</span><input type="checkbox" id="live" ' + (App.live !== false ? 'checked' : '') + '></label><label class="line"><span>Miracles cost belief in this world</span><input type="checkbox" id="paid" ' + (S.belief.free ? '' : 'checked') + '></label><label class="line"><span>Dark magic can take hold in this world</span><input type="checkbox" id="dark" ' + (S.shadow.off ? '' : 'checked') + '></label><p class="dim">A night away is about ten days to them, and never more than a year. To make them wait for you, pause before you leave.</p><h3>A voice for them (optional)</h3><p class="dim">Connect a language model and you can hold a conversation with one creature. It is told only what that creature really knows, feels and remembers. Off by default; nothing else needs it.</p><label class="line"><span>Use a language model</span><input type="checkbox" id="aion" ' + (a.on ? 'checked' : '') + '></label><div class="chips"><button data-ai="ollama">Ollama, on this computer</button><button data-ai="claude">Claude</button></div><label class="fld">Endpoint<input id="aiurl" value="' + esc(a.url) + '" spellcheck="false"></label><label class="fld">Model<input id="aimodel" value="' + esc(a.model) + '" list="models" placeholder="llama3.2" spellcheck="false"><datalist id="models"></datalist></label><label class="fld">Key, if it needs one<input id="aikey" type="password" value="' + esc(a.key) + '" autocomplete="off"></label><label class="line"><span>Let leaders, holy ones and beings think for themselves</span><input type="checkbox" id="aiminds" ' + (a.minds === false ? '' : 'checked') + '></label><label class="line"><span>One of them thinks every</span><select id="aievery">' + [[30, '30 seconds'], [60, 'minute'], [120, '2 minutes'], [300, '5 minutes']].map(q => '<option value="' + q[0] + '"' + ((a.every || 60) === q[0] ? ' selected' : '') + '>' + q[1] + '</option>').join('') + '</select></label><p class="dim" id="aimind"></p><div class="btns"><button data-act="aitest">Test connection</button></div><p class="dim" id="aistat" role="status">Settings, including the key, stay in this browser. For Ollama, start it with OLLAMA_ORIGINS=* so a local file may reach it.</p><h3>Keys</h3><div class="keys"><span>Space</span>pause<span>1–5</span>speed<span>Drag, WASD</span>pan<span>Wheel, + −</span>zoom<span>Home</span>see everything<span>F</span>follow<span>Q E C B G X</span>tools<span>J</span>next one worth seeing<span>N</span>music<span>K</span>watch it like a film<span>/</span>find by name<span>O P</span>altar, realms<span>R T</span>raise, lower<span>H</span>hide the interface<span>M</span>mute<span>Esc</span>cancel</div><div class="btns"><button data-act="intro">Replay the introduction</button></div>'; this.html = {}; this.render(false);
   },
   change(e) { const id = e.target.id; if (id === 'mus' && e.target.checked !== Music.on) toggleMusic(); if (id === 'calm') { App.calm = e.target.checked; savePrefs(); } if (id === 'fights') { App.fights = e.target.checked; savePrefs(); } if (id === 'alarm') { App.alarm = e.target.checked; savePrefs(); } if (id === 'slow') { App.slow = e.target.checked; savePrefs(); } if (id === 'live') { App.live = e.target.checked; savePrefs(); } if (id === 'dark') { S.shadow.off = e.target.checked ? 0 : 1; } if (id === 'paid') { S.belief.free = e.target.checked ? 0 : 1; this.html = {}; this.last = 0; } if (/^ai/.test(id)) { AI.cfg.on = $('aion').checked; AI.cfg.url = $('aiurl').value.trim().replace(/\/+$/, ''); AI.cfg.model = $('aimodel').value.trim(); AI.cfg.key = $('aikey').value; AI.cfg.minds = $('aiminds').checked; AI.cfg.every = +$('aievery').value; AI.wait = 0; savePrefs(); } },
   click(e) {
-    const b = e.target.closest('button'); if (!b) return; const D = b.dataset; if (D.cl !== undefined) { const c = S.clans[+D.cl]; if (c) { this.clanId = c.id; App.follow = false; if (!c.dead) flyTo(c.x, c.y, clamp(Cam.tz, 1.1, 2.2)); this.show('clan'); } return; } if (D.act === 'toCulture') { this.show('cult'); return; } if (D.size) { this.wsize = D.size; for (const q of $('body').querySelectorAll('[data-size]')) q.classList.toggle('on', q === b); return; } if (D.go) { select(+D.go, true); return; } if (D.xy) { const p = D.xy.split(','); App.follow = false; flyTo(+p[0], +p[1], Math.max(Cam.tz, 1.8)); return; } if (D.f) { this.filt = D.f; this.render(false); return; } if (D.word) { speakWord(D.word); return; } if (D.ai) { const p = { ollama: ['http://localhost:11434/v1', 'llama3.2'], claude: ['https://api.anthropic.com/v1', 'claude-haiku-5-5'] }[D.ai]; $('aiurl').value = p[0]; $('aimodel').value = p[1]; $('aikey').value = ''; $('aion').checked = true; this.change({ target: { id: 'aiurl' } }); $('aistat').textContent = D.ai === 'claude' ? 'Paste a key from platform.claude.com, then test the connection. Each message costs a little, billed to that key.' : 'Start Ollama with OLLAMA_ORIGINS=*, then test the connection.'; return; } if (this.hostClick(D) || this.handClick(D, b)) return;
-    switch (D.act) { case 'follow': App.follow = !App.follow; if (App.follow) Cam.tz = Math.max(Cam.tz, 2.2); this.last = 0; break; case 'save': saveLocal(true); break; case 'load': loadLocal(true); break; case 'export': exportWorld(); break; case 'import': $('file').click(); break; case 'aitest': AI.test(); break; case 'aivoice': AI.think(); break; case 'intro': Intro.start(); break; case 'table': this.table = !this.table; this.html = {}; this.r_graph(true); break; }
+    const b = e.target.closest('button'); if (!b) return; const D = b.dataset; if (D.cl !== undefined) { const c = S.clans[+D.cl]; if (c) { this.clanId = c.id; App.follow = false; if (!c.dead) flyTo(c.x, c.y, clamp(Cam.tz, 1.1, 2.2)); this.show('clan'); } return; } if (D.act === 'toCulture') { this.show('cult'); return; } if (D.size) { this.wsize = D.size; for (const q of $('body').querySelectorAll('[data-size]')) q.classList.toggle('on', q === b); return; } if (D.crowd) { S.crowd = +D.crowd; for (const q of $('body').querySelectorAll('[data-crowd]')) q.classList.toggle('on', q === b); this.html = {}; this.last = 0; return; } if (D.draw) { GPU.mode = D.draw; GPU.slow_ = 0; GPU.fx = 1; App.quality = 1; GPU.start(); savePrefs(); for (const q of $('body').querySelectorAll('[data-draw]')) q.classList.toggle('on', q === b); this.html = {}; this.last = 0; return; } if (D.go) { select(+D.go, true); return; } if (D.xy) { const p = D.xy.split(','); App.follow = false; flyTo(+p[0], +p[1], Math.max(Cam.tz, 1.8)); return; } if (D.f) { this.filt = D.f; this.render(false); return; } if (D.word) { speakWord(D.word); return; } if (D.ai) { const p = { ollama: ['http://localhost:11434/v1', 'llama3.2'], claude: ['https://api.anthropic.com/v1', 'claude-haiku-5-5'] }[D.ai]; $('aiurl').value = p[0]; $('aimodel').value = p[1]; $('aikey').value = ''; $('aion').checked = true; this.change({ target: { id: 'aiurl' } }); $('aistat').textContent = D.ai === 'claude' ? 'Paste a key from platform.claude.com, then test the connection. Each message costs a little, billed to that key.' : 'Start Ollama with OLLAMA_ORIGINS=*, then test the connection.'; return; } if (this.hostClick(D) || this.handClick(D, b)) return;
+    switch (D.act) { case 'dreamgo': { const c = S.alive(App.sel); if (c) { if (S.dreamGo(c, true)) this.toast(c.name + ' is setting out.', 'Go with them', () => { select(c.id, true); App.follow = true; }); else this.toast(c.name + ' cannot leave just now.'); } this.last = 0; break; } case 'follow': App.follow = !App.follow; if (App.follow) Cam.tz = Math.max(Cam.tz, 2.2); this.last = 0; break; case 'save': saveLocal(true); break; case 'load': loadLocal(true); break; case 'export': exportWorld(); break; case 'import': $('file').click(); break; case 'aitest': AI.test(); break; case 'aivoice': AI.think(); break; case 'intro': Intro.start(); break; case 'table': this.table = !this.table; this.html = {}; this.r_graph(true); break; }
   }
 };
 const TRAITS = [['bold', 'Boldness', '#3987e5'], ['soc', 'Sociability', '#199e70'], ['cur', 'Curiosity', '#c98500'], ['agg', 'Fierceness', '#d55181'], ['dev', 'Devotion', '#9085e9']];
@@ -6831,6 +7079,14 @@ const Pack = {
   to(s) { const raw = new TextEncoder().encode(s), b = this.squeeze(raw), n = b.length, L = []; let acc = 0, k = 0, u = new Uint16Array(8192), j = 0; const put = v => { u[j++] = v + 48; if (j === 8192) { L.push(String.fromCharCode.apply(null, u)); j = 0; } }; for (let i = 0; i < n; i++) { acc = acc << 8 | b[i]; k += 8; if (k >= 14) { k -= 14; put(acc >> k & 16383); acc &= (1 << k) - 1; } } if (k) put(acc << 14 - k & 16383); L.push(String.fromCharCode.apply(null, u.subarray(0, j))); return this.MARK + raw.length + '|' + n + '|' + L.join(''); },
   from(s) { if (!s || s.slice(0, 4) !== this.MARK) return s; const a = s.indexOf('|', 4), c = s.indexOf('|', a + 1), n = +s.slice(4, a), m = +s.slice(a + 1, c), b = new Uint8Array(m); let acc = 0, k = 0, p = 0; for (let i = c + 1; i < s.length && p < m; i++) { acc = acc << 14 | s.charCodeAt(i) - 48; k += 14; while (k >= 8 && p < m) { k -= 8; b[p++] = acc >> k & 255; } acc &= (1 << k) - 1; } if (p !== m) throw new Error('torn'); return new TextDecoder().decode(this.loosen(b, n)); }
 };
+/* Squeezing a whole world takes a moment, and a moment is a visible hitch. So the regular save is squeezed on a
+   thread of its own, and the watcher never feels it. If a browser will not give us one, it is done the old way. */
+const Folder = {
+  w: null, no: false, n: 0, L: new Map(),
+  start() { if (this.w || this.no) return !!this.w; try { const u = URL.createObjectURL(new Blob(['const Pack={MARK:' + JSON.stringify(Pack.MARK) + ',' + Pack.squeeze.toString() + ',' + Pack.to.toString() + '};onmessage=e=>{let r=null;try{r=Pack.to(e.data[1])}catch(x){r=null}postMessage([e.data[0],r])};'], { type: 'text/javascript' })); this.w = new Worker(u); this.w.onmessage = e => { const f = this.L.get(e.data[0]); this.L.delete(e.data[0]); if (f) f(e.data[1]); }; this.w.onerror = () => { this.no = true; this.w = null; for (const f of this.L.values()) f(null); this.L.clear(); }; } catch (e) { this.no = true; this.w = null; } return !!this.w; },
+  /* cb gets the small copy, or null if it could not be made */
+  fold(s, cb) { if (!this.start()) return false; const k = ++this.n; this.L.set(k, cb); try { this.w.postMessage([k, s]); return true; } catch (e) { this.L.delete(k); return false; } }
+};
 
 /* =====================================================================
    Section 10: the optional voice, player actions, persistence, main loop
@@ -6917,12 +7173,14 @@ const Tab = {
   claim() { this.lost = false; try { localStorage.setItem(this.K, this.id); } catch (e) { /* storage is closed: nothing to guard */ } },
   check() { if (this.lost) return false; let o = null; try { o = localStorage.getItem(this.K); } catch (e) { return true; } if (!o || o === this.id) return true; this.lost = true; App.paused = true; UI.sync(); UI.toast('Emberglass is open in a newer window, so this one has stopped. Reload to carry on here.'); return false; }
 };
-function savePrefs() { try { localStorage.setItem(PREF, JSON.stringify({ ai: AI.cfg, on: Snd.on, vol: Snd.vol, mus: Music.on, mvol: Music.vol, calm: App.calm, slow: App.slow, live: App.live, folk: App.folk, fights: App.fights, alarm: App.alarm, notes: App.notes, bel: App.bel, shut: UI.shut, seen: Intro.seen })); } catch (e) { /* private mode: preferences last for this visit only */ } }
-function loadPrefs() { try { const p = JSON.parse(localStorage.getItem(PREF) || 'null'); if (p) { Object.assign(AI.cfg, p.ai || {}); Snd.on = p.on !== false; if (typeof p.vol === 'number') Snd.vol = p.vol; Music.on = p.mus !== false; if (typeof p.mvol === 'number') Music.vol = p.mvol; App.calm = !!p.calm; App.slow = p.slow !== false; App.live = p.live !== false; App.folk = !!p.folk; App.fights = p.fights !== false; App.alarm = p.alarm !== false; App.notes = p.notes !== false; App.bel = !!p.bel; UI.shut = p.shut || {}; Intro.seen = !!p.seen; } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) App.calm = true; } catch (e) { /* unreadable preferences fall back to defaults */ } }
+function savePrefs() { try { localStorage.setItem(PREF, JSON.stringify({ ai: AI.cfg, on: Snd.on, vol: Snd.vol, mus: Music.on, mvol: Music.vol, calm: App.calm, slow: App.slow, live: App.live, folk: App.folk, fights: App.fights, alarm: App.alarm, notes: App.notes, bel: App.bel, shut: UI.shut, seen: Intro.seen, draw: GPU.mode })); } catch (e) { /* private mode: preferences last for this visit only */ } }
+function loadPrefs() { try { const p = JSON.parse(localStorage.getItem(PREF) || 'null'); if (p) { Object.assign(AI.cfg, p.ai || {}); Snd.on = p.on !== false; if (typeof p.vol === 'number') Snd.vol = p.vol; Music.on = p.mus !== false; if (typeof p.mvol === 'number') Music.vol = p.mvol; App.calm = !!p.calm; App.slow = p.slow !== false; App.live = p.live !== false; App.folk = !!p.folk; App.fights = p.fights !== false; App.alarm = p.alarm !== false; App.notes = p.notes !== false; App.bel = !!p.bel; if (p.draw === 'chip' || p.draw === 'plain') GPU.mode = p.draw; UI.shut = p.shut || {}; Intro.seen = !!p.seen; } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) App.calm = true; } catch (e) { /* unreadable preferences fall back to defaults */ } }
 /* whether time was stopped belongs to the world, and comes back with it */
 function keepPause() { S.still = (Cinema.on ? Cinema.was.paused : App.paused) ? 1 : 0; }
-function saveLocal(loud) {
-  if (!S || Realms.moving || !Tab.check()) return; keepPause(); S.left = S.still && !Away.on && !Away.open ? 0 : Date.now(); S.sv = Date.now(); const s = JSON.stringify(S.serialize()); let ok = true; try { localStorage.setItem(KEY, Pack.to(s)); } catch (e) { ok = false;   /* full or closed. The copy already there is older, and says so, but it is better than nothing */ }
+function saveLocal(loud, easy) {
+  if (!S || Realms.moving || !Tab.check()) return; keepPause(); S.left = S.still && !Away.on && !Away.open ? 0 : Date.now(); S.sv = Date.now(); const s = JSON.stringify(S.serialize()), at = S.sv, w = S; let ok = true;
+  if (easy && !App.leaving && Folder.fold(s, z => { if (!z || S !== w || S.sv !== at || App.leaving || !Tab.check()) return; try { localStorage.setItem(KEY, z); tight = false; } catch (e) { tight = true; } })) { lastSave = performance.now(); App.saved = Date.now(); Realms.note(); Realms.world(S.rid, s, S.sv); return; }
+  try { localStorage.setItem(KEY, Pack.to(s)); } catch (e) { ok = false;   /* full or closed. The copy already there is older, and says so, but it is better than nothing */ }
   tight = !ok; lastSave = performance.now(); App.saved = Date.now(); Realms.note(); if (App.leaving && ok) return; Realms.world(S.rid, s, S.sv).then(kept => { if (loud) UI.toast(ok || kept ? 'Saved ' + S.land.name + '.' : 'This browser would not store the save. Use Export file instead.'); });
 }
 function loadLocal(loud) { let raw = null; try { raw = Pack.from(localStorage.getItem(KEY)); if (raw) { adopt(Sim.load(JSON.parse(raw))); if (loud) UI.toast('World restored.'); return true; } if (loud) UI.toast('There is no save in this browser yet.'); } catch (e) { if (S) setWorld(S.ww, S.wh); if (loud) UI.toast('That save could not be read.'); } return false; }
@@ -6966,7 +7224,7 @@ function bindInput() {
 /* ---------- main loop: fixed 0.1 s steps, rendered as often as possible ---------- */
 let lastT = 0, slow = 0, effT = 0, effN = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000)); lastT = now; App.fps += (1 / dt - App.fps) * 0.05;
+  requestAnimationFrame(frame); const js_ = performance.now(); const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1000)); lastT = now; App.fps += (1 / dt - App.fps) * 0.05;
   /* changing the size of the canvas wipes it, so that only ever happens just before it is drawn again */
   if (App.fit) { App.fit = false; resize(); }
   const pan = 620 * dt / Cam.z, kx = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0), ky = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0); if (kx || ky) { App.follow = false; Cam.tx += kx * pan; Cam.ty += ky * pan; } if (keys['+'] || keys['=']) zoomAt(W / 2, H / 2, 1 + dt * 1.6); if (keys['-']) zoomAt(W / 2, H / 2, 1 - dt * 1.6);
@@ -6982,9 +7240,11 @@ function frame(now) {
     while (App.acc >= TICK) { S.step(); App.acc -= TICK; n++; if ((n & 3) === 0 && performance.now() - t0 > lim) { App.acc = Math.min(App.acc, TICK * 2); break; } } App.alpha = clamp01(App.acc / TICK); effN += n * TICK; effT += dt; if (effT > 1) { App.eff = effN / effT; effN = effT = 0; }
   }
   const F = S.fx, lim = App.speed > 10 ? 36 : 200; for (let i = 0, k = 0; i < F.length; i++) { const e = F[i]; if (e.type === 'news') handleFx(e, true); else if (k < lim) { const sx = toScrX(e.x), sy = toScrY(e.y), vis = sx > -80 && sy > -80 && sx < W + 80 && sy < H + 80; if (vis || e.type === 'bolt' || e.type === 'meteor' || e.type === 'plea' || e.type === 'known') { handleFx(e, vis); k++; } } } F.length = 0;
-  const t = now / 1000; stepSky(dt); drawScene(t, dt); Snd.tick(dt); UI.tick(t, dt); Intro.tick(dt); AI.tick(); AI.mindTick(); if (!Away.on && now - lastSave > (tight ? 30000 : 120000)) { lastSave = now; saveLocal(false); }
+  const t = now / 1000, js0 = performance.now(); stepSky(dt); drawScene(t, dt); Snd.tick(dt); UI.tick(t, dt); Intro.tick(dt); AI.tick(); AI.mindTick(); if (!Away.on && now - lastSave > (tight ? 30000 : 120000)) { lastSave = now; saveLocal(false, true); }
   /* if the machine struggles, trade resolution for smoothness */
-  if (dt > 0.026 && !Away.on) slow += dt; else slow = Math.max(0, slow - dt * 0.7); if (slow > 4 && App.quality > 0.55) { App.quality = Math.max(0.55, App.quality - 0.15); slow = 0; App.fit = true; }
+  App.js += ((performance.now() - js_) / 1000 / dt - App.js) * 0.05; App.jsd += (performance.now() - js0 - App.jsd) * 0.05;
+  /* with the chip drawing, it is only the chip's fault if this side had time to spare */
+  if (dt > 0.026 && !Away.on && !document.hidden && !(GPU.on && App.js > 0.6)) slow += dt; else slow = Math.max(0, slow - dt * 0.7); if (slow > 4 && GPU.on) { slow = 0; GPU.ease(); } else if (slow > 4 && App.quality > 0.55) { App.quality = Math.max(0.55, App.quality - 0.15); slow = 0; App.fit = true; }
 }
 
 /* =====================================================================
@@ -7172,8 +7432,8 @@ Object.assign(UI, {
 
   /* ---------- realms ---------- */
   r_realms(first) {
-    if (first) { $('body').innerHTML = '<div id="r_list"></div><h3>Make another</h3><form id="seedform"><div class="chips" id="r_kind"></div><div class="chips" id="r_size" style="margin-top:8px"></div><div class="inl"><input id="seedin" placeholder="A seed, if you have one" aria-label="Seed" autocomplete="off"><button>Make it</button></div></form><p class="dim">The same seed, left alone, always lives the same history. Vast realms ask more of your machine. Everything stays in this browser.</p>'; Realms.note(); }
-    this.put('r_kind', Object.keys(LANDS).map(k => '<button type="button" data-kind="' + k + '" class="' + (this.kindOf === k ? 'on' : '') + '">' + LANDS[k][0] + '</button>').join('')); this.put('r_size', [['cozy', 'Cozy'], ['wide', 'Wide'], ['vast', 'Vast']].map(q => '<button type="button" data-size="' + q[0] + '" class="' + ((this.wsize || 'cozy') === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join(''));
+    if (first) { $('body').innerHTML = '<div id="r_list"></div><h3>Make another</h3><form id="seedform"><div class="chips" id="r_kind"></div><div class="chips" id="r_size" style="margin-top:8px"></div><div class="inl"><input id="seedin" placeholder="A seed, if you have one" aria-label="Seed" autocomplete="off"><button>Make it</button></div></form><p class="dim">The same seed, left alone, always lives the same history. Vast and boundless realms ask more of your machine, and are best on a computer. Everything stays in this browser.</p>'; Realms.note(); }
+    this.put('r_kind', Object.keys(LANDS).map(k => '<button type="button" data-kind="' + k + '" class="' + (this.kindOf === k ? 'on' : '') + '">' + LANDS[k][0] + '</button>').join('')); this.put('r_size', [['cozy', 'Cozy'], ['wide', 'Wide'], ['vast', 'Vast'], ['boundless', 'Boundless']].map(q => '<button type="button" data-size="' + q[0] + '" class="' + ((this.wsize || 'cozy') === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join(''));
     this.put('r_list', '<p class="dim">Only the realm you are looking at moves while you watch it. The others live on slowly without you, and tell you about it when you come back. To send anyone across, press Lift, pick them up, and choose where they go.</p>' + Realms.list.slice().sort((a, b) => (b.id === S.rid) - (a.id === S.rid) || b.born - a.born).map(r => { const on = r.id === S.rid; return '<div class="realm' + (on ? ' on' : '') + '">' + thumbOf(r, 1) + '<div><b>' + esc(r.name) + '</b><small style="display:block">' + (on ? 'You are here. ' + S.creatures.length + ' ' + folkW() + '.' : cap(realmLine(r)) + '.') + '</small><small style="display:block">' + esc((r.words || '').replace(/ As lands go.*/, '')) + '</small><div class="btns">' + (on ? '<button data-act="lift1">Lift someone</button>' : '<button data-enter="' + r.id + '">' + (r.born ? 'Go there' : 'Look inside') + '</button><button data-gone="' + r.id + '">' + (this.sure === r.id ? 'Really erase it?' : 'Let it go') + '</button>') + '</div></div></div>'; }).join(''));
   },
   clanAim(cl) {
@@ -7269,7 +7529,7 @@ const Life = {
   /* one line of the timeline */
   line(e, me) {
     const w = e.w, n = e.n || '', you = 'you'; switch (e.k) {
-      case 'captive': return 'Was taken captive by the ' + n + '.'; case 'home': return 'Came home to the ' + n + '.'; case 'stayed': return 'Was free to go, and stayed with the ' + n + '.'; case 'takenin': return 'Was taken in by the ' + n + '.'; case 'trophy': return n.replace(/^I was /, 'Was ').replace(/^I ([a-z])/, (m, a) => a.toUpperCase()); case 'lantern': return 'Sent up a light for ' + w + '.';
+      case 'dream': return 'Got what ' + (me === 'him' ? 'he' : me === 'her' ? 'she' : 'they') + ' had always wanted: ' + n + '.'; case 'captive': return 'Was taken captive by the ' + n + '.'; case 'home': return 'Came home to the ' + n + '.'; case 'stayed': return 'Was free to go, and stayed with the ' + n + '.'; case 'takenin': return 'Was taken in by the ' + n + '.'; case 'trophy': return n.replace(/^I was /, 'Was ').replace(/^I ([a-z])/, (m, a) => a.toUpperCase()); case 'lantern': return 'Sent up a light for ' + w + '.';
       case 'birth': return 'Had a child, ' + w + '.'; case 'mate': return w ? 'Chose ' + w + ', and was chosen.' : ''; case 'death': return 'Lost ' + w + ', who ' + (CAUSE_TEXT[n] || 'died') + '.'; case 'blessed': return 'You blessed ' + me + ' with ' + (BLESSINGS[n] ? BLESSINGS[n][0].toLowerCase() : 'something') + '.';
       case 'ruin': { const q = n.split('|'); return q[1] === 'field' ? 'Found old spears where ' + q[0].charAt(0).toLowerCase() + q[0].slice(1) + ' fought.' : 'Sat a while in what is left of the ' + q[0] + '.'; }
       case 'games': { const q = n.split('|'), o = ordinal(+q[1]); return q[0] === 'race' ? 'Won the ' + o + ' Long Race.' : q[0] === 'won' ? 'Won the ' + o + ' Games.' : q[0] === 'lost' ? 'Fought in the ' + o + ' Games, and lost to ' + w + '.' : 'Watched the ' + o + ' Games.'; } case 'heir': return 'Took up ' + n.split('|')[0] + ', which was ' + n.split('|')[1] + '’s.'; case 'dread': return 'Was there when ' + n.split('|')[0] + ' fell.';
@@ -7978,8 +8238,10 @@ const Wiki = {
   pg_home() {
     const L = S.clans.filter(c => !c.dead && c.n > 0).sort((a, b) => b.n - a.n), M = this.mentions(), top = [...M].sort((a, b) => b[1] - a[1] || a[0] - b[0]).filter(q => S.ledger[q[0]]).slice(0, 6), now = S.wars.filter(w => !w.end), dead = S.clans.filter(c => c.dead && c.peak > 5).length, big = S.chron.filter(e => (CHRON_KEEP[e.k] || 1) >= 2.4 && e.k !== 'clan').slice(-8), Y = S.years[S.years.length - 1];
     return '<h2>' + esc(S.land.name || 'The glass') + '</h2><p class="lead">' + esc(S.land.name || 'This place') + ' is in its ' + ordinal(Math.floor(S.time / YEAR) + 1) + ' year. ' + cap(numWord(S.creatures.length)) + ' live here now, in ' + this.plural(L.length, 'clan') + (dead ? ', and ' + this.plural(dead, 'clan') + (dead === 1 ? ' has' : ' have') + ' come and gone' : '') + '. ' + (S.stats.deaths ? cap(numWord(S.stats.deaths)) + ' have died here. ' : '') + (now.length ? cap(this.plural(now.length, 'war')) + (now.length === 1 ? ' is' : ' are') + ' being fought today.' : S.wars.length ? 'Nobody is at war today.' : 'There has never been a war.') + '</p>'
-      + (now.length ? '<h3>Being fought now</h3>' + now.map(w => this.wrow(w)).join('') : '') + '<div class="wk2"><section><h3>The largest clans</h3>' + L.slice(0, 6).map(c => this.crow(c)).join('') + '</section><section><h3>The most talked about</h3>' + (top.map(q => this.prow(q[0], this.fame(q[0]))).join('') || '<p class="dim">Nobody yet.</p>') + '</section></div><h3>What people will remember</h3>' + (big.length ? this.lines(big, true) : '<p class="dim">Give it time.</p>') + (S.lostLines ? '<p class="dim">Some of the earliest pages of this world were lost before the book was kept properly.</p>' : '');
+      + (now.length ? '<h3>Being fought now</h3>' + now.map(w => this.wrow(w)).join('') : '') + '<div class="wk2"><section><h3>The largest clans</h3>' + L.slice(0, 6).map(c => this.crow(c)).join('') + '</section><section><h3>The most talked about</h3>' + (top.map(q => this.prow(q[0], this.fame(q[0]))).join('') || '<p class="dim">Nobody yet.</p>') + '</section></div>' + this.dreams() + '<h3>What people will remember</h3>' + (big.length ? this.lines(big, true) : '<p class="dim">Give it time.</p>') + (S.lostLines ? '<p class="dim">Some of the earliest pages of this world were lost before the book was kept properly.</p>' : '');
   },
+  /* dreams somebody else began */
+  dreams() { const L = S.creatures.filter(c => c.dm && c.dm.of).sort((a, b) => (b.dm.g || 0) - (a.dm.g || 0) || b.dm.t - a.dm.t).slice(0, 5); return L.length ? '<h3>Dreams handed down</h3>' + L.map(c => this.prow(c.id, 'Dreams of ' + esc(S.dreamSay(c.dm, 3)) + '. ' + esc(c.dm.of) + ' wanted it first')).join('') : ''; },
   fame(id) { const c = S.alive(id), L = S.ledger[id], O = []; for (const cl of S.clans) { if (cl.by === id && cl.from >= 0) O.push('founded the ' + cl.name); else if (cl.ls && cl.ls.some(q => q[0] === id)) O.push((cl.lead === id && !cl.dead ? 'leads the ' : 'led the ') + cl.name); } const h = S.hall.filter(w => w.w.some(q => q.id === id)).length; if (h) O.push('won ' + (h > 1 ? numWord(h) + ' events' : 'an event')); if (c && c.holy) O.push('is anointed'); if (!O.length) return ''; return esc(cap(O.slice(0, 2).join(', ')) + (L.d ? '. Died ' + S.dateStr(L.d) : '')); },
   pg_people() { const M = this.mentions(), A = Object.keys(S.ledger).map(Number), up = A.filter(i => !S.ledger[i].d && !S.ledger[i].far && S.alive(i)), dn = A.filter(i => S.ledger[i].d), s = (a, b) => (M.get(b) || 0) - (M.get(a) || 0) || b - a; up.sort(s); dn.sort(s); const n = this.n, k = Math.ceil(n / 2); return '<h2>People</h2><p class="lead">Everyone whose name was ever written down: ' + up.length + ' living and ' + dn.length + ' dead. The ones people talk about most come first. To find somebody, type their name above.</p><div class="wk2"><section><h3>Living</h3>' + up.slice(0, k).map(i => this.prow(i, this.fame(i))).join('') + '</section><section><h3>Dead</h3>' + (dn.slice(0, k).map(i => this.prow(i)).join('') || '<p class="dim">Nobody has died yet.</p>') + '</section></div>' + (Math.max(up.length, dn.length) > k ? '<button class="mini" data-wmore="1">Show more</button>' : ''); },
   pg_clans() { const L = S.clans.filter(c => !c.dead && c.n > 0).sort((a, b) => b.n - a.n), G_ = S.clans.filter(c => c.dead).sort((a, b) => (b.peak || 0) - (a.peak || 0)); return '<h2>Clans</h2><div class="wk2"><section><h3>Living</h3>' + L.map(c => this.crow(c)).join('') + '</section><section><h3>Gone</h3>' + (G_.map(c => this.crow(c)).join('') || '<p class="dim">Every clan there ever was is still here.</p>') + '</section></div>'; },
@@ -7994,6 +8256,7 @@ const Wiki = {
     let h = '<h2>' + esc(L.n) + '</h2><div class="wkinfo">' + (c || r ? '<canvas width="220" height="220" data-wf="p' + id + '"></canvas>' : '') + this.box([['People', this.a('r', rc, cap(raceWord(rc, 1)))], ['Clan', cl ? this.C(L.cl) : ''], ['Born', this.when(L.b)], L.d ? ['Died', this.when(L.d) + ', ' + esc(CAUSE_TEXT[L.c] || 'of something nobody wrote down')] : ['Now', L.far ? 'Gone to ' + esc(L.far.name || 'another world') : c ? esc(c.why || 'Alive') : 'Nobody knows'], ['Lived', L.d ? this.days(age) : c ? this.days(age) + ' so far' : ''], ['Parents', [L.mo, L.fa].filter(Boolean).map(i => this.P(i)).join(' and ')], ['Mate', mt ? this.P(mt) : r && r.mt && r.mt !== 'someone' ? esc(r.mt) : ''], ['Children', K.length ? last(K) : ''], ['Brothers and sisters', sib.length ? last(sib) : ''], ['Generation', ordinal(L.g)]]) + '</div>';
     const S1 = []; S1.push(esc(L.n) + ' ' + (L.d ? 'was' : 'is') + ' ' + (rc ? (/^[aeio]/.test(RACES[rc].one) ? 'an ' : 'a ') + RACES[rc].one : 'one of the Ombri') + (cl ? ' of the ' + this.C(L.cl) : '') + (L.mo ? ', the ' + (L.s ? 'son' : 'daughter') + ' of ' + this.P(L.mo) + (L.fa ? ' and ' + this.P(L.fa) : '') : L.g === 1 ? ', and one of the first' : '') + '.');
     for (const f of fnd) S1.push(He + ' founded the ' + this.C(f) + '.'); for (const q of led.slice(0, 4)) S1.push(He + (q[2] ? ' led the ' : S.clans[q[0]].lead === id && !S.clans[q[0]].dead ? ' has led the ' : ' led the ') + this.C(q[0]) + (q[2] ? ' for ' + this.days(q[2] - q[1]) : ' since ' + this.when(q[1])) + '.'); for (const w of H_) S1.push(He + ' won the ' + (w.k ? esc(w.nm) : ordinal(w.n) + ' Games') + '.'); if (c && c.rk && c.rk.a) S1.push(He + ' carries ' + esc(c.rk.a) + ', ' + esc(c.rk.how || '') + '.'); if (c && c.cap) S1.push(He + ' is being held by the ' + this.C(c.clan) + ', and belongs to the ' + this.C(c.cap.from) + '.'); if (c && c.tk && c.tk.from) S1.push('The ' + this.C(c.clan) + ' took ' + (L.s ? 'him' : 'her') + ' in.'); if (c && c.gr && c.gr.s > 0.15) S1.push(He + (c.gr.g ? ' was raised to hate the ' : ' will not forgive the ') + this.C(c.gr.cl) + '.');
+    if (c && c.dn) for (const q of c.dn) S1.push(He + ' ' + esc(q.s) + '.'); if (c && c.dm) S1.push(He + ' still dreams of ' + esc(S.dreamSay(c.dm, 3)) + (c.dm.of ? ', as ' + esc(c.dm.of) + ' did' : '') + '.'); else if (!c && r && r.dm) S1.push(He + ' ' + esc(r.dm) + '.');
     h += '<p class="lead">' + S1.join(' ') + '</p>' + (c ? '<div class="btns"><button data-wsel="' + id + '">Go to ' + (L.s ? 'him' : 'her') + '</button></div>' : S.graveOf(id) ? '<div class="btns"><button data-wgrave="' + id + '">Go to the grave</button></div>' : '');
     if (r) h += '<h3>The life</h3>' + Life.prose(r).map(p => '<p>' + esc(p) + '</p>').join('') + Life.timeline(r.tale, L.s ? 'him' : 'her', [r.d, Life.end(r)]); else if (c && c.tale && c.tale.length) h += '<h3>So far</h3>' + Life.timeline(c.tale.slice(-30), L.s ? 'him' : 'her');
     return h + '<h3>In the chronicle</h3>' + (E.length ? this.lines(E) : '<p class="dim">' + (L.d ? 'Nobody wrote about ' + (L.s ? 'him' : 'her') + '. Most lives are like that.' : 'Not yet.') + '</p>');
@@ -8036,7 +8299,7 @@ const Wiki = {
     if (first) { this.cn = 140; $('body').innerHTML = '<button class="go" data-wiki="home" style="margin:2px 0 12px">Open the book' + (W > 760 ? ' (L)' : '') + '</button><p class="dim" style="margin-top:0">Every person, clan, war and year, on pages you can search.</p><div class="chips tabs" id="c_f"></div><div id="c_list"></div><div id="c_more"></div>'; } const F = FILTERS.find(f => f[0] === this.filt); this.put('c_f', FILTERS.map(f => '<button data-f="' + f[0] + '" class="' + (f[0] === this.filt ? 'on' : '') + '">' + f[1] + '</button>').join(''));
     const A = S.chron.filter(e => !F[2] || F[2].indexOf(e.k) >= 0), E = A.slice(-this.cn).reverse(); let last = ''; this.put('c_list', E.length ? E.map(e => { const d = 'Year ' + (Math.floor(e.t / YEAR) + 1) + ', ' + SEASONS[Math.floor(e.t / SEASON) % 4], h = d !== last ? '<h4>' + d + '</h4>' : ''; last = d; return h + '<button class="ev" ' + (e.x !== undefined ? 'data-xy="' + e.x + ',' + e.y + '"' : 'disabled') + '><i style="background:' + (KIND_COL[e.k] || '#fff') + '"></i><span><small>Day ' + (Math.floor((e.t % SEASON) / DAY) + 1) + ' · ' + (KIND_LABEL[e.k] || e.k) + '</small>' + esc(e.s) + '</span></button>'; }).join('') : '<p class="dim">Nothing of this kind has happened yet.</p>'); this.put('c_more', A.length > E.length ? '<button class="mini" data-cmore="1">Show older. There are ' + (A.length - E.length) + ' more</button>' : A.length ? '<p class="dim">That is where it begins.</p>' : '');
   };
-  UI.r_who = function (first) { w0.call(this, first); if (App.sel && $('w_btns') && !$('w_book')) $('w_btns').insertAdjacentHTML('afterend', '<div id="w_book" class="btns"></div>'); if ($('w_book')) this.put('w_book', App.sel ? '<button data-wiki="p:' + App.sel + '">Read about ' + esc(S.nameOf(App.sel)) + '</button>' : ''); };
+  UI.r_who = function (first) { w0.call(this, first); if (App.sel && $('w_btns') && !$('w_book')) ($('w_btns').closest('.topline') || $('w_btns')).insertAdjacentHTML('afterend', '<div id="w_book" class="btns" style="margin:0 0 8px"></div>'); if ($('w_book')) this.put('w_book', App.sel ? '<button data-wiki="p:' + App.sel + '">Read about ' + esc(S.nameOf(App.sel)) + '</button>' : ''); };
   UI.r_clan = function (first) { k0.call(this, first); if (first && $('k_head') && S.clans[this.clanId]) $('k_head').insertAdjacentHTML('beforebegin', '<div class="btns" style="margin:4px 0 8px"><button data-wiki="c:' + this.clanId + '">Read their history</button></div>'); };
   if (l0) UI.r_life = function (first) { l0.call(this, first); if (first && Life.id && S.ledger[Life.id]) $('body').insertAdjacentHTML('beforeend', '<div class="btns"><button data-wiki="p:' + Life.id + '">See the page in the book</button></div>'); };
   UI.handClick = function (D, b) { if (D.wiki) { Wiki.open(D.wiki); return true; } if (D.cmore) { this.cn += 300; this.last = 0; this.render(false); return true; } return h0.call(this, D, b); };
@@ -8046,7 +8309,7 @@ const Wiki = {
    Section 12: waking up
    ===================================================================== */
 async function boot() {
-  CV = $('view'); CTX = CV.getContext('2d', { alpha: false }); loadPrefs(); resize(); Ground.init(); Atlas.init(); UI.init(); bindInput(); Realms.read(); await Realms.open(); Heaven.load();
+  CV = $('view'); CTX = CV.getContext('2d', { alpha: false }); loadPrefs(); GPU.init(); resize(); App.fit = false; Ground.init(); Atlas.init(); UI.init(); bindInput(); Realms.read(); await Realms.open(); Heaven.load();
   $('pilldone').onclick = () => setTool('observe'); $('carry').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.send) Hand.sendTo(b.dataset.send); else if (b.dataset.put) Hand.putBack(); else if (b.dataset.act === 'toRealms') { Hand.putBack(); UI.show('realms'); } };
   $('body').addEventListener('click', e => { const h = e.target.closest('h3'); if (!h || !h.dataset.k || UI.tab === 'graph') return; if (UI.shut[h.dataset.k]) delete UI.shut[h.dataset.k]; else UI.shut[h.dataset.k] = 1; savePrefs(); UI.fold(); });
   const m = /[#?&]seed=([^&]+)/.exec(location.hash + location.search), q_ = m && decodeURIComponent(m[1]), n = m ? (/^\d+$/.test(q_) ? (+q_) >>> 0 : hashStr(q_)) : undefined; let ok = false;
